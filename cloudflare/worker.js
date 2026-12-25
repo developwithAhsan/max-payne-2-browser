@@ -283,7 +283,53 @@ const HOME_CSS = [
   '@media(prefers-reduced-motion:reduce){#mp2-fs-hint{transition:none}}'
 ].join('');
 
+
+function rewriteEngineFetch(html) {
+  const replacement = [
+    'const MP_ENGINE_KEY = document.querySelector(\'meta[name="mp2-engine-key"]\')?.content || "";',
+    'const MP_ENGINE_CACHE = "mp2-wasm-engine-v1";',
+    'async function mpFetch(url, opts) {',
+    '  const reqUrl = String(url);',
+    '  const rangeHeader = opts?.headers instanceof Headers ? opts.headers.has("Range") : !!(opts?.headers && (opts.headers.Range || opts.headers.range));',
+    '  const isEngine = /(?:^|\\/)out\\/maxpayne2\\.wasm(?:[?#]|$)/.test(reqUrl) && !rangeHeader;',
+    '  let cache = null, cacheKey = "";',
+    '  if (isEngine && MP_ENGINE_KEY && window.caches && typeof caches.open === "function") {',
+    '    try {',
+    '      cache = await caches.open(MP_ENGINE_CACHE);',
+    '      cacheKey = new URL("/__mp2-engine-cache/" + encodeURIComponent(MP_ENGINE_KEY), location.origin).href;',
+    '      const cached = await cache.match(cacheKey);',
+    '      if (cached) {',
+    '        window.MP_ENGINE_CACHE_HIT = true;',
+    '        const hint = document.getElementById("b-hint");',
+    '        if (hint) hint.textContent = "Restoring the saved engine from this browser";',
+    '        return cached;',
+    '      }',
+    '    } catch (e) { cache = null; cacheKey = ""; }',
+    '  }',
+    '  for (let i = 0; ; i++) {',
+    '    try {',
+    '      const r = await fetch(url, opts);',
+    '      if (r.ok && r.status === 200 && isEngine && cache && cacheKey) {',
+    '        window.MP_ENGINE_CACHE_HIT = false;',
+    '        try { cache.put(cacheKey, r.clone()).catch(() => {}); } catch (e) {}',
+    '      }',
+    '      if (r.ok || i === 3 || (r.status < 500 && r.status !== 408 && r.status !== 429)) return r;',
+    '    } catch (e) { if (i === 3) throw e; }',
+    '    await mpWait(i);',
+    '  }',
+    '}'
+  ].join("\\n");
+  let replaced = false;
+  const result = html.replace(/async function mpFetch\\(url, opts\\) \\{[\\s\\S]*?\\n\\}/, function () {
+    replaced = true;
+    return replacement;
+  });
+  if (!replaced) console.error("mpFetch cache rewrite skipped: expected function not found");
+  return result;
+}
+
 function rewriteHome(html, map) {
+  html = rewriteEngineFetch(html);
   html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Play Max Payne 2 in Your Browser | Max Payne 2 Browser</title>");
   html = html.replace(/<body>/i, '<body><main id="game-stage" aria-label="Max Payne 2 game">');
