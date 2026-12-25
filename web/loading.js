@@ -8,7 +8,7 @@
   const $ = id => document.getElementById(id);
   const boot = $('boot'), lvl = $('lvl');
   if (!boot || !lvl) return;
-  const t0 = performance.now(), MB = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0);
+  const t0 = performance.now(), MB = n => (n / 1048576).toFixed(1);
   const EST_RAW = window.RN_RAW || 160 * 1048576;           // decoded engine size when the wire only gives the Brotli length (docs/hosting.md ~155 MB)
   const S = { dl: { got: 0, total: 0, done: false, rawKnown: false }, compiled: false, instAt: 0, img: { n: 0, count: 0, got: 0, bytes: 0 }, snap: false, snapGot: 0, snapTotal: 0, data: false, first: false, shown: 0, sub: '' };
   const ST = [['dl', 'Downloading engine'], ['compile', 'Compiling engine'], ['data', 'Loading game data'], ['start', 'Starting Max Payne 2']];
@@ -19,7 +19,7 @@
 
   const frac = () => {
     const f = {};
-    f.dl = S.dl.done ? 1 : S.dl.total ? Math.min(.99, S.dl.got / S.dl.total) : 0;
+    f.dl = S.dl.total ? Math.min(1, S.dl.got / S.dl.total) : 0;
     f.compile = S.compiled ? 1 : S.dl.done ? .5 : 0;
     f.data = S.data ? 1 : S.snapTotal ? Math.min(.97, S.snapGot / S.snapTotal) : S.snap ? .5 : S.img.bytes ? Math.min(.97, S.img.got / S.img.bytes) : 0;
     f.start = S.first ? 1 : S.instAt ? 1 - Math.exp(-(performance.now() - S.instAt) / 6000) : 0;
@@ -28,24 +28,27 @@
   function paint() {
     if (bootGone) return;
     const f = frac();
-    let cur = ST.find(([k]) => f[k] < 1) || ST[3], k = cur[0], label = cur[1], num = '';
-    // Downloads and compile overlap: once the bytes are in, name what is still running.
-    if (k === 'dl' && S.dl.got) num = `${MB(S.dl.got)} / ${MB(S.dl.total)} MB`;
-    if (k === 'data') {
-      if (S.snap) { label = 'Restoring your menu'; if (S.snapTotal) num = `${MB(S.snapGot)} / ${MB(S.snapTotal)} MB`; }
-      else if (S.img.count) num = `${S.img.n} / ${S.img.count} files · ${MB(S.img.got)} MB`;
-    }
+    let cur = ST.find(([k]) => f[k] < 1) || ST[3], k = cur[0], label = cur[1];
+    const totalBytes = S.dl.total || EST_RAW;
+    const downloadedBytes = Math.min(S.dl.got, totalBytes);
+    const progress = totalBytes ? Math.max(0, Math.min(1, downloadedBytes / totalBytes)) : 0;
+    const percent = Math.floor(progress * 100);
+
+    // The bar and the MB counter use exactly the same byte ratio. Later boot stages
+    // leave the engine-download bar at 100%; they never invent extra download progress.
+    if (k === 'data' && S.snap) label = 'Restoring your menu';
     if (k === 'start' && S.sub) label = S.sub;
-    const total = ST.reduce((a, [kk]) => a + W[kk] * f[kk], 0);
-    S.shown = Math.max(S.shown, total);
-    barEl.style.setProperty('--p', S.shown.toFixed(3));
+    barEl.style.setProperty('--p', progress.toFixed(4));
     stageEl.textContent = label;
-    numEl.textContent = num || Math.floor(S.shown * 100) + '%';
+    numEl.textContent = MB(downloadedBytes) + ' MB / ' + MB(totalBytes) + ' MB · ' + percent + '%';
+
     const el = (performance.now() - t0) / 1000;
     boot.dataset.stage = k;
     hintEl.textContent = el > 25 && k === 'start' ? 'Starting the engine, this part has no counter. Still working.'
       : el > 8 && k === 'dl' ? 'First visit downloads the engine once; later visits start from your browser.'
-      : `${Math.floor(el)} s`;
+      : k === 'data' && S.snap && S.snapTotal ? 'Restoring menu snapshot · ' + MB(S.snapGot) + ' / ' + MB(S.snapTotal) + ' MB'
+      : k === 'data' && S.img.count ? S.img.n + ' / ' + S.img.count + ' game files · ' + MB(S.img.got) + ' MB loaded'
+      : Math.floor(el) + ' s';
   }
   function hideBoot() {
     if (bootGone) return;
@@ -79,7 +82,8 @@
       p.then(r => {
         if (!r.ok || !r.body) return;
         const enc = r.headers.get('Content-Encoding'), cl = +r.headers.get('Content-Length') || 0, raw = +r.headers.get('X-Raw-Length') || 0;
-        S.dl.total = raw || (!enc && cl) || EST_RAW;            // Content-Length counts wire bytes; the body arrives decoded
+        S.dl.rawKnown = raw > 0 || (!enc && cl > 0);
+        S.dl.total = raw || (!enc && cl) || EST_RAW;            // Count decoded bytes; compressed Content-Length is not the raw total
         const rd = r.clone().body.getReader();
         (async () => {
           for (;;) {
@@ -88,6 +92,7 @@
             S.dl.got += value.length;
             if (S.dl.got > S.dl.total) S.dl.total = Math.ceil(S.dl.got * 1.02);
           }
+          if (!S.dl.rawKnown && S.dl.got) S.dl.total = S.dl.got; // replace estimate with exact decoded size
           S.dl.done = true;
         })().catch(() => { S.dl.done = true; });
       }).catch(() => {});
