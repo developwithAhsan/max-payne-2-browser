@@ -318,9 +318,9 @@ function rewriteEngineFetch(html) {
     '    await mpWait(i);',
     '  }',
     '}'
-  ].join("\\n");
+  ].join("\n");
   let replaced = false;
-  const result = html.replace(/async function mpFetch\\(url, opts\\) \\{[\\s\\S]*?\\n\\}/, function () {
+  const result = html.replace(/async function mpFetch\(url, opts\) \{[\s\S]*?\n\}/, function () {
     replaced = true;
     return replacement;
   });
