@@ -149,6 +149,7 @@ const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser she
   function lvlEnd() {
     clearInterval(lvlTick);
     clearInterval(lvlTipTimer);
+    stopTips();
     lvl.classList.remove('on');
   }
 
