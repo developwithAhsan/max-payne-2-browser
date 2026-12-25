@@ -146,6 +146,7 @@
   function lvlEnd() {
     clearInterval(lvlTick);
     clearInterval(lvlTipTimer);
+    stopTips();
     lvl.classList.remove('on');
   }
 
