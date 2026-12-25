@@ -112,10 +112,312 @@ async function checkUpstream() {
   };
 }
 
+
+function pageResponse(original, html, status) {
+  const headers = new Headers(original?.headers || {});
+  for (const h of ["content-length", "content-encoding", "content-md5", "etag", "last-modified"]) headers.delete(h);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("Cache-Control", "no-cache");
+  return new Response(html, { status: status || original?.status || 200, headers });
+}
+
+function pageLinks() {
+  return '<nav class="mp2-page-links" aria-label="Website pages">' +
+    '<a href="/about/">About</a><a href="/guide.html">How to Play</a>' +
+    '<a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a>' +
+    '<a href="/disclaimer/">Disclaimer</a><a href="/dmca/">DMCA / Copyright</a>' +
+    '<a href="/contact/">Contact</a></nav>';
+}
+
+const PAGE_CSS = [
+  ':root{color-scheme:dark}*{box-sizing:border-box}',
+  'body.mp2-site{margin:0;background:#08090b;color:#e9e4d8;font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}',
+  '.mp2-wrap{width:min(1040px,calc(100% - 36px));margin:0 auto}',
+  '.mp2-top{border-bottom:1px solid #ffffff20;background:#0b0c0e}',
+  '.mp2-top .mp2-wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}',
+  '.mp2-brand{color:#f3efe6;text-decoration:none;font-weight:800;letter-spacing:.08em;text-transform:uppercase}',
+  '.mp2-back{color:#e8a39b;text-decoration:none;font-size:14px}',
+  '.mp2-content{padding:52px 0 64px}',
+  '.mp2-content h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.035em;color:#fff;margin:0 0 18px}',
+  '.mp2-content h2{font-size:22px;color:#fff;margin:34px 0 8px}',
+  '.mp2-content p,.mp2-content li{color:#bec0c5}',
+  '.mp2-content a{color:#f08b7e;text-underline-offset:3px}',
+  '.mp2-kicker{color:#e04a3d;font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}',
+  '.mp2-lead{font-size:19px;line-height:1.6;color:#d5d3ce;max-width:760px}',
+  '.mp2-panel{border:1px solid #ffffff20;background:#111316;padding:22px;border-radius:10px;margin:20px 0}',
+  '.mp2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}',
+  '.mp2-card{border:1px solid #ffffff1c;background:#111316;padding:18px;border-radius:8px}',
+  '.mp2-card h3{color:#fff;margin:0 0 7px;font-size:17px}',
+  '.mp2-card p{margin:0;font-size:14px}',
+  '.mp2-footer{border-top:1px solid #ffffff20;background:#050607;padding:28px 0 38px}',
+  '.mp2-footer p{color:#888d95;font-size:13px;margin:16px 0 0}',
+  '.mp2-page-links{display:flex;flex-wrap:wrap;gap:10px 22px}',
+  '.mp2-page-links a{font-size:13px;color:#c8cbd0;text-decoration:none}',
+  '.mp2-page-links a:hover{color:#fff;text-decoration:underline}',
+  '.mp2-legal{max-width:820px}.mp2-legal h2{margin-top:30px}',
+  '.mp2-hero-img{display:block;width:100%;height:auto;border:1px solid #ffffff25;border-radius:8px;margin-top:12px}',
+  '@media(max-width:600px){.mp2-content{padding:34px 0 48px}.mp2-top .mp2-wrap{min-height:58px}.mp2-page-links{gap:10px 16px}}'
+].join('');
+
+function siteDocument(title, content, status) {
+  const nav = pageLinks();
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+    '<meta name="theme-color" content="#08090b"><meta name="robots" content="index,follow">' +
+    '<title>' + title + ' | Max Payne 2 Browser</title>' +
+    '<style>' + PAGE_CSS + '</style></head><body class="mp2-site">' +
+    '<header class="mp2-top"><div class="mp2-wrap"><a class="mp2-brand" href="/">MAX PAYNE 2 BROWSER</a>' +
+    '<a class="mp2-back" href="/">← Back to Game</a></div></header>' +
+    '<main class="mp2-wrap mp2-content"><div class="mp2-legal">' + content + '</div></main>' +
+    '<footer class="mp2-footer"><div class="mp2-wrap">' + nav +
+    '<p>Independent fan project. Max Payne is a trademark of its respective owners. Not affiliated with or endorsed by Remedy Entertainment, Rockstar Games, or Take-Two Interactive.</p>' +
+    '<p>Browser implementation and related code are separate from the original game and its assets.</p></div></footer></body></html>';
+  return new Response(html, { status: status || 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+}
+
+function legalPage(path) {
+  const pages = {
+    "/about": ["About", '<span class="mp2-kicker">About the project</span><h1>Max Payne 2 Browser</h1>' +
+      '<p class="mp2-lead">A browser-based fan project that makes the original PC experience playable in a modern web browser, without asking visitors to install a traditional desktop game client.</p>' +
+      '<p>The browser implementation uses a WebAssembly build and a web host layer. The original game, story, characters, artwork, audio, names, and other franchise rights remain with their respective rights holders.</p>' +
+      '<div class="mp2-panel"><h2>What you can do</h2><p>Play the single-player game, use keyboard and mouse or mobile touch controls, enter fullscreen, and use supported browser save features. Compatibility depends on your browser, device memory, graphics support, and storage availability.</p></div>' +
+      '<h2>Project boundaries</h2><p>This is an independent fan and preservation project. It is not an official release, does not represent Remedy Entertainment, Rockstar Games, or Take-Two Interactive, and does not claim ownership of the original game or its assets.</p>' +
+      '<p>Read the <a href="/guide.html">playing guide</a>, <a href="/privacy-policy/">Privacy Policy</a>, and <a href="/disclaimer/">Disclaimer</a>.</p>'],
+    "/privacy-policy": ["Privacy Policy", '<span class="mp2-kicker">Last updated: December 25, 2026</span><h1>Privacy Policy</h1>' +
+      '<p>This page explains the technical data involved when you use Max Payne 2 Browser.</p>' +
+      '<h2>Accounts and information you submit</h2><p>The game page does not require an account, a profile, or payment details. This site does not currently provide a visitor registration form.</p>' +
+      '<h2>Browser storage and game saves</h2><p>The browser implementation may use local browser storage, including the Origin Private File System (OPFS), for game saves and menu snapshots. It may also use the browser Cache API to retain a version-specific copy of the WebAssembly engine so later visits can reuse it. These items are stored by your browser on your device; they are not a cloud account or a server-side save service. You can clear site data in your browser settings. Browsers may also remove stored data when storage is under pressure, so persistence cannot be guaranteed.</p>' +
+      '<h2>Operational requests</h2><p>The game page sends diagnostic POST requests to its own <code>/log</code> and <code>/progress</code> endpoints. This Worker currently acknowledges those requests with an empty HTTP 204 response and does not persist their submitted bodies. Cloudflare and network providers may nevertheless process ordinary connection and request metadata (such as IP address, request time, user agent, requested path, and security signals) to deliver and protect the service.</p>' +
+      '<h2>Game content delivery</h2><p>Some game files are requested through this Worker from the upstream game host at <a href="https://maxpayne2.cc/">maxpayne2.cc</a>. That host and infrastructure providers may process requests according to their own policies.</p>' +
+      '<h2>Cookies</h2><p>The game does not require a tracking or advertising cookie to play. Cloudflare or your browser may use technical storage or security mechanisms necessary to operate the service.</p>' +
+      '<h2>Your choices</h2><p>You can clear this site’s browser storage and cache through your browser settings, or stop using the site. For questions, use the <a href="/contact/">Contact</a> page.</p>'],
+    "/terms-of-service": ["Terms of Service", '<span class="mp2-kicker">Last updated: December 25, 2026</span><h1>Terms of Service</h1>' +
+      '<p>By accessing this fan project, you agree to use it lawfully and not to interfere with the service, attempt unauthorized access, or misuse its infrastructure.</p>' +
+      '<h2>Independent fan project</h2><p>Max Payne 2 Browser is an independent browser port and fan project. It is not produced, sponsored, or endorsed by Remedy Entertainment, Rockstar Games, or Take-Two Interactive. Max Payne and all original game materials remain the property of their respective owners.</p>' +
+      '<h2>Availability and compatibility</h2><p>The site is provided as-is and may change, become unavailable, or fail on unsupported browsers or devices. Browser storage may be cleared by the browser or user. No uninterrupted service, save retention, or compatibility with every device is promised.</p>' +
+      '<h2>Software and third-party rights</h2><p>The repository’s MIT license applies to the code covered by that license only. It does not grant rights to proprietary game binaries, artwork, audio, trademarks, or other game assets.</p>' +
+      '<h2>Disclaimer of warranties</h2><p>To the extent permitted by applicable law, the service is provided without warranties of any kind. Nothing in these terms removes rights that cannot legally be excluded.</p>' +
+      '<h2>Changes</h2><p>These terms may be updated when the service changes. The updated version will be published on this page with a revised date.</p>'],
+    "/disclaimer": ["Disclaimer", '<span class="mp2-kicker">Important information</span><h1>Disclaimer</h1>' +
+      '<p>Max Payne 2 Browser is an independent fan, technical, and preservation project. It is not affiliated with, authorized by, sponsored by, or endorsed by Remedy Entertainment, Rockstar Games, or Take-Two Interactive.</p>' +
+      '<p>Max Payne, Max Payne 2: The Fall of Max Payne, related characters, logos, images, sound, music, story elements, and other franchise materials belong to their respective rights holders. The project does not claim ownership of those materials.</p>' +
+      '<p>The repository’s MIT license applies to the project code covered by that license only. It does not cover or relicense proprietary game assets or binaries.</p>' +
+      '<p>The browser experience depends on third-party browser features, device capabilities, storage availability, and network services. It is supplied as-is, and availability or compatibility is not guaranteed.</p>'],
+    "/dmca": ["DMCA and Copyright", '<span class="mp2-kicker">Copyright requests</span><h1>DMCA / Copyright</h1>' +
+      '<p>Respect for intellectual-property rights matters. This is an independent fan project and does not claim ownership of the original Max Payne franchise or its proprietary assets.</p>' +
+      '<p>For a copyright or rights-related concern, send a report through the project’s <a href="https://github.com/developwithAhsan/max-payne-2-browser/issues">GitHub issue tracker</a> or the <a href="https://github.com/developwithAhsan">project maintainer’s GitHub profile</a>. Do not post confidential personal information publicly; use the platform’s private reporting route where appropriate.</p>' +
+      '<h2>Information to include</h2><ul><li>Identify the copyrighted work or rights involved.</li><li>Provide the exact URL or file path you believe is infringing.</li><li>Explain your authority to act for the rights holder.</li><li>Include a good-faith statement and accurate contact details through an appropriate private channel.</li></ul>' +
+      '<p>Reports will be reviewed and, where appropriate, the identified material or access to it may be restricted. This page does not represent that a formally designated DMCA agent has been registered.</p>'],
+    "/contact": ["Contact", '<span class="mp2-kicker">Project support</span><h1>Contact</h1>' +
+      '<p>For bug reports, compatibility issues, accessibility suggestions, and general project questions, use the public <a href="https://github.com/developwithAhsan/max-payne-2-browser/issues">GitHub Issues page</a>.</p>' +
+      '<p>For source code and project history, visit <a href="https://github.com/developwithAhsan/max-payne-2-browser">the GitHub repository</a>. For copyright concerns, see the <a href="/dmca/">DMCA / Copyright page</a>.</p>' +
+      '<p>No support email address is published on this site at present.</p>']
+  };
+  const key = path.replace(/\/+$/, "") || "/";
+  const entry = pages[key];
+  if (entry) return siteDocument(entry[0], entry[1]);
+  if (key === "/terms-and-conditions") return siteDocument(pages["/terms-of-service"][0], pages["/terms-of-service"][1]);
+  if (key === "/") return null;
+  return null;
+}
+
+function notFoundPage() {
+  return siteDocument("404 – Page Not Found",
+    '<span class="mp2-kicker">404 error</span><h1>Page not found</h1><p class="mp2-lead">The page you requested does not exist or may have moved.</p><div class="mp2-panel"><a href="/">Return to the game</a></div>', 404);
+}
+
+const HOME_CSS = [
+  'html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}',
+  'body{margin:0!important;background:#08090b!important;color:#e9e4d8!important}',
+  '#game-stage{position:relative!important;display:block;width:100%;height:100vh;height:100svh;height:100dvh;min-height:320px;overflow:hidden;isolation:isolate;transform:translateZ(0);background:#000;z-index:1}',
+  '#game-stage:fullscreen{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;z-index:2147483000!important;background:#000}',
+  '#game-stage #screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}',
+  '#game-stage #boot,#game-stage #lvl,#game-stage #log,#game-stage #rotate,#game-stage #coi{position:absolute!important}',
+  '#game-stage #boot,#game-stage #log,#game-stage #coi{inset:0!important}',
+  '#game-stage #rotate{inset:0!important;width:100%!important;height:100%!important}',
+  '#game-stage #lvl{left:50%!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))!important}',
+  '#game-stage #touch{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}',
+  '#game-stage #fsguide{position:absolute!important;inset:0!important}',
+  '#game-stage #hint,#game-stage #hintmk{position:absolute!important}',
+  '#game-stage #mpff{position:absolute!important;inset:0!important}',
+  '#game-stage #mp2-badge{position:absolute!important}',
+  '#game-stage #mp2-drawer{position:absolute!important}',
+  '#game-stage #touch[hidden]{display:none!important}',
+  '#game-stage #touch .menu-bar .fs{display:none!important}',
+  '#mp2-game-controls{position:absolute;z-index:260;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:7px;align-items:center}',
+  '#mp2-game-controls button{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid #ffffff55;border-radius:7px;background:#08090bd9;color:#f3efe6;box-shadow:0 3px 14px #0009;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:700 10px/1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}',
+  '#mp2-game-controls button:hover,#mp2-game-controls button:focus-visible{border-color:#e04a3d;outline:2px solid #e04a3d;outline-offset:2px}',
+  '#mp2-game-controls button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+  '#mp2-touch-toggle{display:none!important}',
+  'html[data-device="phone"] #mp2-touch-toggle,html[data-device="tablet"] #mp2-touch-toggle{display:grid!important;width:auto!important;min-width:68px!important;padding:0 8px!important}',
+  '#mp2-cloudflare-panel{position:absolute;right:0;top:48px;width:min(280px,calc(100vw - 24px));padding:14px 16px;background:#101216f2;border:1px solid #ffffff35;border-left:3px solid #e04a3d;border-radius:8px;color:#d6d8dc;font:13px/1.5 system-ui,sans-serif;box-shadow:0 12px 30px #000b}',
+  '#mp2-cloudflare-panel[hidden]{display:none}',
+  '#mp2-fs-hint{position:absolute;z-index:255;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 13px;background:#08090be8;border:1px solid #ffffff35;border-radius:7px;color:#f3efe6;font:600 12px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}',
+  '#mp2-fs-hint.on{opacity:1}',
+  '#mp2-scroll-hint{display:none}',
+  'html[data-device="phone"] #mp2-scroll-hint,html[data-device="tablet"] #mp2-scroll-hint{position:absolute;z-index:230;left:50%;bottom:max(7px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid #ffffff2a;border-radius:999px;background:linear-gradient(180deg,#08090b55,#08090bd9);color:#d9dadd;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.16em;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ns-resize}',
+  '#mp2-scroll-hint svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}',
+  '#game-stage:fullscreen #mp2-scroll-hint{display:none!important}',
+  '#mp2-about{background:#090a0c;color:#e9e4d8;padding:64px 0 72px;border-top:1px solid #ffffff20}',
+  '#mp2-about .wrap,#mp2-site-footer .wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}',
+  '#mp2-about .eyebrow{color:#e04a3d;font:700 11px/1.3 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase}',
+  '#mp2-about h1{font:800 clamp(32px,5vw,52px)/1.05 system-ui,sans-serif;letter-spacing:-.035em;color:#fff;margin:12px 0 16px}',
+  '#mp2-about h2{font:750 23px/1.2 system-ui,sans-serif;color:#fff;margin:0 0 10px}',
+  '#mp2-about p{max-width:780px;color:#bfc2c8;line-height:1.75}',
+  '#mp2-about .intro{font-size:18px;color:#d6d8dc}',
+  '#mp2-about .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:28px 0}',
+  '#mp2-about .feature{padding:18px;border:1px solid #ffffff20;background:#111316;border-radius:8px}',
+  '#mp2-about .feature h3{margin:0 0 7px;color:#fff;font:700 16px system-ui,sans-serif}',
+  '#mp2-about .feature p{margin:0;font-size:13px}',
+  '#mp2-about figure{max-width:760px;margin:28px 0}',
+  '#mp2-about figure img{display:block;width:100%;height:auto;border:1px solid #ffffff25;border-radius:8px}',
+  '#mp2-about figcaption{color:#888d95;font-size:12px;margin-top:7px}',
+  '#mp2-about .about-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px}',
+  '#mp2-about a{color:#f08b7e;text-underline-offset:3px}',
+  '#mp2-site-footer{background:#050607;border-top:1px solid #ffffff20;padding:28px 0 42px}',
+  '#mp2-site-footer .links{display:flex;flex-wrap:wrap;gap:12px 22px}',
+  '#mp2-site-footer a{color:#c9cbd0;text-decoration:none;font:600 13px/1.4 system-ui,sans-serif}',
+  '#mp2-site-footer a:hover{color:#fff;text-decoration:underline}',
+  '#mp2-site-footer p{margin:18px 0 0;color:#828791;font:12px/1.6 system-ui,sans-serif}',
+  '@media(max-width:520px){#mp2-game-controls{gap:5px}#mp2-game-controls button{width:36px;height:36px}#mp2-touch-toggle{min-width:62px!important}#mp2-about{padding:46px 0 52px}}',
+  '@media(prefers-reduced-motion:reduce){#mp2-fs-hint{transition:none}}'
+].join('');
+
+function rewriteHome(html, map) {
+  html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Play Max Payne 2 in Your Browser | Max Payne 2 Browser</title>");
+  html = html.replace(/<body>/i, '<body><main id="game-stage" aria-label="Max Payne 2 game">');
+  html = html.replace(/\s*\/\/ Desktop: a click on the game takes the whole screen;[\s\S]*?\n\s*\}\);\n/, "\n");
+  const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const head = '<meta name="mp2-engine-key" content="' + engineKey + '">' +
+    '<style id="mp2-site-shell-css">' + HOME_CSS + '</style>' +
+    '<script>(function(){try{window.MP_TOUCH_DISABLED=localStorage.getItem("mp2-touch-controls")==="off";}catch(e){window.MP_TOUCH_DISABLED=false;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
+  html = html.replace("</head>", head + "</head>");
+  const controls = [
+    '<div id="mp2-game-controls" aria-label="Game and website controls">',
+    '<button id="mp2-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>',
+    '<button id="mp2-touch-toggle" type="button" aria-label="Toggle touch controls" aria-pressed="true">TOUCH ON</button>',
+    '<button id="mp2-cloudflare" type="button" aria-expanded="false" aria-controls="mp2-cloudflare-panel" title="Cloudflare features">CF</button>',
+    '<div id="mp2-cloudflare-panel" hidden><strong>Cloudflare-powered features</strong><br>This game is served through Cloudflare Workers. Additional Cloudflare features are planned for future updates.</div>',
+    '</div><div id="mp2-fs-hint" role="status" aria-live="polite"></div>',
+    '<div id="mp2-scroll-hint" aria-label="Swipe up here to scroll to the About section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span>SWIPE UP FOR INFO</span></div>',
+    '<script>(function(){var stage=document.getElementById("game-stage"),fs=document.getElementById("mp2-fullscreen"),hint=document.getElementById("mp2-fs-hint"),touch=document.getElementById("mp2-touch-toggle"),cf=document.getElementById("mp2-cloudflare"),panel=document.getElementById("mp2-cloudflare-panel");if(!stage||!fs)return;',
+    'function touchOn(){return window.MP_TOUCH_DISABLED!==true;}function paintTouch(){if(!touch)return;var on=touchOn();touch.textContent=on?"TOUCH ON":"TOUCH OFF";touch.setAttribute("aria-pressed",String(on));}',
+    'if(window.MP_DEVICE==="desktop"&&touch)touch.style.display="none";paintTouch();if(touch)touch.addEventListener("click",function(){var on=!touchOn();window.MP_TOUCH_DISABLED=!on;try{localStorage.setItem("mp2-touch-controls",on?"on":"off");}catch(e){}if(window.MPTouchControls)window.MPTouchControls.setEnabled(on);paintTouch();});',
+    'function showHint(text){if(!hint)return;hint.textContent=text;hint.classList.add("on");clearTimeout(showHint.t);showHint.t=setTimeout(function(){hint.classList.remove("on");},5200);}',
+    'var keyboardLocked=false,lastEsc=0;function unlockKeyboard(){try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();}catch(e){}keyboardLocked=false;}',
+    'async function enterFs(){try{if(!document.fullscreenElement){await stage.requestFullscreen({navigationUI:"hide"});try{if(navigator.keyboard&&navigator.keyboard.lock){await navigator.keyboard.lock(["Escape"]);keyboardLocked=true;}}catch(e){keyboardLocked=false;}showHint(keyboardLocked?"ESC once: Game Menu · ESC twice: Exit Fullscreen":"Use the fullscreen button to exit. ESC follows your browser’s normal fullscreen behavior.");}}catch(e){showHint("Fullscreen is not available in this browser.");}}',
+    'function exitFs(){unlockKeyboard();if(document.fullscreenElement)document.exitFullscreen().catch(function(){});}',
+    'fs.addEventListener("click",function(){if(document.fullscreenElement===stage)exitFs();else enterFs();});',
+    'function paintFs(){var on=document.fullscreenElement===stage;fs.setAttribute("aria-label",on?"Exit fullscreen":"Enter fullscreen");fs.title=on?"Exit fullscreen":"Fullscreen";fs.innerHTML=on?\'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M4 15h5v5M20 15h-5v5"/></svg>\':\'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>\';if(!on)unlockKeyboard();}',
+    'document.addEventListener("fullscreenchange",paintFs);paintFs();document.addEventListener("keydown",function(e){if(e.code!=="Escape"||!keyboardLocked||document.fullscreenElement!==stage)return;var now=performance.now();if(now-lastEsc<650){e.preventDefault();e.stopImmediatePropagation();lastEsc=0;exitFs();}else lastEsc=now;},true);',
+    'if(cf&&panel){cf.addEventListener("click",function(){panel.hidden=!panel.hidden;cf.setAttribute("aria-expanded",String(!panel.hidden));});document.addEventListener("pointerdown",function(e){if(!panel.hidden&&!panel.contains(e.target)&&!cf.contains(e.target)){panel.hidden=true;cf.setAttribute("aria-expanded","false");}});}',
+    'var ids=new Set(["touch","fsguide","hint","hintmk","mpff","mp2-badge","mp2-drawer","coi"]);var obs=new MutationObserver(function(records){for(var r of records)for(var n of r.addedNodes){if(n.nodeType===1&&ids.has(n.id)&&n.parentNode!==stage)stage.appendChild(n);}});obs.observe(document.body,{childList:true});',
+    '})();</script>'
+  ].join("");
+  const about = [
+    '</main><section id="mp2-about"><div class="wrap">',
+    '<div class="eyebrow">Independent browser project</div><h1>Play Max Payne 2 in your browser</h1>',
+    '<p class="intro">Experience the original PC game in a browser tab on supported desktop and mobile devices. The game area stays at the top; scroll below it to read about the project, controls, and site policies.</p>',
+    '<figure><img src="/share.jpg" alt="Max Payne 2 browser project preview" loading="lazy" width="1200" height="630"><figcaption>Project preview from the existing website artwork.</figcaption></figure>',
+    '<div class="feature-grid">',
+    '<article class="feature"><h3>Original game experience</h3><p>The browser port is based on the original PC game code. The engine and gameplay remain separate from this website’s informational sections.</p></article>',
+    '<article class="feature"><h3>Desktop controls</h3><p>Use your keyboard and mouse. During pointer-locked gameplay, the mouse wheel continues to switch weapons.</p></article>',
+    '<article class="feature"><h3>Mobile touch controls</h3><p>Touch controls are enabled by default on phones and tablets. Use the TOUCH button in the game corner to switch them on or off.</p></article>',
+    '<article class="feature"><h3>Browser storage</h3><p>Where supported, game saves, menu snapshots, and a version-specific engine cache can be retained locally by your browser.</p></article>',
+    '</div>',
+    '<h2>How to play</h2><p>Use a modern browser with WebAssembly, cross-origin isolation, and WebGPU or WebGL 2 support. On phones, rotate to landscape and use the on-screen touch HUD. Browser storage and device memory limits may affect loading and save availability.</p>',
+    '<h2>About this project</h2><p>This is an independent fan and preservation project. It is not affiliated with Remedy Entertainment, Rockstar Games, or Take-Two Interactive. The original game and all associated intellectual property remain with their respective owners. The repository’s MIT license covers project code only, not proprietary game assets.</p>',
+    '<div class="about-links"><a href="/guide.html">Read the playing guide</a><a href="/about/">About the project</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a></div>',
+    '</div></section><footer id="mp2-site-footer"><div class="wrap"><nav class="links" aria-label="Footer navigation">',
+    '<a href="/about/">About</a><a href="/guide.html">How to Play</a><a href="/privacy-policy/">Privacy Policy</a>',
+    '<a href="/terms-of-service/">Terms &amp; Conditions</a><a href="/disclaimer/">Disclaimer</a><a href="/dmca/">DMCA / Copyright</a><a href="/contact/">Contact Us</a>',
+    '</nav><p>Independent fan project. Max Payne is a trademark of its respective owners. Not affiliated with or endorsed by Remedy Entertainment, Rockstar Games, or Take-Two Interactive.</p><p>© 2026 Max Payne 2 Browser project. Project code is licensed separately; original game materials are not owned by this site.</p></div></footer>'
+  ].join("");
+  html = html.replace("</pre>", "</pre>" + controls + about);
+  return html;
+}
+
+async function rewriteAssetText(response, transform) {
+  if (!response.ok) return response;
+  const source = await response.text();
+  const output = transform(source);
+  const headers = new Headers(response.headers);
+  for (const h of ["content-length", "content-encoding", "etag", "last-modified"]) headers.delete(h);
+  headers.set("Content-Type", "application/javascript; charset=utf-8");
+  headers.set("Cache-Control", "no-store");
+  return new Response(output, { status: response.status, headers });
+}
+
+function rewriteTouch(source) {
+  source = source.replace(
+    "const canFullscreen = typeof document.documentElement.requestFullscreen === 'function';",
+    "const canFullscreen = typeof document.getElementById('game-stage')?.requestFullscreen === 'function';"
+  );
+  source = source.replace(
+    "document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});",
+    "document.getElementById('game-stage')?.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});"
+  );
+  source = source.replace(
+    "if (canFullscreen) addEventListener('pointerup', onTouchFs, true);",
+    "// Do not auto-enter fullscreen on arbitrary game taps; the dedicated page control owns fullscreen."
+  );
+  source = source.replace("root.id = 'touch';", "root.id = 'touch';\n  root.hidden = !!window.MP_TOUCH_DISABLED;");
+  source = source.replace(
+    "if (e.pointerType !== 'touch' && !forced) return;",
+    "if (window.MP_TOUCH_DISABLED || (e.pointerType !== 'touch' && !forced)) return;"
+  );
+  source = source.replace(
+    "const syncFull = () => root.classList.toggle('full', isFull());",
+    "window.MPTouchControls = { setEnabled(value) { const enabled = !!value; window.MP_TOUCH_DISABLED = !enabled; root.hidden = !enabled; if (!enabled) dispatchTouch('reset'); try { localStorage.setItem('mp2-touch-controls', enabled ? 'on' : 'off'); } catch {} return enabled; }, isEnabled() { return !window.MP_TOUCH_DISABLED; } };\n  const syncFull = () => root.classList.toggle('full', isFull());"
+  );
+  return source;
+}
+
+function rewriteInput(source) {
+  return source.replace(
+    "canvas.addEventListener('wheel', e => { Atomics.add(H(), base + 4, e.deltaY < 0 ? 120 : -120); e.preventDefault(); }, { passive: false });",
+    "canvas.addEventListener('wheel', e => { if (document.pointerLockElement !== canvas && !e.shiftKey) return; Atomics.add(H(), base + 4, e.deltaY < 0 ? 120 : -120); e.preventDefault(); }, { passive: false });"
+  );
+}
+
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    const pathKey = path.length > 1 ? path.replace(/\/+$/, "") : path;
+    if ((pathKey === "/" || path === "/") && request.method === "GET") {
+      try {
+        const [asset, map] = await Promise.all([
+          env.ASSETS.fetch(request),
+          getAssetMap().catch(() => null)
+        ]);
+        if (asset.ok) {
+          const html = rewriteHome(await asset.text(), map);
+          return isolated(pageResponse(asset, html, 200), true);
+        }
+        return isolated(asset);
+      } catch (error) {
+        console.error(JSON.stringify({ event: "home_page_rewrite_error", error: String(error) }));
+        return isolated(new Response("Website page is temporarily unavailable", { status: 503 }));
+      }
+    }
+
+    if (request.method === "GET" && ["/about", "/privacy-policy", "/terms-of-service", "/terms-and-conditions", "/disclaimer", "/dmca", "/contact"].includes(pathKey)) {
+      const response = legalPage(pathKey);
+      if (response) return isolated(response, true);
+    }
+
+    if (request.method === "GET" && path === "/touch.js") {
+      try { return isolated(await rewriteAssetText(await env.ASSETS.fetch(request), rewriteTouch), true); }
+      catch (error) { console.error(JSON.stringify({ event: "touch_asset_rewrite_error", error: String(error) })); }
+    }
+    if (request.method === "GET" && path === "/input.js") {
+      try { return isolated(await rewriteAssetText(await env.ASSETS.fetch(request), rewriteInput), true); }
+      catch (error) { console.error(JSON.stringify({ event: "input_asset_rewrite_error", error: String(error) })); }
+    }
 
     // Serve the corrected byte-accurate loader before static assets.
     if (path === "/loading.js" && (request.method === "GET" || request.method === "HEAD")) {
@@ -159,7 +461,11 @@ export default {
     // paths are proxied to the upstream game host.
     if (!isProxyPath(path)) {
       try {
-        return isolated(await env.ASSETS.fetch(request));
+        const asset = await env.ASSETS.fetch(request);
+        if (asset.status === 404 && request.method === "GET" && (request.headers.get("accept") || "").includes("text/html")) {
+          return isolated(notFoundPage(), true);
+        }
+        return isolated(asset);
       } catch (error) {
         console.error(JSON.stringify({ event: "static_asset_error", path, error: String(error) }));
         return isolated(new Response("Website asset binding is unavailable", { status: 500 }));
