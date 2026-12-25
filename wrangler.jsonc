@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "max-payne-2-browser",
+  "main": "./cloudflare/worker.js",
+  "compatibility_date": "2026-12-25",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
