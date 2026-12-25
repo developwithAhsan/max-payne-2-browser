@@ -35,3 +35,9 @@ The Worker is deployed as a module with the existing static asset collection ret
 The Worker must run before static asset matching so game resource aliases such as `/out/maxpayne2.js` are handled by the proxy. Configure the Worker asset collection with `run_worker_first: true` and an `ASSETS` binding. When using the Workers API, `keep_assets: true` preserves the existing asset bundle and its current configuration, so it intentionally ignores a new `assets.config` in the same upload. Update the asset configuration separately using the latest Worker-version patch endpoint with `assets.config.run_worker_first = true` and deploy that new version. The Worker then calls `env.ASSETS.fetch(request)` for normal website files.
 
 The production Worker has been checked in a browser: the page is cross-origin isolated, the manifests load, the WebAssembly module compiles and instantiates, 27 guest images load, and the original engine starts. Cloudflare's headless browser had neither a WebGPU adapter nor a WebGL 2 context, so it could verify engine startup but not final 3D rendering. Verify graphics in a real supported Chrome/Safari browser; the port includes a WebGL 2 fallback and supports forcing it with `?gl=webgl2`.
+
+
+## Public helper endpoints
+
+- `GET /route.json` is served from the repository's `tools/ghost/exits.json` data so the fast-forward HUD can load its chapter routes without depending on a separate static upload.
+- `POST /log` and `POST /progress` return `204 No Content`. The local Python server writes these streams to disk, but this serverless Worker does not persist them. These responses prevent irrelevant 404s; they do not create a durable log or progress ledger.
