@@ -1,11 +1,12 @@
 const ORIGIN = "https://maxpayne2.cc";
 const MAP_CACHE_KEY = new Request("https://mp2-proxy-internal.invalid/v1/asset-map");
 
-function isolated(response) {
+function isolated(response, noCache = false) {
   const headers = new Headers(response.headers);
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   headers.set("Cross-Origin-Embedder-Policy", "require-corp");
   headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  if (noCache) headers.set("Cache-Control", "no-store");
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -116,29 +117,26 @@ export default {
 
     if (path === "/__mp2-proxy-check") {
       try {
-        return isolated(Response.json(await checkUpstream(), {
-          headers: { "Cache-Control": "no-store" }
-        }));
+        return isolated(Response.json(await checkUpstream()), true);
       } catch (error) {
         return isolated(Response.json({
           ok: false,
           upstream: ORIGIN,
           error: error instanceof Error ? error.message : String(error)
-        }, { status: 502, headers: { "Cache-Control": "no-store" } }));
+        }, { status: 502 }), true);
       }
     }
 
-    if (path === "/" || path === "/index.html") {
+    // This Worker is configured with assets.run_worker_first = true.
+    // Keep normal site files on the attached static-asset bundle; only game data
+    // paths are proxied to the upstream game host.
+    if (!isProxyPath(path)) {
       try {
         return isolated(await env.ASSETS.fetch(request));
       } catch (error) {
         console.error(JSON.stringify({ event: "static_asset_error", path, error: String(error) }));
         return isolated(new Response("Website asset binding is unavailable", { status: 500 }));
       }
-    }
-
-    if (!isProxyPath(path)) {
-      return isolated(new Response("Not found", { status: 404 }));
     }
 
     try {
@@ -165,7 +163,7 @@ export default {
         status: upstream.status,
         range: request.headers.get("range") || null
       }));
-      return isolated(upstream);
+      return isolated(upstream, targetPath !== path);
     } catch (error) {
       console.error(JSON.stringify({
         event: "asset_proxy_error",
