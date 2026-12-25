@@ -10,7 +10,7 @@
   if (!boot || !lvl) return;
   const t0 = performance.now(), MB = n => (n / 1048576).toFixed(1);
   const EST_RAW = window.RN_RAW || 160 * 1048576;           // decoded engine size when the wire only gives the Brotli length (docs/hosting.md ~155 MB)
-  const S = { dl: { got: 0, total: 0, done: false, rawKnown: false }, compiled: false, instAt: 0, img: { n: 0, count: 0, got: 0, bytes: 0 }, snap: false, snapGot: 0, snapTotal: 0, data: false, first: false, shown: 0, sub: '' };
+  const S = { dl: { got: 0, total: 0, done: false, rawKnown: false }, compiled: false, instAt: 0, startAt: 0, img: { n: 0, count: 0, got: 0, bytes: 0 }, snap: false, snapGot: 0, snapTotal: 0, data: false, first: false, shown: 0, sub: '' };
   const ST = [['dl', 'Downloading engine'], ['compile', 'Compiling engine'], ['data', 'Loading game data'], ['start', 'Starting Max Payne 2']];
   const W = { dl: .45, compile: .1, data: .2, start: .25 };
   const wantMovies = new URLSearchParams(location.search).get('movies') === '1';
@@ -29,6 +29,7 @@
     if (bootGone) return;
     const f = frac();
     let cur = ST.find(([k]) => f[k] < 1) || ST[3], k = cur[0], label = cur[1];
+    if (k === 'start' && !S.startAt) S.startAt = performance.now();
     const totalBytes = S.dl.total || EST_RAW;
     const downloadedBytes = Math.min(S.dl.got, totalBytes);
     const progress = totalBytes ? Math.max(0, Math.min(1, downloadedBytes / totalBytes)) : 0;
@@ -44,7 +45,9 @@
 
     const el = (performance.now() - t0) / 1000;
     boot.dataset.stage = k;
-    hintEl.textContent = el > 25 && k === 'start' ? 'Starting the engine, this part has no counter. Still working.'
+    const startElapsed = S.startAt ? Math.floor((performance.now() - S.startAt) / 1000) : 0;
+    const clock = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+    hintEl.textContent = k === 'start' ? 'Startup elapsed: ' + clock(startElapsed) + ' · ' + (S.sub || 'Waiting for the first game frame')
       : el > 8 && k === 'dl' ? 'First visit downloads the engine once; later visits start from your browser.'
       : k === 'data' && S.snap && S.snapTotal ? 'Restoring menu snapshot · ' + MB(S.snapGot) + ' / ' + MB(S.snapTotal) + ' MB'
       : k === 'data' && S.img.count ? S.img.n + ' / ' + S.img.count + ' game files · ' + MB(S.img.got) + ' MB loaded'
