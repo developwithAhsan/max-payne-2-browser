@@ -1,8 +1,19 @@
-# Max Payne 2 in the browser
+# Max Payne 2 in your browser · MaxPayne2.net
 
-**Max Payne 2: The Fall of Max Payne (PC, 2003, v1.01)**, playable start to finish in a browser tab. Desktop and phone, Chrome and Safari, no download or install.
+[**Play Max Payne 2 online**](https://maxpayne2.net/) · [PC and mobile controls](https://maxpayne2.net/guide/#controls) · [Loading help](https://maxpayne2.net/guide/#fix)
 
-**Play now at [maxpayne2.cc](https://maxpayne2.cc)** · [How to play & controls](https://maxpayne2.cc/guide.html) · [Max Payne 1 port (`maxpayne-re`)](https://github.com/Caliko06/maxpayne-re)
+This repository tracks Ahsan’s browser deployment of *Max Payne 2: The Fall of Max Payne* (PC, 2003). The single-player campaign runs locally in the browser using WebAssembly. Your browser fetches the engine and game data as needed. You don’t install a desktop client or an Android APK.
+
+## Before you play
+
+- **Desktop** — Enable graphics acceleration. Start with a current browser that supports WebAssembly threads and either WebGPU or accelerated WebGL 2. Choose **Full Screen** to expand just the game.
+- **Phone** — Turn the device sideways. The movement stick and action buttons appear during a mission. Use **Touch** to change the setting.
+- **Download stopped?** — The site can pause startup on devices with limited memory or graphics support. The poster keeps moving even when downloads stop. Read the [device requirements](https://maxpayne2.net/guide/#devices) before retrying.
+- **Continuing a chapter?** — Return in the same browser profile. Clearing site data can erase local saves. See [how saves work](https://maxpayne2.net/guide/#saves).
+
+## About this repository
+
+[Ahsan](https://muhammad-ahsan.pages.dev/) maintains the [MaxPayne2.net browser project](https://maxpayne2.net/about/), including its Cloudflare delivery, compatibility checks, player interface and guides. The site changes are on [the player guide branch](https://github.com/developwithAhsan/max-payne-2-browser/tree/seo/player-guide). The underlying browser port comes from [Caliko06/max-payne-2-browser](https://github.com/Caliko06/max-payne-2-browser). The engineering notes below describe that port.
 
 ![Max Payne 2 main menu running in the browser](docs/screens/menu.jpg)
 
@@ -30,7 +41,7 @@ You need your own copy of **Max Payne 2 (PC) v1.01**. No game binaries or assets
 Requirements: macOS or Linux, `clang`, Python 3.11+, Node 20+, and [Emscripten](https://emscripten.org) (`emsdk`, tested with 7.0.1).
 
 ```sh
-git clone https://github.com/Caliko06/max-payne-2-browser.git
+git clone https://github.com/developwithAhsan/max-payne-2-browser.git
 cd max-payne-2-browser
 python3 -m pip install -r requirements.txt
 npm install                     # Playwright, only needed for headless browser checks
@@ -126,6 +137,8 @@ Counts and bases come from `census/lift_report.json` and `census/images.json`.
 ---
 
 ## Credits & License
+
+Related project · [Max Payne 1 browser port](https://github.com/Caliko06/maxpayne-re)
 
 Max Payne 2: The Fall of Max Payne is by Remedy Entertainment and Rockstar Games. This is a fan research and preservation project, not affiliated with or endorsed by Remedy Entertainment, Rockstar Games, or Take-Two Interactive.
 
