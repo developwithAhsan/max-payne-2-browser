@@ -82,3 +82,26 @@ body.reader{margin:0;background:#090a0c;color:#eee}
 .embed-panel .copy-result:not(:empty){display:block;margin-top:12px;color:#92eac1}
 #mp2-about .embed-panel a{display:inline-block;padding:6px 0}
 @media(max-width:540px){.embed-panel .copy-line{flex-direction:column}#mp2-about .embed-panel button{width:100%}#mp2-about .embed-panel input{font:16px Inter,system-ui,sans-serif;padding:10px 6px}}
+
+/* Homepage player sharing and campaign notes */
+#mp2-about .embed-strip{margin:24px 0 0;background:#121419;border:1px solid #36383f;border-radius:10px;overflow:hidden;scroll-margin-top:16px}
+#mp2-about .embed-strip:target{border-color:#ff897a}
+#mp2-about .embed-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px 6px 16px;flex-wrap:wrap}
+#mp2-about .embed-actions :is(a,button){display:inline-flex;align-items:center;gap:8px;font:650 15px/1.25 Inter,system-ui,sans-serif;text-decoration:none;min-height:38px}
+#mp2-about .embed-actions button{cursor:pointer;border:1px solid #484a52;border-radius:7px;background:#21242b;color:#fff;padding:0 12px;font-size:13px}
+#mp2-about .embed-actions button:hover{border-color:#ff998c}
+#mp2-about .embed-strip textarea{box-sizing:border-box;field-sizing:content;display:block;width:100%;resize:none;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;border:0;border-top:1px solid #303239;background:#0a0b0e;color:#ced0d8;font:13px/1.55 ui-monospace,monospace;user-select:text!important;-webkit-user-select:text!important}
+#mp2-about .embed-strip textarea:focus-visible{outline-offset:-2px}
+#mp2-about .embed-strip .copy-result:not(:empty){display:block;margin:0;padding:6px 16px;background:#0a0b0e}
+#mp2-about .embed-strip + .jump{margin:0 0 28px;border-top:0}
+#mp2-about .columns>section{border-bottom:1px solid var(--line);padding-bottom:12px}
+#mp2-about .campaign{display:grid;grid-template-columns:1fr 1.65fr;gap:6%;margin:36px 0;padding:clamp(20px,3vw,36px);border-left:3px solid var(--accent);background:linear-gradient(115deg,#21161a,#121317 65%);border-radius:0 10px 10px 0}
+#mp2-about .campaign p:first-child{margin-top:0}
+#mp2-about .campaign p:last-child{margin-bottom:0}
+@media(max-width:800px){#mp2-about .campaign{grid-template-columns:100%;gap:4px}}
+@media(max-width:540px){
+ #mp2-about .embed-actions{padding:4px 8px}
+ #mp2-about .embed-actions :is(a,button){gap:5px;font-size:13px;min-height:42px}
+ #mp2-about .embed-actions button{padding:0 8px;font-size:12px}
+ #mp2-about .embed-strip textarea{padding:10px 12px;font-size:12px}
+}
