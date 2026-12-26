@@ -24,7 +24,7 @@ const launch = {
   args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--mute-audio', '--no-first-run',
     '--autoplay-policy=no-user-gesture-required', '--disable-extensions', '--disable-sync', '--disable-component-update', '--disable-background-networking',
     ...(process.env.JSFLAGS ? ['--js-flags=' + process.env.JSFLAGS] : []),
-    ...(process.env.RN_CHROME_ARGS || '').split(/\s+(?=--)/).filter(Boolean)],   // e.g. '--host-resolver-rules=MAP maxpayne2.cc <ip>'   // JSFLAGS="--no-wasm-dynamic-tiering": V8 flags
+    ...(process.env.RN_CHROME_ARGS || '').split(/\s+(?=--)/).filter(Boolean)],   // e.g. '--host-resolver-rules=MAP assets.example.com <ip>'   // JSFLAGS="--no-wasm-dynamic-tiering": V8 flags
 };
 // A recording run keeps nothing on disk (no profile, no 150 MB of cache): the context is incognito.
 const browser = process.env.REC ? await chromium.launch(launch) : null;

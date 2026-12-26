@@ -4,7 +4,7 @@
 // Usage:
 //   node web/loadtime.mjs <url> [tag]              cold run; rows -> build/logs/load_<tag>.json, shot build/shots/load_<tag>.png
 //   RN_PROFILE=<dir> node web/loadtime.mjs <url> <tag>    same profile: a second run is the warm one (no cache clear)
-//   RN_CHROME_ARGS='--host-resolver-rules=MAP maxpayne2.cc 172.67.218.51' extra Chrome flags (e.g. live site past a stale DNS cache)
+//   RN_CHROME_ARGS='--host-resolver-rules=MAP assets.example.com 192.0.2.1' extra Chrome flags (e.g. live site past a stale DNS cache)
 //   RN_SECS=n (60) budget, RN_NOCLEAR=1 keeps the cold cache, RN_UNTIL=2 stops at the level's first frame, RN_KEYS="Enter:2000"
 // headless Chrome only (AGENTS.md), never the Chrome app. Playwright from this repo's node_modules.
 import { createRequire } from 'node:module';

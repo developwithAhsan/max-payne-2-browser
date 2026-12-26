@@ -1,10 +1,10 @@
-# MaxPayne2.cc: Max Payne 2 in your browser
+# MaxPayne2.net: Max Payne 2 in your browser
 
-> The original PC game Max Payne 2: The Fall of Max Payne (v1.01, Remedy Entertainment and Rockstar Games, 2003), played free in a browser tab on a computer or a phone. No download, no install, no account. A fan project, not affiliated with Remedy or Rockstar.
+> The original PC game Max Payne 2: The Fall of Max Payne (v1.01, Remedy Entertainment and Rockstar Games, 2003), played free in a browser tab on a computer or a phone. No separate installer or account. Independent browser site by Ahsan. Original game by Remedy Entertainment, published by Rockstar Games.
 
-- Play: https://maxpayne2.cc/
-- How to play (devices, controls, saves, embedding): https://maxpayne2.cc/guide.html
-- Embeddable card for other sites: https://maxpayne2.cc/embed.html
+- Play: https://maxpayne2.net/
+- How to play (devices, controls, saves): https://maxpayne2.net/guide/
+- Embeddable card for other sites: https://maxpayne2.net/embed.html
 
 ## What it is
 

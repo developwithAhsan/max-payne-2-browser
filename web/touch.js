@@ -14,59 +14,39 @@ const T_TAP = 4;
 
 function startTouch(input, canvas) {
   const forced = new URLSearchParams(location.search).has('touch');
-  if (!forced && window.MP_DEVICE === 'desktop') return;
+  const stage = document.getElementById('game-stage') || canvas.parentElement;
   for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, e => e.preventDefault(), { passive: false });   // Safari ignores user-scalable=no
   const blockTouch = e => e.preventDefault();
   canvas.addEventListener('touchstart', blockTouch, { passive: false });   // no synthetic mouse, no pointer lock
   canvas.style.touchAction = 'none';
 
-  // A current mobile shooter's HUD (CoD Mobile, Fortnite; maintainer chose "clúster compacto" 2026-11-20): six controls in view at
-  // most (Epic's mobile guide), the primary ones packed in the bottom-right thumb zone, buttons 6 px apart around FIRE as one
-  // cluster; a weapon card above it (prev, next, reload); pause and a tray for the rare keys top left; the stick appears where
-  // the left thumb lands. Dim at rest, full under the finger; each hit area reaches 8 px past its disc (Apple HIG 44 pt).
-  // The system is the launcher's: its tokens (web/launcher.css :root), ink glass, one red.
   const css = document.createElement('style');
-  css.textContent = `/* Hallmark · component: phone game HUD · genre: atmospheric · theme: the launcher's tokens (brand) · states: rest, pressed, focus, tray open, hidden in menus · redesign: full · v2.0.0
- * critique: one compact cluster in the thumb corner, a weapon card, a tray for the rare keys; no floating discs across the screen
- * waive 24b: #nub margin -22px centres a 44px disc, geometry, not spacing */
-    #touch { --k: 1; --hud-glass: color-mix(in srgb, var(--ink) 34%, transparent); --hud-line: color-mix(in srgb, var(--paper2) 34%, transparent);
-             --hud-glyph: var(--paper2); --hud-fire: var(--red); --hud-fire-line: var(--red-label); --hud-shade: color-mix(in srgb, var(--ink) 75%, transparent);
-             --hud-rest: .62;
-             position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    #touch .b { position: absolute; pointer-events: auto; touch-action: none; display: grid; place-items: center; padding: 0; margin: 0; appearance: none;
-                width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k)); border-radius: 50%; color: var(--hud-glyph);
-                border: 1.5px solid var(--hud-line); background: var(--hud-glass); -webkit-tap-highlight-color: transparent; opacity: var(--hud-rest);
-                transition: transform 100ms var(--E-std), background-color 100ms linear, color 100ms linear, opacity 100ms linear; }
-    #touch .b::after { content: ""; position: absolute; inset: -8px; border-radius: inherit; }
-    #touch .b svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    #touch .b:focus-visible { outline: 2px solid var(--hud-glyph); outline-offset: 3px; }
-    #touch .b.on { opacity: 1; background: var(--hud-glyph); color: var(--ink); border-color: var(--hud-glyph); transform: scale(.94); }
-    #touch .fire { opacity: .8; border: 2px solid var(--hud-fire-line); background: color-mix(in srgb, var(--hud-fire) 26%, transparent); }
-    #touch .fire svg { width: 48%; height: 48%; stroke-width: 1.75; }
-    #touch .fire.on { background: var(--hud-fire); color: var(--hud-glyph); border-color: var(--hud-fire-line); }
-    #touch .bt { box-shadow: inset 0 0 0 3px var(--hud-glass), inset 0 0 0 4.5px var(--hud-line); }
-    #touch .bar { position: absolute; pointer-events: none; display: flex; align-items: stretch; height: calc(var(--h) * var(--k));
-                  border: 1.5px solid var(--hud-line); background: var(--hud-glass); color: var(--hud-glyph); opacity: var(--hud-rest);
-                  transition: opacity 100ms linear; }
-    #touch .bar.on, #touch .bar.open { opacity: 1; }
-    #touch .bar .b { position: relative; width: calc(var(--h) * var(--k) - 3px); height: auto; border: 0; border-radius: 0; background: transparent; opacity: 1; }
-    #touch .bar .b + .b, #touch .bar .slot + .b { border-inline-start: 1px solid var(--hud-line); }
-    #touch .bar .b.on { background: var(--hud-glyph); color: var(--ink); transform: none; }
-    #touch .card { border-radius: calc(12px * var(--k)); overflow: hidden; }
-    #touch .card .slot { display: grid; place-items: center; width: calc(52px * var(--k)); border-inline-start: 1px solid var(--hud-line); }
-    #touch .card .slot svg { width: 30px; height: 30px; fill: none; stroke: var(--hud-glyph); stroke-width: 1.5; stroke-linejoin: round; }
-    #touch .menu-bar { border-radius: calc(20px * var(--k)); overflow: hidden; }
-    #touch .tray { display: none; }
-    #touch .menu-bar.open .tray { display: grid; }
-    #touch #stick { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; will-change: transform, opacity; width: ${STICK * 2}px; height: ${STICK * 2}px; margin: -${STICK}px 0 0 -${STICK}px; border-radius: 50%;
-                    border: 1.5px solid var(--hud-line); background: var(--hud-glass); }
-    #touch #nub { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: var(--hud-line);
-                  border: 1.5px solid var(--hud-glyph); }
-    #touch.menu .play { display: none; }
-    #touch.menu:not(.novel) .pause { display: none; }
-    #touch.menu.full:not(.novel) .menu-bar { display: none; }
-    #touch.full .fs { display: none; }
-    #touch .fs { opacity: 1; border-color: var(--hud-glyph); }
+  css.textContent = `
+    #touch{--u:clamp(3px,1vmin,6px);--right:env(safe-area-inset-right,0px);--bottom:env(safe-area-inset-bottom,0px);
+      position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-touch-callout:none}
+    #touch[hidden]{display:none!important}
+    #touch .b{box-sizing:border-box;position:absolute;pointer-events:auto;touch-action:none;appearance:none;margin:0;padding:0;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;background:#090d14a8;
+      border:2px solid #ffffff99;border-radius:50%;color:white;font:750 clamp(9px,2.5vmin,14px)/1 Arial,sans-serif;
+      width:var(--size);height:var(--size);transition:background .1s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    #touch .b svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+    #touch .fire{background:#bc101acc;border:3px solid #ff777d}
+    #touch .heal{border-color:#76da91;border-radius:14px;left:50%;transform:translateX(-50%);bottom:calc(6px + var(--bottom))}
+    #touch .b.on{background:#db1420;border-color:#ffbfc2}
+    #touch .pause,#touch .save{top:max(6px,env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));--size:46px}
+    #touch .save{top:calc(max(6px,env(safe-area-inset-top)) + 51px)}
+    #touch .bar{position:absolute;top:calc(max(6px,env(safe-area-inset-top)) + 50px);right:calc(10px + var(--right));display:flex}
+    #touch .bar .b{position:relative;--size:clamp(44px,12vmin,62px);border-radius:12px 0 0 12px}
+    #touch .bar .b:last-child{border-radius:0 12px 12px 0}
+    #touch .slot{width:calc(21 * var(--u));background:#090d14ab;color:#fff;display:grid;place-items:center;border-block:2px solid #ffffff99}
+    #touch .slot svg{width:38px;height:38px;stroke:white;fill:none}
+    #touch #stick{position:absolute;left:0;top:0;transform:translate(calc(22 * var(--u) + env(safe-area-inset-left)),calc(100% + 10px));
+      margin:-56px;width:112px;height:112px;border-radius:50%;border:2px solid #fff9;background:#0c0e1266;opacity:.82}
+    #touch #stick:not([style]){top:calc(100% - var(--bottom) - 82px);transform:translateX(calc(22 * var(--u) + env(safe-area-inset-left)))}
+    #touch #nub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fffc}
+    @media(orientation:portrait){#touch{--u:.86vmin}#touch .heal{bottom:calc(70 * var(--u) + var(--bottom))}}
+    @media(max-height:370px) and (orientation:landscape){#touch .bar{top:max(6px,env(safe-area-inset-top));right:auto;left:26%}}
+    @media(max-width:540px) and (orientation:landscape){#touch .bar{left:70px;top:58px;right:auto}#touch .heal{left:36%}}
     #fsguide { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: auto; touch-action: none;
                background: color-mix(in srgb, var(--ink) 82%, transparent); font: 500 16px/1.35 var(--font); color: var(--paper2);
                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -86,11 +66,13 @@ function startTouch(input, canvas) {
                       color: var(--ink); font: 700 17px/1 var(--font); letter-spacing: .04em; text-transform: uppercase; }
     #fsguide button:active { transform: scale(.97); transition: transform 120ms var(--E-std); }
     @media (orientation: portrait) { #fsguide ol { grid-template-columns: 1fr; } }
-    @media (max-height: 360px) { #touch { --k: .86; } }
+
     @media (prefers-reduced-motion: reduce) { #touch .b, #touch .bar { transition: none; } #touch .b.on { transform: none; } }`;
   document.head.append(css);
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICON = {     // drawn here, 24-unit grid, stroked in the glyph colour
+    dodge: '<path d="M3 17q7-14 17-6M20 5v6h-6M4 21h16"/>',
+    nade: '<circle cx="11" cy="14" r="7"/><path d="M9 7V4h5l4 4"/>',
     fire: '<circle cx="12" cy="12" r="6.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/>',
     time: '<path d="M6.5 3h11M6.5 21h11M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9s9 4 9 9"/><path d="M10 18.5h4"/>',
     jump: '<path d="M12 19.5V5M6 11l6-6 6 6"/>',
@@ -110,18 +92,13 @@ function startTouch(input, canvas) {
   const GUN = svg('<path d="M3 8h16.5v3.5H11l-1 1.5v.5H8.5L7.5 19H3.5L5 13.5 3 11.5z"/><path d="M9.5 11.5v2"/>');
   const root = document.createElement('div');
   root.id = 'touch';
+  root.hidden = true;
   root.innerHTML = '<div id="stick"><div id="nub"></div></div>';
   root.addEventListener('touchstart', blockTouch, { passive: false });
   document.getElementById('menupad')?.addEventListener('touchstart', blockTouch, { passive: false });
-  document.body.append(root);
+  stage.append(root);
   const stick = root.querySelector('#stick'), nub = root.querySelector('#nub');
 
-  // The cluster: FIRE in the corner, four discs on one ring 6 px out from it (angle in degrees, 180 = straight left, 90 = up).
-  // Every length scales with --k on short screens; the safe areas come on top.
-  const FIRE = 84, SAT = 50, GAP = 6, FX = 32 + FIRE / 2, FY = 26 + FIRE / 2, RING = FIRE / 2 + GAP + SAT / 2;
-  const px = n => `calc(${n.toFixed(1)}px * var(--k)`;
-  const edge = (side, n) => `${side}: ${px(n)} + env(safe-area-inset-${side}, 0px))`;
-  const ring = deg => { const a = deg * Math.PI / 180; return [['right', FX - RING * Math.cos(a) - SAT / 2], ['bottom', FY + RING * Math.sin(a) - SAT / 2]]; };
   const key = k => [() => input.key(k, true), () => input.key(k, false)];
   // Explicit touch FSM state: all pointer transitions, stick WASD, button release timers,
   // wake lock, and UI mode sync live here and transition through dispatchTouch().
@@ -187,7 +164,8 @@ function startTouch(input, canvas) {
           if (touch.stickId !== null) return;
           touch.stickId = id;
           const rec = { state: T_STICK, ox: e.clientX, oy: e.clientY };
-          stick.style.transform = `translate3d(${rec.ox}px, ${rec.oy}px, 0)`; stick.style.opacity = '1';
+          const bounds = root.getBoundingClientRect();
+          stick.style.transform = `translate3d(${rec.ox - bounds.left}px, ${rec.oy - bounds.top}px, 0)`; stick.style.opacity = '1';
           touch.pointers.set(id, rec);
           updateStick(rec, e);
           break;
@@ -227,7 +205,7 @@ function startTouch(input, canvas) {
       touch.pointers.delete(id);
       switch (rec.state) {
         case T_STICK:
-          if (touch.stickId === id) { touch.stickId = null; setWasd(0); stick.style.opacity = '0'; nub.style.transform = ''; }
+          if (touch.stickId === id) { touch.stickId = null; setWasd(0); stick.removeAttribute('style'); nub.style.transform = ''; }
           break;
         case T_LOOK:
           break;
@@ -268,41 +246,49 @@ function startTouch(input, canvas) {
     b.type = 'button'; b.className = 'b ' + cls; b.setAttribute('aria-label', name); b.innerHTML = svg(ICON[icon]);
     const btn = { el: b, down, up, look, after };
     b.addEventListener('pointerdown', e => {
+      if (window.MP_TOUCH_DISABLED || input.mode() !== 3) return;
       e.preventDefault(); try { b.setPointerCapture?.(e.pointerId); } catch {}
       dispatchTouch('down', e.pointerId, e, { state: T_BUTTON, btn });
     });
     return b;
   };
-  const put = (b, s, pairs) => { b.style.cssText = `--s: ${s}px;` + pairs.map(([side, n]) => edge(side, n)).join(';'); root.append(b); };
-  put(make('Fire', 'fire', 'fire play', [() => input.button(0, true), () => input.button(0, false)], true), FIRE, [['right', 32], ['bottom', 26]]);
-  put(make('Bullet time', 'time', 'bt play', [() => input.button(1, true), () => input.button(1, false)], true), SAT, ring(200));
-  put(make('Crouch', 'crouch', 'play', key(TK.C)), SAT, ring(152));
-  put(make('Jump', 'jump', 'play', key(TK.SPACE)), SAT, ring(104));
-  put(make('Use', 'use', 'play', key(TK.E)), SAT, ring(56));
-
-  // A strip of buttons in one frame: the weapon card, the pause bar.
-  const bar = (cls, h, pos, items) => {
-    const el = document.createElement('div');
-    el.className = 'bar ' + cls; el.style.cssText = `--h: ${h}px;` + pos.map(([side, n]) => edge(side, n)).join(';');
-    el.append(...items); root.append(el); return el;
-  };
-  // The weapon card sits on the cluster: previous and next either side of the weapon (the mouse wheel, as before), reload last.
-  // It carries no name or ammo: the game draws those itself, bottom right.
+  // Use the engine input bridge. The game draws real ammo, weapons and painkiller counts.
+  function disc(name, icon, label, action, size, right, bottom, look = false) {
+    const b = make(name, icon, icon, action, look);
+    b.dataset.action = icon;
+    b.style.setProperty('--size', `max(40px, calc(var(--u) * ${size}))`);
+    if (right != null) {
+      b.style.right = `calc(var(--u) * ${right} + var(--right))`;
+      b.style.bottom = `calc(var(--u) * ${bottom} + var(--bottom))`;
+    }
+    if (right == null && !label) b.style.removeProperty('--size');
+    if (label) b.append(label);
+    root.append(b);
+    return b;
+  }
+  disc('Fire','fire','',[() => input.button(0,true),() => input.button(0,false)],23,8,19,true);
+  disc('Zoom','zoom','SCOPE',key(TK.Q),14,27,51);
+  disc('Reload','reload','LOAD',key(TK.R),13,9,47);
+  disc('Bullet time','time','SLOW',[() => input.button(1,true),() => input.button(1,false)],15,35,33,true);
+  disc('Shootdodge','dodge','DODGE',key(TK.LSHIFT),15,35,13);
+  disc('Jump','jump','JUMP',key(TK.SPACE),14,13,2);
+  disc('Crouch','crouch','DUCK',key(TK.C),13,31,0);
+  disc('Use','use','USE',key(TK.E),13,53,22);
+  disc('Secondary attack','nade','NADE',key(0x21),13,53,4);
+  disc('Painkillers','pill','HEAL',key(TK.TAB),16).classList.add('heal');
+  disc('Pause','pause','',key(TK.ESC),12);
+  disc('Quick save','save','SAVE',key(0x3f),12);
+  const card = document.createElement('div');
+  card.className = 'bar';
   const slot = document.createElement('span');
-  slot.className = 'slot'; slot.innerHTML = GUN;
-  const wheel = d => [() => input.wheel(d), null];
-  bar('card play', 44, [['right', 16], ['bottom', FY + RING * Math.sin(104 * Math.PI / 180) + SAT / 2 + 14]],
-    [make('Previous weapon', 'prev', '', wheel(120)), slot, make('Next weapon', 'next', '', wheel(-120)), make('Reload', 'reload', '', key(TK.R))]);
-  // Pause, and the tray for the keys a fight rarely needs (painkillers, zoom, quick save); a key from the tray closes it.
-  const close = () => menu.classList.remove('open');
-  const toggle = [() => menu.classList.toggle('open'), null];
-  const tray = [make('Painkillers', 'pill', 'tray play', key(TK.TAB), false, close), make('Zoom', 'zoom', 'tray play', key(TK.Q), false, close),
-    make('Quick save', 'save', 'tray play', key(0x3f), false, close)];
-  const fsBtn = make('Full screen', 'full', 'fs', [() => {}, null], false, () => goFull());
-  const menu = bar('menu-bar', 40, [['left', 16], ['top', 12]], [fsBtn, make('Pause', 'pause', 'pause', key(TK.ESC), false, close), make('More', 'more', 'play', toggle), ...tray]);
+  slot.className = 'slot';
+  slot.innerHTML = GUN;
+  card.append(make('Previous weapon','prev','',[() => input.wheel(120),null]), slot,
+    make('Next weapon','next','',[() => input.wheel(-120),null]));
+  root.append(card);
 
   canvas.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch' && !forced) return;
+    if (window.MP_TOUCH_DISABLED || (e.pointerType !== 'touch' && !forced)) return;
     try { canvas.setPointerCapture?.(e.pointerId); } catch {}
     const mode = input.mode();
     // Graphic novel: its cursor speed depends on the frame time (0x49b6d0), so a tap cannot aim at its small buttons. Its key
@@ -319,28 +305,11 @@ function startTouch(input, canvas) {
   // A cancelled touch is the phone's own gesture: it lets go of what it held, and a cancelled tap is no click.
   addEventListener('pointercancel', e => dispatchTouch('cancel', e.pointerId, e));
 
-  // Fullscreen and landscape where the browser allows it (an iPhone does not: Add to Home Screen, manifest.json).
+  // The stage toolbar owns fullscreen. Keep the Safari home screen guide.
   // The screen stays on while the game runs.
-  // A touch grants the gesture when the finger lifts (pointerup), not on pointerdown, so it is asked there and on every touch
-  // until it holds: a refused or abandoned fullscreen comes back with the next tap.
   const canFullscreen = typeof document.documentElement.requestFullscreen === 'function';
   const asApp = matchMedia('(display-mode: fullscreen), (display-mode: standalone)');
   const isFull = () => !!document.fullscreenElement || asApp.matches || navigator.standalone === true;
-  let lastFsTry = 0;
-  const FS_COOLDOWN = 1200;
-  function requestFs() {
-    if (!canFullscreen || document.fullscreenElement) return;
-    lastFsTry = performance.now();
-    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
-  }
-  function onTouchFs(e) {
-    if (e.pointerType !== 'touch' || forced || !canFullscreen || document.fullscreenElement) return;
-    if (performance.now() - lastFsTry <= FS_COOLDOWN) return;
-    requestFs();
-  }
-  if (canFullscreen) addEventListener('pointerup', onTouchFs, true);
-  // The Full screen button (top left, hidden once full): where the browser allows it, one tap; an iPhone only goes full screen
-  // from the Home Screen (Safari has no fullscreen for a page there), so the button opens a three-step guide to add it.
   const SHARE = svg('<path d="M12 3.5v11M7.5 8 12 3.5 16.5 8"/><path d="M8 11.5H5.5v9h13v-9H16"/>');
   const ADD = svg('<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/>');
   const guide = document.createElement('div');
@@ -354,36 +323,8 @@ function startTouch(input, canvas) {
     <button type="button">Keep playing here</button></div>`;
   guide.querySelector('button').addEventListener('click', () => { guide.hidden = true; });
   document.body.append(guide);
-  function goFull() {
-    if (canFullscreen) {
-      if (document.fullscreenElement || performance.now() - lastFsTry < 100) return;
-      requestFs();
-    } else guide.hidden = false;
-  }
-  const rotateEl = document.getElementById('rotate');
-  if (rotateEl && canFullscreen) {
-    if (!rotateEl.querySelector('.rot-tap')) {
-      const hint = document.createElement('span');
-      hint.className = 'rot-tap';
-      hint.textContent = 'Tap to enter fullscreen landscape';
-      rotateEl.append(hint);
-    }
-    let lastRotTap = 0;
-    const onRotateTap = () => {
-      const now = performance.now();
-      if (now - lastRotTap < 400) return;
-      lastRotTap = now;
-      goFull();
-    };
-    rotateEl.addEventListener('pointerup', onRotateTap);
-    rotateEl.addEventListener('click', onRotateTap);
-  }
-  const syncFull = () => root.classList.toggle('full', isFull());
-  document.addEventListener('fullscreenchange', syncFull);
-  asApp.addEventListener('change', syncFull);
-  syncFull();
   // An iPhone in Safari sees the guide once on its own; the button brings it back.
-  if (!canFullscreen && !isFull() && !forced) {
+  if (!canFullscreen && !isFull() && !forced && window.MP_DEVICE !== 'desktop') {
     let seen = false;
     try { seen = localStorage.getItem('mp-fsguide') === '1'; localStorage.setItem('mp-fsguide', '1'); } catch {}
     if (!seen) setTimeout(() => { if (!isFull()) guide.hidden = false; }, 1200);
@@ -413,9 +354,20 @@ function startTouch(input, canvas) {
   window.visualViewport?.addEventListener('resize', onOrient);
   place();
   function syncMode() {
-    const mode = input.mode(), inMenu = mode !== 3;
-    root.classList.toggle('novel', mode === 2);
-    if (root.classList.toggle('menu', inMenu)) close();
+    const playing = input.mode() === 3 && !stage.classList.contains('paused');
+    stage.classList.toggle('in-mission', playing);
+    const hide = !playing || !!window.MP_TOUCH_DISABLED;
+    if (hide && !root.hidden) dispatchTouch('reset');
+    if (root.hidden !== hide) root.hidden = hide;
   }
-  touch.modeTimer = setInterval(syncMode, 250);
+  window.MPTouchControls = {
+    setEnabled(value) {
+      window.MP_TOUCH_DISABLED = !value;
+      if (!value) dispatchTouch('reset');
+      syncMode();
+    },
+    isEnabled: () => !window.MP_TOUCH_DISABLED
+  };
+  syncMode();
+  touch.modeTimer = setInterval(syncMode, 100);
 }
