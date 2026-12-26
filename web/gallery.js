@@ -1,7 +1,7 @@
 // Fetch only the next requested still. Pause when the player is in view.
 (() => {
   const reel = document.querySelector('#mp2-about .reel');
-  if (!reel) return;
+  if (!reel || !window.matchMedia || !window.IntersectionObserver) return;
   const stills = [
     ['Back in the hospital','Max in a hospital corridor under the title The Fall of Max Payne'],
     ['Shootdodge on the stairs','Max dives sideways past an enemy near a staircase'],
@@ -39,7 +39,8 @@
   next.onclick = () => { pause(); show(1); };
   play.onclick = () => { if (auto) pause(); else { auto = true; schedule(); } };
   reel.addEventListener('focusin', e => { if (e.target !== play) pause(); });
-  motion.addEventListener('change', pause);
+  if (motion.addEventListener) motion.addEventListener('change', pause);
+  else if (motion.addListener) motion.addListener(pause);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;

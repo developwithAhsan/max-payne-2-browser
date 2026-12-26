@@ -269,6 +269,7 @@ const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser she
     }
   };
 
+  boot.addEventListener('mp2-stop-loading', hideBoot, {once:true});
   startTips();
   startRain();
   timer = setInterval(paint,120);
@@ -575,7 +576,147 @@ function rewriteEngineFetch(html) {
   return result;
 }
 
+// The page remains readable even if scripts, WebAssembly or the asset host fail.
+// Keep the original classic scripts in document order, including their global scope.
+function startPlayer() {
+  const stage = document.getElementById('game-stage');
+  const message = document.getElementById('player-note');
+  const play = document.getElementById('player-start');
+  const template = document.getElementById('player-template');
+  const key = 'mp2.starting';
+  if (!window.URLSearchParams || !window.MutationObserver || !window.Promise) return;
+  const params = new URLSearchParams(location.search);
+  const lite = params.get('lite') === '1';
+  const remember = value => {
+    try {
+      if (value) sessionStorage.setItem(key, String(Date.now()));
+      else sessionStorage.removeItem(key);
+    } catch {}
+  };
+  let interrupted = false;
+  try { interrupted = Date.now() - Number(sessionStorage.getItem(key)) < 180000; } catch {}
+  if (!window.crossOriginIsolated || !window.SharedArrayBuffer || !window.Atomics ||
+      !window.WebAssembly || !window.Worker || !window.fetch ||
+      !(navigator.gpu || window.WebGL2RenderingContext) || !template.content) {
+    message.textContent = 'This browser lacks a feature needed for the game. You can still read the guide and browse every page.';
+    return;
+  }
+  const manual = lite || interrupted || /CrOS/i.test(navigator.userAgent) ||
+    (navigator.userAgentData && navigator.userAgentData.platform === 'Chrome OS') ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+    (navigator.connection && navigator.connection.saveData) ||
+    (!navigator.deviceMemory && window.MP_DEVICE !== 'desktop');
+  let started = false, settled = false, observer, timer;
+  function finish(failed) {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    if (observer) observer.disconnect();
+    document.getElementById('player-exit').hidden = true;
+    window.removeEventListener('error', scriptError);
+    remember(false);
+    if (!failed) return;
+    if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+    stage.classList.add('reading');
+    const boot = document.getElementById('boot');
+    if (boot) boot.dispatchEvent(new Event('mp2-stop-loading'));
+    message.textContent = 'The game could not start. The guide and all site pages are still available.';
+    const retry = document.getElementById('player-retry');
+    retry.hidden = false;
+  }
+  function scriptError(event) {
+    if (event.filename && event.filename.startsWith(location.origin + '/')) finish(true);
+  }
+  async function start() {
+    if (started) return;
+    started = true;
+    remember(true);
+    play.hidden = true;
+    try {
+      const fragment = template.content.cloneNode(true);
+      const scripts = Array.from(fragment.querySelectorAll('script'));
+      for (const node of scripts) node.remove();
+      stage.appendChild(fragment);
+      stage.classList.remove('reading');
+      const boot = document.getElementById('boot');
+      const log = document.getElementById('log');
+      observer = new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (/^STOP/.test(node.textContent) || (window.gateStop && window.gateStop.test(node.textContent))) {
+              finish(true);
+              return;
+            }
+          }
+        }
+        if (boot.classList.contains('off')) finish(false);
+      });
+      observer.observe(log, {childList:true});
+      observer.observe(boot, {attributes:true,attributeFilter:['class']});
+      window.addEventListener('error', scriptError);
+      // Let slow connections finish. Offer a way out without cancelling a working load.
+      timer = setTimeout(() => { document.getElementById('player-exit').hidden = false; }, 45000);
+      const font = document.createElement('link');
+      font.rel = 'stylesheet';
+      font.href = 'https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap';
+      document.head.appendChild(font);
+      for (const node of scripts) {
+        if (!node.hasAttribute('src')) continue;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'script';
+        link.href = node.getAttribute('src');
+        document.head.appendChild(link);
+      }
+      for (const node of scripts) {
+        if (stage.classList.contains('reading')) break;
+        const script = document.createElement('script');
+        if (node.hasAttribute('src')) {
+          await new Promise((resolve,reject) => {
+            script.onload = resolve;
+            script.onerror = reject;
+            script.src = node.getAttribute('src');
+            document.body.appendChild(script);
+          });
+        } else {
+          script.textContent = node.textContent;
+          document.body.appendChild(script);
+        }
+      }
+    } catch { finish(true); }
+  }
+  if (manual) {
+    play.hidden = false;
+    play.addEventListener('click', start, {once:true});
+    message.textContent = 'Browse the guide now. Game files will load only when you choose Play.';
+  } else {
+    start();
+  }
+}
+
+const PLAYER_CARD = `<div id="player-card">
+  <strong>Max Payne 2</strong>
+  <p id="player-note" role="status">You can read the guide below without the game. Enable JavaScript to play.</p>
+  <button type="button" hidden id="player-start">Play Max Payne 2</button>
+  <a hidden id="player-retry" href="/?lite=1">Reload without the game</a>
+  <a href="#mp2-about">Read the guide ↓</a> <a href="/guide/#fix">Loading help</a>
+</div><a id="player-exit" href="/?lite=1" hidden>Continue without the game</a>`;
+
+const PLAYER_CSS = `
+#game-stage.reading{height:auto!important;min-height:0;background:#0d0e10;color:#fff}
+#game-stage.reading > :not(#player-card),#game-stage:not(.reading) #player-card{display:none!important}
+#player-card{padding:clamp(24px,6vw,70px) 6vw;background:linear-gradient(105deg,#090a0c 40%,#321116);font:16px/1.55 system-ui,sans-serif}
+#player-card strong{font-size:clamp(25px,5vw,44px);letter-spacing:-.04em}
+#player-card p{max-width:48ch;color:#d1d1d6}
+#player-card a,#player-exit{color:#ffa39c;margin-right:20px;line-height:2.6;text-underline-offset:4px}
+#player-start{border:0;border-radius:5px;background:#bc2028;color:white;font:700 16px system-ui;padding:14px 20px;cursor:pointer;margin:0 18px 8px 0}
+#player-exit{position:absolute;top:64px;left:12px;padding:0 12px;background:black;z-index:2147483646;font:15px/3 system-ui}
+`;
+
 function rewriteHome(html, map) {
+  // Isolation is provided by this Worker. Do not run the static host reload loop.
+  html = html.replace(/<script>\s*\/\/ Static-host COOP[\s\S]*?<\/script>/, '');
   html = rewriteEngineFetch(html);
   html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
   html = html.replace(/<div id="boot"[\s\S]*?<\/div><\/div>\s*<div id="lvl"[\s\S]*?<\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
@@ -597,12 +738,8 @@ function rewriteHome(html, map) {
   html = html.replace(/\s*\/\/ Desktop: a click on the game takes the whole screen;[\s\S]*?\n\s*\}\);\n/, "\n");
   const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const head = '<meta name="mp2-engine-key" content="' + engineKey + '">' +
-    '<link rel="preload" as="image" href="/max-payne-2-loading-poster.jpg" fetchpriority="high">' +
-    '<link rel="preconnect" href="https://fonts.googleapis.com">' +
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">' +
-    '<style id="mp2-site-shell-css">' + HOME_CSS + '</style>' +
-    '<script>(function(){try{window.MP_TOUCH_DISABLED=localStorage.getItem("mp2-touch-controls")==="off";}catch(e){window.MP_TOUCH_DISABLED=false;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
+    '<style id="mp2-site-shell-css">' + HOME_CSS + PLAYER_CSS + '</style>';
+  const storage = '<script>(function(){try{window.MP_TOUCH_DISABLED=localStorage.getItem("mp2-touch-controls")==="off";}catch(e){window.MP_TOUCH_DISABLED=false;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
   html = html.replace("</head>", head + "</head>");
   const controls = [
     '<div id="mp2-game-controls" aria-label="Game display controls">',
@@ -621,8 +758,14 @@ function rewriteHome(html, map) {
     'var ids=new Set(["touch","fsguide","hint","hintmk","mpff","mp2-badge","mp2-drawer","coi"]);var obs=new MutationObserver(function(records){for(var r of records)for(var n of r.addedNodes){if(n.nodeType===1&&ids.has(n.id)&&n.parentNode!==stage)stage.appendChild(n);}});obs.observe(document.body,{childList:true});',
     '})();</script>'
   ].join("");
-  const about = belowGame;
-  html = html.replace("</pre>", "</pre>" + controls + about);
+  const bodyStart = html.indexOf('<body>');
+  const stageStart = html.indexOf('>', html.indexOf('<main id="game-stage"', bodyStart)) + 1;
+  const end = html.lastIndexOf('</body>');
+  if (bodyStart < 0 || stageStart <= bodyStart || end <= stageStart) throw new Error('Invalid player shell');
+  const player = html.slice(stageStart, end).replace('</pre>', () => '</pre>' + controls);
+  html = html.slice(0, bodyStart) + '<body><main id="game-stage" class="reading" aria-label="Max Payne 2 game">' +
+    PLAYER_CARD + belowGame + '<template id="player-template">' + storage + player +
+    '</template><script>(' + startPlayer.toString() + ')();</script>' + html.slice(end);
   return html;
 }
 
@@ -743,7 +886,8 @@ export default {
       try {
         const [asset, map] = await Promise.all([
           env.ASSETS.fetch(request),
-          getAssetMap().catch(() => null)
+          // Never wait for an upstream game server before serving the site.
+          caches.default.match(MAP_CACHE_KEY).then(hit => hit ? hit.json() : null).catch(() => null)
         ]);
         if (asset.ok) {
           const html = rewriteHome(await asset.text(), map);
