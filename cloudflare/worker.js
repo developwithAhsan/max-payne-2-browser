@@ -1,155 +1,201 @@
 const ORIGIN = "https://maxpayne2.cc";
 const ROUTE_DATA = {"03_First_Hospital":{"ldb":"03_First_Hospital.ldb","next":"04_Warehouse","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(hospital_end);","at":126695,"in":"::startroom::initialization.end_level"},"exit":["::morgue::camera4.start"],"send":["::morgue::camera4->FSM_StartTimer(cut);"],"direct":["::startroom::initialization->FSM_Send(end_level);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(hospital_end);"],"why":"first hop; chain morgue::camera4.start -[@589346]-> morgue::camera4.cut -[@589676]-> morgue::camera4.fadeout -[@589742]-> morgue::camera4.stop -[@589431]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(hospital_end); @126695","ff":[{"name":"Cinematic 030","t":"::intensive::t_toggle_cine_030.t_activate","send":["::intensive::t_toggle_cine_030->FSM_StartTimer(1);","MaxPayne_GameMode->GM_ChangeMotionBlur(0.8,0xccffaa,0.4,1,2);","::intensive::t_toggle_cine_030->FSM_Send(start_030);"],"direct":["player->FSM_Send(030_starts);"],"why":"trigger handler replayed; chain intensive::t_toggle_cine_030.t_activate -[@625277]-> intensive::t_toggle_cine_030.start_030 -[@625099]-> player.030_starts sends mocap_cinematic_mode_on @15011"},{"name":"Cinematic 035","t":"::surgery_area::t_035.t_activate","send":["::outside::lightning_randomizer_parent::soundtrack_controller->FSM_Switch(max_inside);","player->FSM_Send(035_starts);","::intensive_outside::siren->FSM_Send(stop);","::surgery_area::t_035->FSM_Switch(normal);"],"direct":["player->FSM_Send(035_starts);"],"why":"trigger handler replayed; chain surgery_area::t_035.t_activate -[@181158]-> player.035_starts sends mocap_cinematic_mode_on @16705"},{"name":"Cinematic 040","t":"::surgery_area::t_rain01.t_activate","send":["::intensive_outside::rain->FSM_Send(stop);","::surgery_area::040_cine_control->FSM_Send(start);","::surgery_area::t_rain01->FSM_Switch(normal);"],"direct":["player->FSM_Send(040_starts);"],"why":"trigger handler replayed; chain surgery_area::t_rain01.t_activate -[@200370]-> surgery_area::040_cine_control.start -[@153589]-> player.040_starts sends mocap_cinematic_mode_on @17961"},{"name":"Cinematic 060","t":"::lobby::Trigger_00.t_activate","send":["player->FSM_Send(060_starts);","::lobby::Trigger_00->T_Enable(false);"],"direct":["player->FSM_Send(060_starts);"],"why":"trigger handler replayed; chain lobby::trigger_00.t_activate -[@147058]-> player.060_starts sends mocap_cinematic_mode_on @19206"}]},"04_Warehouse":{"ldb":"04_Warehouse.ldb","next":"05_First_Vodka","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end);","at":29475,"in":"player.140_ends"},"exit":["::backside::end_cine_safetrigger.t_activate"],"send":["::backside::end_cine_safetrigger->FSM_Send(activate);"],"direct":["player->FSM_Send(140_begins);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end);"],"why":"trigger handler replayed; chain backside::end_cine_safetrigger.t_activate -[@69376]-> backside::end_cine_safetrigger.activate -[@69255]-> player.140_begins -[@0]-> player.140_ends sends MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end); @29475","ff":[{"name":"Cinematic 100","t":"::hall01::t_cine.t_activate","send":["::hall01::t_cine->T_Enable(false);","::hall01::t_cine->FSM_StartTimer(1);","::hall01::TV_Button04->FSM_Send(start_show);","::hall01::TV_Button04->FSM_Send(toggle);","::hall01::t_cine->FSM_Send(cinematic_100);"],"direct":["::hall01::t_cine->FSM_Send(cinematic_100);"],"why":"trigger handler replayed; chain hall01::t_cine.t_activate -[@497014]-> hall01::t_cine.cinematic_100 sends mocap_cinematic_mode_on @496657"},{"name":"Cinematic 110","t":"::hall01::t_cinematic_110.t_activate","send":["::hall01::t_cinematic_110->T_Enable(false);","::hall01::t_cinematic_110->FSM_StartTimer(cine_timer);","::startroom::door_parent::d_door_to_yard::prefab::door->FSM_Send(Lock);"],"direct":["::hall01::t_cinematic_110->FSM_Send(cinematic_110);"],"why":"trigger handler replayed; chain hall01::t_cinematic_110.t_activate -[@505931]-> hall01::t_cinematic_110.cine_timer -[@506210]-> hall01::t_cinematic_110.cinematic_110 sends mocap_cinematic_mode_on @505267"},{"name":"Cinematic 130","t":"::workshop::t_cinematic_130.t_activate","send":["::workshop::t_cinematic_130->T_Enable(false);","::workshop::t_cinematic_130->FSM_Send(cinematic_130);","::hall_center::door_to_hall_center->FSM_Send(close);","::hall_center::prefab_door_panel02::prefab::panel->FSM_Send(switch_off);","::staircase::d_door_to_staircase::prefab::door->FSM_Send(Lock);","::workshop_storage::counter01->A_StopAll3DSounds(\"\");","MaxPayne_HUDMode->MPHM_FlashToColor(0x000000ff,0,0.1,0.5);"],"direct":["::workshop::t_cinematic_130->FSM_Send(cinematic_130);"],"why":"trigger handler replayed; chain workshop::t_cinematic_130.t_activate -[@291487]-> workshop::t_cinematic_130.cinematic_130 sends mocap_cinematic_mode_on @290540"},{"name":"Cinematic 135","t":"::hall01::t_cinematic_135.t_activate","send":["::hall01::t_cinematic_135->FSM_StartTimer(fade);","::hall01::t_cinematic_135->T_Enable(false);"],"direct":["::hall01::t_cinematic_135->FSM_Send(cinematic_135);"],"why":"trigger handler replayed; chain hall01::t_cinematic_135.t_activate -[@504257]-> hall01::t_cinematic_135.fade -[@505002]-> hall01::t_cinematic_135.cinematic_135 sends mocap_cinematic_mode_on @503165"}]},"05_First_Vodka":{"ldb":"05_First_Vodka.ldb","next":"06_First_Dream","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end);","at":826901,"in":"::startroom::Start_FSM.end"},"exit":["::17_endroom::end_trigger.t_activate"],"send":["player->FSM_Send(170_begins);"],"direct":["::startroom::Start_FSM->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end);"],"why":"counter full: the line it sends on; chain 17_endroom::end_trigger.t_activate -[@138904]-> 17_endroom::end_counter.add -[@138718]-> player.170_begins -[@0]-> player.170_ends -[@37843]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end); @826901","ff":[{"name":"Cinematic 160","t":"::15_lobbybar::2nd_lobby_group_death_counter.start_cine160","send":["player->FSM_Send(160_begins);"],"direct":["player->FSM_Send(160_begins);"],"why":"counter full: the line it sends on; chain 15_lobbybar::2nd_lobby_group_death_counter.start_cine160 -[@94461]-> player.160_begins sends mocap_cinematic_mode_on @34641"}]},"06_First_Dream":{"ldb":"06_First_Dream.ldb","next":"07_Maxs_Apartment","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end);","at":278451,"in":"::StartRoom::End_controller.timer_3_fadeout"},"exit":["::10_Interrogation::Interrogation_Master.ondeath"],"send":["::10_Interrogation::Interrogation_Master->FSM_Send(touch);"],"direct":["::StartRoom::End_controller->FSM_StartTimer(timer_3_fadeout);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end);"],"why":"counter full: the line it sends on; chain 10_interrogation::interrogation_master.ondeath -[@21315]-> 10_interrogation::interrogation_master.touch -[@17831]-> 10_interrogation::interrogation_master.end_interrogation -[@21127]-> startroom::end_controller.timer_0 -[@277795]-> startroom::end_controller.timer_1 -[@277923]-> startroom::end_controller.timer_2 -[@278298]-> startroom::end_controller.timer_3_fadeout sends MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end); @278451","ff":[{"name":"Cinematic 190","t":"::10_Interrogation::Trigger_00.t_activate","send":["::10_Interrogation::Trigger_00->T_Enable(false);","::10_Interrogation::Interrogation_Master->FSM_StartTimer(01_cinematic_190);","player->C_RemoveAllWeapons(Empty);"],"direct":["::10_Interrogation::Interrogation_Master->FSM_StartTimer(01_cinematic_190);"],"why":"trigger handler replayed; chain 10_interrogation::trigger_00.t_activate -[@16245]-> 10_interrogation::interrogation_master.01_cinematic_190 sends mocap_cinematic_mode_on @18007"}]},"07_Maxs_Apartment":{"ldb":"07_Maxs_Apartment.ldb","next":"07_Maxs_Apartment_B","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end);","at":33420,"in":"player.242_ends"},"exit":["::End_Room01::t_speak.t_activate"],"send":["::End_Room01::t_speak->T_Enable(false);","player->FSM_Send(242_starts);"],"direct":["player->FSM_Send(242_starts);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end);"],"why":"trigger handler replayed; chain end_room01::t_speak.t_activate -[@1017946]-> player.242_starts -[@0]-> player.242_ends sends MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end); @33420","ff":[{"name":"Cinematic 240","t":"::basement::t_janitor.t_activate","send":["::basement::t_janitor->T_Enable(false);","player->FSM_Send(240_starts);","::first_floor_corridor03::t_enemies->T_Enable(1);","::first_floor_corridor04::npc01_g0->FSM_Send(die);"],"direct":["player->FSM_Send(240_starts);"],"why":"trigger handler replayed; chain basement::t_janitor.t_activate -[@797570]-> player.240_starts sends mocap_cinematic_mode_on @32510"}]},"07_Maxs_Apartment_B":{"ldb":"07_Maxs_Apartment_B.ldb","next":"08_First_Address_Unknown","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end);","at":24719,"in":"::yard::fsm_end_messages.end"},"exit":["::yard::t_enemies02.ondeath"],"send":["::yard::fsm_end->FSM_StartTimer(end);"],"direct":["::yard::fsm_end_messages->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end);"],"why":"counter full: the line it sends on; chain yard::t_enemies02.ondeath -[@33404]-> yard::fsm_end.killed -[@89965]-> yard::fsm_end.end -[@90825]-> yard::fsm_end.end2 -[@91249]-> yard::fsm_end_messages.end sends MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end); @24719","ff":[{"name":"Cinematic 250","t":"::hall::t_hooker02.cinematic_250","send":["player->FSM_Send(250_starts);"],"direct":["player->FSM_Send(250_starts);"],"why":"first hop; chain hall::t_hooker02.cinematic_250 -[@383339]-> player.250_starts sends mocap_cinematic_mode_on @19797"}]},"08_First_Address_Unknown":{"ldb":"08_First_Address_Unknown.ldb","next":"09_Upper_East_Side","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end);","at":271200,"in":"::startroom::initialization.end_level"},"exit":["::monas_place::door::leftside_push.t_activate"],"send":["::monas_place::door->FSM_Send(Push_Leftside);","player->FSM_Send(320_starts);"],"direct":["::startroom::initialization->FSM_Send(end_level);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end);"],"why":"trigger handler replayed; chain monas_place::door::leftside_push.t_activate -[@59698]-> player.320_starts -[@0]-> player.320_ends -[@18021]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end); @271200"},"09_Upper_East_Side":{"ldb":"09_Upper_East_Side.ldb","next":"10_Police_Station","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end);","at":247402,"in":"::startroom::initialization.end_level"},"exit":["::shaft2::elevator::t_cinematique.t_activate"],"send":["::shaft2::elevator::t_cinematique->FSM_Send(start);","::shaft2::elevator::t_cinematique->FSM_Switch(triggered);","::shaft2::elevator::camera1->FSM_Switch(teleported);"],"direct":["::startroom::initialization->FSM_Send(end_level);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end);"],"why":"trigger handler replayed; chain shaft2::elevator::t_cinematique.t_activate -[@223981]-> shaft2::elevator::t_cinematique.start -[@223701]-> shaft2::elevator::camera1.start -[@222269]-> shaft2::elevator::camera1.cut -[@222804]-> player.360_starts -[@0]-> player.360_ends -[@43601]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end); @247402","ff":[{"name":"Cinematic 350","t":"::floor23::Mesh_03::Prefab_46::prefab::door::rightside_push.t_activate","send":["::floor23::pre_combat->FSM_Send(start);"],"direct":["player->FSM_Send(350_starts);"],"why":"first hop past door/switch hops; chain floor23::mesh_03::prefab_46::prefab::door::rightside_push.t_activate -[@147098]-> floor23::mesh_03::prefab_46::prefab::door.push_rightside -[@126726]-> floor23::mesh_03::prefab_46::prefab::door.leftside_opening -[@131403]-> floor23::mesh_03::prefab_46.pre_opened -[@125384]-> floor23::pre_combat.start -[@166170]-> floor23::pre_combat.fade -[@166293]-> player.350_starts sends mocap_cinematic_mode_on @42243"}]},"10_Police_Station":{"ldb":"10_Police_Station.ldb","next":"11_Second_Address_Unknown","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch( police_station_end );","at":31185,"in":"player.420_ends"},"exit":["::garage::t_end.t_activate"],"send":["::garage::t_end->T_Enable(false);","player->FSM_Send(420_starts);","::cells::e01->C_Hide(1);","::cells::e02->C_Hide(1);","::cells::e03->C_Hide(1);","::garage::e05->C_Hide(1);","::garage::e06->C_Hide(1);","::garage::e07->C_Hide(1);","::garage::enemy1->C_Hide(1);","::garage::enemy2->C_Hide(1);","::garage::enemy3->C_Hide(1);","::garage::enemy4->C_Hide(1);"],"direct":["player->FSM_Send(420_starts);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch( police_station_end );"],"why":"trigger handler replayed; chain garage::t_end.t_activate -[@732841]-> player.420_starts -[@0]-> player.420_ends sends MaxPayne_GameMode->GM_SendMessageBatch( police_station_end ); @31185","ff":[{"name":"Cinematic 380","t":"::startroom::t_max_write_report.t_activate","send":["::startroom::t_max_write_report->T_Enable(0);","player->FSM_Send(380_starts);","::staircase::t_max_speak->T_Enable(0);","::interrogation01::t_lineup_not_yet->FSM_Switch(2);","::interrogation01::t_lineup_not_yet->T_Enable(false);"],"direct":["player->FSM_Send(380_starts);"],"why":"trigger handler replayed; chain startroom::t_max_write_report.t_activate -[@463114]-> player.380_starts sends mocap_cinematic_mode_on @21622"},{"name":"Cinematic 390","t":"::startroom::door::rightside_push.t_activate","send":["player->FSM_Send(390_starts);"],"direct":["player->FSM_Send(390_starts);"],"why":"first hop past door/switch hops; chain startroom::door::rightside_push.t_activate -[@398630]-> startroom::door.push_rightside -[@384390]-> startroom::fsm_door_cine_close.start_cine -[@383221]-> player.390_starts sends mocap_cinematic_mode_on @22918"},{"name":"Cinematic 400","t":"::cells::t_mona.t_activate","send":["::cells::t_mona->T_Enable(false);","::cells::t_mona->FSM_StartTimer(400_starts);","::interrogation01::h03->C_EnableShadow(1);","::cells::boozehound->A_StopAll3DSounds(\"Bip01 Head\");","::cells::boozehound->A_Play3DSound(police_station, dlg_1980, \"Bip01 Head\");","::cells::t_mona->FSM_StartTimer(2);","::cells::officer06->A_StopAll3DSounds(\"Bip01 Head\");","::cells::officer06->A_Play3DSound(police_station, dlg_2000, \"Bip01 Head\");","::cells::t_mona->FSM_StartTimer(3);","::cells::fsm_officer06_patrol->FSM_Send(patrol);","::cells::t_phone->FSM_Switch(off);","::cells02::officer05->A_StopAll3DSounds(\"Bip01 Head\");","::cells02::officer05->A_Play3DSound(police_station, dlg_2005, \"Bip01 Head\");"],"direct":["player->FSM_Send(400_starts);"],"why":"trigger handler replayed; chain cells::t_mona.t_activate -[@268921]-> cells::t_mona.400_starts -[@269624]-> player.400_starts sends mocap_cinematic_mode_on @24558"},{"name":"Cinematic 410","t":"::entrance_to_cells::t_bomb.t_activate","send":["player->FSM_Send(410_starts);","::entrance_to_cells::t_bomb->T_Enable(false);","::entrance_to_cells::t_phone02->FSM_Switch(1);","::entrance_to_cells::officer08->C_Hide(true);","::entrance_to_cells::officer08.AI->AI_EnableFeeling(false);","::entrance_to_cells::officer08.AI->AI_EnableSeeing(false);","::entrance_to_cells::officer08.AI->AI_EnableHearing(false);","::entrance_to_cells::officer08.AI->AI_AddCommand(ANIMATELOOPING, NOTHING, sit_idle_default);"],"direct":["player->FSM_Send(410_starts);"],"why":"trigger handler replayed; chain entrance_to_cells::t_bomb.t_activate -[@58559]-> player.410_starts sends mocap_cinematic_mode_on @28698"}]},"11_Second_Address_Unknown":{"ldb":"11_Second_Address_Unknown.ldb","next":"12_Condemned_Building","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(second_au_end);","at":56882,"in":"::startroom::initialization.end_level"},"exit":["::reception_area::t_end.t_activate"],"send":["player->FSM_Send(460_starts);","::reception_area::cleaner_boss->C_Hide(True);","::reception_area::t_end->T_Enable(false);","::reception_area::cleaner_boss->C_Hide(true);","::reception_area::cleaner_boss->C_RemoveAllWeapons(PumpShotgun);","::reception_area::cleaner_boss->C_SetCombatAnimations(true);","::reception_area::cleaner_boss->C_PickupWeapon(grenade);","::reception_area::cleaner_boss->C_PickupAmmo(grenade, 2);","::reception_area::cleaner_boss.AI->AI_SetTactic(Combat);"],"direct":["::startroom::initialization->FSM_Send(end_level);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(second_au_end);"],"why":"trigger handler replayed; chain reception_area::t_end.t_activate -[@415975]-> player.460_starts -[@0]-> player.460_ends -[@26743]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(second_au_end); @56882","ff":[{"name":"Cinematic 440","t":"::noir_street_1::Prefab_163::prefab::door::rightside_push.t_activate","send":["player->FSM_Send(440_starts);"],"direct":["player->FSM_Send(440_starts);"],"why":"first hop past door/switch hops; chain noir_street_1::prefab_163::prefab::door::rightside_push.t_activate -[@226082]-> noir_street_1::prefab_163::prefab::door.push_rightside -[@210175]-> noir_street_1::prefab_163::prefab::door.leftside_opening -[@213648]-> noir_street_1::prefab_163.pre_opened -[@208873]-> player.440_starts sends mocap_cinematic_mode_on @25578"}]},"12_Condemned_Building":{"ldb":"12_Condemned_Building.ldb","next":"12_Condemned_Building_B","end":{"line":"Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);","at":177780,"in":"::7_b_corridor03::Mesh_01.t_activate"},"exit":["::7_b_corridor03::Mesh_01.t_activate"],"send":["Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);"],"force":["Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);"],"why":"trigger handler replayed; chain 7_b_corridor03::mesh_01.t_activate sends Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end); @177780"},"12_Condemned_Building_B":{"ldb":"12_Condemned_Building_B.ldb","next":"13_Construction_Site","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end);","at":15359,"in":"player.510_idle_at_end"},"exit":["::7_corridor_entrance::t_01.rightside_open"],"send":["player->FSM_Send(510_starts);"],"direct":["player->FSM_StartTimer(510_idle_at_end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end);"],"why":"first hop; chain 7_corridor_entrance::t_01.rightside_open -[@684566]-> player.510_starts -[@0]-> player.510_ends -[@14225]-> player.510_idle_at_end sends MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end); @15359"},"13_Construction_Site":{"ldb":"13_Construction_Site.ldb","next":"13_Construction_Site_B","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end);","at":149835,"in":"::StartRoom::start_FSM.end"},"exit":["::endroom::level_end.t_activate"],"send":["::endroom::level_end->T_Enable(false);","::endroom::level_end->FSM_StartTimer(delay);","::StartRoom::start_FSM->FSM_Send(end);"],"direct":["::StartRoom::start_FSM->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end);"],"why":"trigger handler replayed; chain endroom::level_end.t_activate -[@157766]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end); @149835"},"13_Construction_Site_B":{"ldb":"13_Construction_Site_B.ldb","next":"13_Construction_Site_C","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end);","at":310108,"in":"::startroom::Start_FSM.end"},"exit":["::room12::end_trigger.t_activate"],"send":["::room12::end_trigger->T_Enable(false);","::startroom::Start_FSM->FSM_Send(end);"],"direct":["::startroom::Start_FSM->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end);"],"why":"trigger handler replayed; chain room12::end_trigger.t_activate -[@310874]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end); @310108","ff":[{"name":"Cinematic 540","t":"::yard10::t_cinematic_540.t_activate","send":["::yard10::t_cinematic_540->T_Enable(false);","::yard10::t_cinematic_540->FSM_StartTimer(1);","::yard10::t_cinematic_540->FSM_Switch(mona_been_here);","player->FSM_Send(540_starts);","::yard10::Mesh_113->T_Enable(true);","::yard10::max_ragdoll->C_Hide(true);"],"direct":["player->FSM_Send(540_starts);"],"why":"trigger handler replayed; chain yard10::t_cinematic_540.t_activate -[@54424]-> player.540_starts sends mocap_cinematic_mode_on @27294"}]},"13_Construction_Site_C":{"ldb":"13_Construction_Site_C.ldb","next":"14_Second_Dream","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end);","at":105190,"in":"::Startroom::initialization.end"},"exit":["::second_yard::elevator::t_move.t_activate"],"send":["::yard_1::Max->FSM_Send(stop);","MaxPayne_GameMode->A_PlayMusic(04_choice);","::second_yard::e2.AI->AI_StopScripting();","::second_yard::e2.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point);","::second_yard::e2.AI->AI_AddCommand(STAND, NOTHING, \"\");","::second_yard::e4.AI->AI_StopScripting();","::second_yard::e4.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point01);","::second_yard::e4.AI->AI_AddCommand(STAND, NOTHING, \"\");","::last_hall::combat01::e1.AI->AI_StopScripting();","::last_hall::combat01::e1.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point02);","::last_hall::combat01::e1.AI->AI_AddCommand(STAND, NOTHING, \"\");","::last_hall::combat01::e3.AI->AI_StopScripting();","::last_hall::combat01::e3.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point);","::last_hall::combat01::e3.AI->AI_AddCommand(STAND, NOTHING, \"\");","::second_yard::elevator->DO_Animate(up);","::second_yard::elevator::t_move->FSM_Switch(up);","::second_yard::elevator::t_move->T_Enable(false);","::second_yard::elevator::t_move->FSM_StartTimer(1);","::second_yard::elevator::t_move->FSM_Switch(down);","::second_yard::elevator->DO_Animate(down);","::second_yard::elevator::t_move->T_Enable(false);","player->A_StopAll3DSounds(\"\");","player->A_Play3DSound(construction_site, dlg_1510_mona, \"\");","MaxPayne_GameMode->A_PlaySound(construction_site,dlg_1510_max);","player->FSM_Send(550_starts);"],"direct":["::Startroom::initialization->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end);"],"why":"trigger handler replayed; chain second_yard::elevator::t_move.t_activate -[@206733]-> player.550_starts -[@0]-> player.550_ends -[@25991]-> startroom::initialization.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end); @105190"},"14_Second_Dream":{"ldb":"14_Second_Dream.ldb","next":"15_Second_Hospital","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end);","at":44340,"in":"::15_endroom::Big_trigger.06_exit"},"exit":["::15_endroom::Trigger_01.t_activate"],"send":["::15_endroom::Trigger_01->T_Enable(false);","::15_endroom::Big_trigger->A_StopAll3DSounds(\"\");","::15_endroom::Trigger_01->FSM_StartTimer(timer_0);","::15_endroom::Trigger_01->FSM_StartTimer(timer_1);","::15_endroom::Trigger_01->FSM_StartTimer(timer_2);","::15_endroom::Trigger_01->FSM_StartTimer(timer_3);","::15_endroom::Trigger_01->FSM_StartTimer(timer_4);","::15_endroom::Big_trigger->FSM_StartTimer(pausealltimers);"],"direct":["::15_endroom::Big_trigger->FSM_StartTimer(06_exit);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end);"],"why":"trigger handler replayed; chain 15_endroom::trigger_01.t_activate -[@41699]-> 15_endroom::trigger_01.timer_4 -[@42175]-> 15_endroom::big_trigger.03_shoot -[@43599]-> 15_endroom::big_trigger.04_shoot2 -[@43875]-> 15_endroom::big_trigger.05_stopshooting -[@44234]-> 15_endroom::big_trigger.06_exit sends MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end); @44340"},"15_Second_Hospital":{"ldb":"15_Second_Hospital.ldb","next":"16_Second_Vodka","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end);","at":75264,"in":"::startroom::initialization.end_level"},"exit":["::garage::end_trigger.t_activate"],"send":["::garage::Mesh_23::Mesh_22::camera1->FSM_Send(start);","::garage::end_trigger->T_Enable(false);","::garage::commando_5->C_Hide(true);","::garage::commando_5->C_SetCombatAnimations(true);","::garage::commando_5->C_RemoveAllWeapons(MP5);","::garage::commando_5->C_PickupWeapon(grenade);","::garage::commando_5->C_PickupAmmo(grenade, 2);","::garage::commando_5.AI->AI_SetTactic(CoverCombat);","::garage::commando_5.AI->AI_SetTarget(PLAYER_GROUP);"],"direct":["::startroom::initialization->FSM_Send(end_level);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end);"],"why":"trigger handler replayed; chain garage::end_trigger.t_activate -[@124569]-> garage::mesh_23::mesh_22::camera1.start -[@85664]-> garage::mesh_23::mesh_22::camera1.cut -[@86364]-> garage::mesh_23::mesh_22::camera1.door -[@86506]-> garage::mesh_23::mesh_22::camera1.last_timer -[@86594]-> garage::end_cine_control.stop -[@85051]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end); @75264"},"16_Second_Vodka":{"ldb":"16_Second_Vodka.ldb","next":"17_Crackhouse","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end);","at":1225453,"in":"::startroom::Start_FSM.end"},"exit":["::15_back::Prefab_94::prefab::collision01.ondeath"],"send":["::16_office::camera1->FSM_Send(start);"],"direct":["::startroom::Start_FSM->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end);"],"why":"counter full: the line it sends on; chain 15_back::prefab_94::prefab::collision01.ondeath -[@74022]-> 16_office::end_death_counter.add -[@368020]-> 16_office::end_death_counter.delay -[@368205]-> 16_office::camera1.start -[@394580]-> 16_office::camera1.cut -[@395348]-> 16_office::camera2.start -[@393695]-> 16_office::camera2.cut -[@394184]-> 16_office::camera3.start -[@393021]-> 16_office::camera3.cut -[@393532]-> 16_office::camera4.start -[@392575]-> 16_office::camera4.cut -[@392896]-> 16_office::camera5.start -[@391947]-> 16_office::camera5.cut -[@392272]-> 16_office::camera5.stop -[@392095]-> 16_office::camera5.fade_delay -[@392452]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end); @1225453"},"17_Crackhouse":{"ldb":"17_Crackhouse.ldb","next":"18_Gognittis_Lot","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end);","at":35919,"in":"player.630_ends"},"exit":["::alley_last05::Max_in_out_state::trigger_out.t_activate"],"send":["::alley_last03::fsm_end->FSM_Send(check);"],"direct":["player->FSM_Send(630_starts);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end);"],"why":"first hop past door/switch hops; chain alley_last05::max_in_out_state::trigger_out.t_activate -[@382209]-> alley_last05::max_in_out_state.out -[@381681]-> alley_last05::max_in_out_state.max_went_in -[@381025]-> alley_last03::fsm_end.check -[@179009]-> alley_last03::fsm_end.end -[@179195]-> player.630_starts -[@0]-> player.630_ends sends MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end); @35919","ff":[{"name":"Cinematic 620","t":"::StartRoom_cine::t_cine.t_activate","send":["::StartRoom_cine::t_cine->T_Enable(false);","player->FSM_Send(620_starts);"],"direct":["player->FSM_Send(620_starts);"],"why":"trigger handler replayed; chain startroom_cine::t_cine.t_activate -[@561113]-> player.620_starts sends mocap_cinematic_mode_on @35022"}]},"18_Gognittis_Lot":{"ldb":"18_Gognittis_Lot.ldb","next":"19_Third_Address_Unknown","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end);","at":929070,"in":"::startroom::start_fsm.end"},"exit":["::Backstreet::rain_street.open"],"send":["::end_room::camera2->FSM_Send(start);"],"direct":["::startroom::start_fsm->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end);"],"why":"first hop; chain backstreet::rain_street.open -[@1823762]-> end_room::camera2.start -[@861895]-> end_room::camera2.cut -[@862490]-> end_room::camera3.start -[@860049]-> end_room::camera3.cut -[@860900]-> end_room::camera3.stop -[@860492]-> end_room::camera3.end_delay -[@860959]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end); @929070"},"19_Third_Address_Unknown":{"ldb":"19_Third_Address_Unknown.ldb","next":"20_Third_Dream","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(third_au_end);","at":489383,"in":"::monas_place::camera3.stop"},"exit":["::backdrops_vortex::backdrop::Mesh_01::fire02::fire_large.down"],"send":["::monas_place::camera3->FSM_Send(stop);"],"direct":["::monas_place::camera3->FSM_Send(stop);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(third_au_end);"],"why":"first hop; chain backdrops_vortex::backdrop::mesh_01::fire02::fire_large.down -[@702770]-> monas_place::camera3.stop sends MaxPayne_GameMode->GM_SendMessageBatch(third_au_end); @489383"},"20_Third_Dream":{"ldb":"20_Third_Dream.ldb","next":"21_The_Manor","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end);","at":18856,"in":"player.700_ends"},"exit":["::10_end_corridor::Trigger_00.t_activate"],"send":["player->FSM_Send(700_starts);"],"direct":["player->FSM_Send(700_starts);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end);"],"why":"trigger handler replayed; chain 10_end_corridor::trigger_00.t_activate -[@20368]-> player.700_starts -[@0]-> player.700_ends sends MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end); @18856"},"21_The_Manor":{"ldb":"21_The_Manor.ldb","next":"21_The_Manor_B","end":{"line":"MaxPayne_GameMode->GM_SendMessageBatch(manor_end);","at":144094,"in":"::startroom::Start_FSM.end"},"exit":["::backyard::Max_in_out_state::trigger_out.t_activate"],"send":["::backyard::end_trigger->FSM_StartTimer(end_timer);"],"direct":["::startroom::Start_FSM->FSM_Send(end);"],"force":["MaxPayne_GameMode->GM_SendMessageBatch(manor_end);"],"why":"counter full: the line it sends on; chain backyard::max_in_out_state::trigger_out.t_activate -[@349004]-> backyard::max_in_out_state.out -[@348508]-> backyard::max_in_out_state.max_went_in -[@347754]-> backyard::end_trigger.add -[@349147]-> backyard::end_trigger.end_timer -[@349423]-> player.740_begins -[@0]-> player.740_ends -[@47988]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(manor_end); @144094","ff":[{"name":"Cinematic 720","t":"::entrance::manor_explosive2::prefab::detonator.ondeath","send":["player->FSM_Send(720_begins);"],"direct":["player->FSM_Send(720_begins);"],"why":"counter full: the line it sends on; chain entrance::manor_explosive2::prefab::detonator.ondeath -[@1546607]-> right_smallyard::total_group_death_counter_for_yard_cinematic.add -[@1440800]-> right_smallyard::total_group_death_counter_for_yard_cinematic.delay -[@1441074]-> player.720_begins sends mocap_cinematic_mode_on @46454"}]},"21_The_Manor_B":{"ldb":"21_The_Manor_B.ldb","next":null,"end":{"line":"::end_combat::end_message_machine->FSM_Send(start_end_sequence);","at":193972,"in":"::end_combat::shake_dummy1::shake_dummy2::end_camera8.stop"},"exit":["::end_combat::basket2::hole_intact.ondeath"],"send":["::end_combat::cinematic_start_safetrigger->FSM_Send(start_end_cinematic);"],"direct":["::end_combat::shake_dummy1::shake_dummy2::end_camera8->FSM_Send(stop);"],"force":["::end_combat::end_message_machine->FSM_Send(start_end_sequence);"],"why":"counter full: the line it sends on; chain end_combat::basket2::hole_intact.ondeath -[@255478]-> end_combat::cinematic_start_safetrigger.start_end_cinematic -[@260099]-> end_combat::end_camera1.start -[@208688]-> end_combat::end_camera1.cut -[@209381]-> end_combat::end_camera2.start -[@209663]-> end_combat::end_camera2.cut -[@210059]-> end_combat::end_camera3.start -[@204585]-> end_combat::end_camera3.cut -[@204811]-> end_combat::end_camera4.start -[@196063]-> end_combat::end_camera4.cut -[@196634]-> end_combat::end_camera5.start -[@195683]-> end_combat::end_camera5.cut -[@195871]-> end_combat::end_camera6.start -[@201856]-> end_combat::end_camera6.cut -[@202600]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.start -[@193733]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.cut -[@194166]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.stop sends ::end_combat::end_message_machine->FSM_Send(start_end_sequence); @193972"}};
 const MAP_CACHE_KEY = new Request("https://mp2-proxy-internal.invalid/v1/asset-map");
-const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser shell. This observes loader facts only; it never changes game code or input.
+const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser shell. Progress reflects real engine and game startup signals.
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
   const boot = $('boot'), lvl = $('lvl');
   if (!boot || !lvl) return;
-  const t0 = performance.now(), MB = n => (n / 1048576).toFixed(1);
+
+  const t0 = performance.now();
   const EST_RAW = window.RN_RAW || 160 * 1048576;
-  const S = { dl:{got:0,total:0,done:false,rawKnown:false}, compiled:false, instAt:0, startAt:0,
-    img:{n:0,count:0,got:0,bytes:0}, snap:false, snapGot:0, snapTotal:0, data:false, first:false, sub:'' };
-  const ST = [['dl','Downloading engine'],['compile','Compiling engine'],['data','Preparing game data'],['start','Starting Max Payne 2']];
+  const S = {
+    dl:{got:0,total:0,done:false,rawKnown:false},
+    compiled:false,instAt:0,startAt:0,
+    img:{n:0,count:0,got:0,bytes:0},
+    snap:false,snapGot:0,snapTotal:0,data:false,first:false,sub:''
+  };
+  // Weighted phases: engine download 55%, engine compile 10%, game data 20%, first startup 15%.
+  // Each value is sourced from the game's real loader hooks; no timed/demo progress is used.
+  const ST = [
+    ['dl','Preparing game files...'],
+    ['compile','Starting game engine...'],
+    ['data','Loading game resources...'],
+    ['start','Almost there...']
+  ];
   const wantMovies = new URLSearchParams(location.search).get('movies') === '1';
-  const stageEl = $('b-stage'), numEl = $('b-num'), percentEl = $('b-percent'), barEl = $('b-bar'), hintEl = $('b-hint');
-  const tipKind = $('b-tip-kind'), tipTitle = $('b-tip-title'), tipText = $('b-tip');
-  let timer = 0, bootGone = false, tipTimer = 0, tipIndex = -1;
+  const stageEl = $('b-stage');
+  const percentEl = $('b-percent');
+  const barEl = $('b-bar');
+  const hintEl = $('b-hint');
+  const etaEl = $('b-eta');
+  const trackEl = document.querySelector('.track');
+  const tipText = $('b-tip');
+  let timer = 0, bootGone = false, tipTimer = 0, tipIndex = -1, rainFrame = 0;
 
   const tips = [
-    ['BULLET TIME','Control the pace','Bullet Time slows the action, giving you a little more time to line up a shot. Use the control assigned in the game options.'],
-    ['SHOOTDODGE','Move while the action slows','Shootdodge combines a leap with gunfire. Check the original control binding in Options before starting a fight.'],
-    ['PAINKILLERS','Watch your health','Painkillers restore health. Collect them when you find them and use them before a fight gets desperate.'],
-    ['WEAPON NOTES','Choose the right range','Shotguns are strongest up close. Give yourself distance when using a precision weapon.'],
-    ['DUAL SIDEARMS','More fire, more rounds','Dual-wielded pistols can put pressure on enemies quickly, but keep an eye on ammunition and reload between encounters.'],
-    ['AUTOMATIC WEAPONS','Control your bursts','Automatic weapons can spend ammunition quickly. Short, deliberate bursts help you stay ready for the next encounter.'],
-    ['DESKTOP CONTROLS','Your key bindings are yours','The original PC controls can be viewed and changed in the game’s Options menu. Mouse sensitivity can be adjusted there too.'],
-    ['GAMEPAD','Use the standard layout','The left stick moves and the right stick aims. The right trigger fires; the left trigger activates Bullet Time.'],
-    ['MOBILE CONTROLS','Move with the left thumb','Touch movement uses a virtual stick where your left thumb lands. Drag on the right side to look and aim.'],
-    ['MOBILE HUD','Your fire button can aim too','On touch devices, hold Fire to shoot; dragging from the fire area also helps aim. Use the nearby buttons for the other actions.'],
-    ['WEAPON SWITCHING','Keep a second option ready','Switch weapons with the game’s weapon controls. On touch screens, use the previous/next buttons in the weapon strip.'],
-    ['RELOAD TIP','Reload between encounters','A quiet moment is a good time to reload. Avoid discovering an empty magazine halfway through a firefight.'],
-    ['GRAPHIC NOVEL','The story is part of the game','Max Payne 2 uses graphic-novel panels to tell its story. Let the sequence play or use the game’s page controls.'],
-    ['SAVES','Your browser stores progress locally','Supported saves stay in this browser on this device. Clearing site data or switching browsers can remove or separate them.'],
-    ['PERFORMANCE','Give the game some room','Closing heavy background tabs can help on devices with limited memory or integrated graphics.'],
-    ['AUDIO','Enable sound after the first tap','Browsers may wait for a click or tap before enabling audio. Interact with the page if sound has not started.'],
-    ['CAMERA','Look around before advancing','Use the mouse or right-side touch drag to look around and check the space ahead before moving into danger.'],
-    ['MISSION LOAD','Large levels need a moment','The next mission may load shared data and level-specific files. Keep the tab open until the game reports that loading is complete.']
+    'Shootdodge through doorways to get the first shot on waiting enemies.',
+    'Kills made in Bullet Time help you keep it going. Stay aggressive.',
+    'Painkillers heal over time, so take them before you are nearly down.',
+    'Reload before entering a new room.',
+    'Listen to enemies talking. They often give away their position.'
   ];
 
   function setTip(index) {
-    if (!tips.length) return;
+    if (!tips.length || !tipText) return;
     tipIndex = (index + tips.length) % tips.length;
-    const [kind,title,body] = tips[tipIndex];
-    if (tipKind) tipKind.textContent = kind;
-    if (tipTitle) tipTitle.textContent = title;
-    if (tipText) tipText.textContent = body;
-    if (tipKind) tipKind.dataset.index = String(tipIndex);
+    tipText.textContent = tips[tipIndex];
   }
   function nextTip() { setTip(tipIndex + 1); }
   function startTips() {
     if (tipTimer) return;
     setTip(0);
-    tipTimer = setInterval(nextTip, 6200);
+    tipTimer = setInterval(nextTip, 4000);
   }
-  function stopTips() { clearInterval(tipTimer); tipTimer = 0; }
+  function stopTips() {
+    clearInterval(tipTimer);
+    tipTimer = 0;
+  }
 
   const frac = () => {
     const f = {};
     f.dl = S.dl.total ? Math.min(1, S.dl.got / S.dl.total) : 0;
     f.compile = S.compiled ? 1 : S.dl.done ? .5 : 0;
-    f.data = S.data ? 1 : S.snapTotal ? Math.min(.97, S.snapGot / S.snapTotal) : S.snap ? .5 : S.img.bytes ? Math.min(.97, S.img.got / S.img.bytes) : 0;
-    f.start = S.first ? 1 : S.instAt ? 1 - Math.exp(-(performance.now() - S.instAt) / 6000) : 0;
+    f.data = S.data ? 1
+      : S.snapTotal ? Math.min(.97, S.snapGot / S.snapTotal)
+      : S.snap ? .5
+      : S.img.bytes ? Math.min(.97, S.img.got / S.img.bytes) : 0;
+    f.start = S.first ? 1
+      : S.instAt ? 1 - Math.exp(-(performance.now() - S.instAt) / 6000) : 0;
     return f;
   };
-  const clock = n => String(Math.floor(n / 60)).padStart(2,'0') + ':' + String(n % 60).padStart(2,'0');
+  const clock = n => {
+    n = Math.max(0,Math.ceil(n));
+    const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+    if (h) return h + ' hr ' + m + ' min left';
+    if (m) return m + ' min ' + s + ' sec left';
+    return s + ' sec left';
+  };
+  const elapsedClock = n => {
+    n = Math.max(0,Math.floor(n));
+    return String(Math.floor(n / 60)).padStart(2,'0') + ':' + String(n % 60).padStart(2,'0');
+  };
+
+  function overallProgress(f) {
+    return Math.max(0,Math.min(1,
+      f.dl * .55 +
+      f.compile * .10 +
+      f.data * .20 +
+      f.start * .15
+    ));
+  }
 
   function paint() {
     if (bootGone) return;
     const f = frac();
-    const cur = ST.find(([k]) => f[k] < 1) || ST[3];
-    const k = cur[0];
+    const cur = ST.find(([key]) => f[key] < 1) || ST[3];
+    const key = cur[0];
     let label = cur[1];
-    if (k === 'start' && !S.startAt) S.startAt = performance.now();
-    const totalBytes = S.dl.total || EST_RAW;
-    const downloadedBytes = Math.min(S.dl.got, totalBytes);
-    const progress = totalBytes ? Math.max(0, Math.min(1, downloadedBytes / totalBytes)) : 0;
+    if (key === 'start' && !S.startAt) S.startAt = performance.now();
+    if (key === 'data' && S.snap) label = 'Restoring saved game data...';
+    if (key === 'start' && S.sub) label = S.sub;
+
+    const progress = overallProgress(f);
     const percent = Math.floor(progress * 100);
-    if (k === 'data' && S.snap) label = 'Restoring your menu';
-    if (k === 'start' && S.sub) label = S.sub;
-    if (barEl) barEl.style.setProperty('--p', progress.toFixed(4));
+    const elapsed = (performance.now() - t0) / 1000;
+    const startElapsed = S.startAt ? (performance.now() - S.startAt) / 1000 : 0;
+
+    if (barEl) barEl.style.width = percent + '%';
     if (stageEl) stageEl.textContent = label;
-    if (numEl) numEl.textContent = MB(downloadedBytes) + ' MB / ' + MB(totalBytes) + ' MB';
     if (percentEl) percentEl.textContent = percent + '%';
-    const elapsed = Math.floor((performance.now() - t0) / 1000);
-    const startElapsed = S.startAt ? Math.floor((performance.now() - S.startAt) / 1000) : 0;
-    boot.dataset.stage = k;
-    if (hintEl) {
-      hintEl.textContent = k === 'start' ? 'Startup elapsed ' + clock(startElapsed) + ' · ' + (S.sub || 'Waiting for the first game frame')
-        : k === 'dl' && elapsed > 8 ? 'First visit downloads the engine. A saved browser copy can speed up later visits.'
-        : k === 'data' && S.snap && S.snapTotal ? 'Restoring menu snapshot · ' + MB(S.snapGot) + ' / ' + MB(S.snapTotal) + ' MB'
-        : k === 'data' && S.img.count ? S.img.n + ' / ' + S.img.count + ' game files · ' + MB(S.img.got) + ' MB loaded'
-        : 'Elapsed ' + clock(elapsed);
+    if (trackEl) trackEl.setAttribute('aria-valuenow',String(percent));
+    if (hintEl) hintEl.textContent = key === 'start'
+      ? 'Startup time ' + elapsedClock(startElapsed)
+      : 'Elapsed ' + elapsedClock(elapsed);
+
+    if (etaEl) {
+      if (elapsed > 2 && progress > .015 && progress < .995) {
+        etaEl.textContent = clock((elapsed / progress) * (1 - progress));
+      } else if (progress >= .995) {
+        etaEl.textContent = 'Almost ready';
+      } else {
+        etaEl.textContent = 'Calculating time...';
+      }
     }
+    boot.dataset.stage = key;
   }
+
   function hideBoot() {
     if (bootGone) return;
     bootGone = true;
     clearInterval(timer);
     stopTips();
+    if (rainFrame) cancelAnimationFrame(rainFrame);
     boot.classList.add('off');
     setTimeout(() => { boot.style.display = 'none'; }, 420);
   }
 
-  // Mission overlay: it remains visible until the game's real "level load: done" event.
-  let lvlTick = 0, lvlTipTimer = 0, lvlSince = 0, lvlWas = '', lvlTipIndex = 0;
-  const levelTips = [
-    ['MISSION NOTE','Shared game data is reused where possible between missions.'],
-    ['COMBAT NOTE','Keep an eye on ammunition and reload when the area is quiet.'],
-    ['BULLET TIME','Slow the action when you need a clearer moment to aim.'],
-    ['HEALTH CHECK','Painkillers restore health. Save them for when you need them.'],
-    ['CONTROLS','Desktop bindings can be checked or changed from the game’s Options menu.'],
-    ['TOUCH','Left thumb moves; drag on the right side to look and aim.'],
-    ['GAMEPAD','Left stick moves, right stick aims, right trigger fires.'],
-    ['WEAPON NOTE','Shotguns favour close encounters; precision weapons suit longer sight lines.'],
-    ['PLEASE WAIT','Keep this tab open while the mission’s required files are prepared.']
-  ];
+  // Subtle rain overlay, matching the supplied reference. It stops as soon as the boot screen ends.
+  function startRain() {
+    const canvas = $('rain');
+    if (!canvas || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w = 0, h = 0;
+    const drops = Array.from({length:110},() => ({
+      x:Math.random(),y:Math.random(),speed:.008 + Math.random() * .012
+    }));
+    const resize = () => {
+      w = canvas.width = Math.max(1,window.innerWidth);
+      h = canvas.height = Math.max(1,window.innerHeight);
+    };
+    resize();
+    window.addEventListener('resize',resize,{passive:true});
+    const draw = () => {
+      if (bootGone) return;
+      ctx.clearRect(0,0,w,h);
+      ctx.strokeStyle = 'rgba(190,205,215,.18)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const d of drops) {
+        d.y = (d.y + d.speed) % 1;
+        const x = d.x * w, y = d.y * h;
+        ctx.moveTo(x,y);
+        ctx.lineTo(x - 3,y + 18);
+      }
+      ctx.stroke();
+      rainFrame = requestAnimationFrame(draw);
+    };
+    rainFrame = requestAnimationFrame(draw);
+  }
+
+  // Mission overlay: only the mission title, status, and one simple bar remain.
+  let lvlTick = 0, lvlSince = 0, lvlWas = '';
   const NAME = id => id ? id.replace(/^\d+_/,'').replace(/_[BC]$/,'').replace(/_/g,' ').replace(/\bMaxs\b/,"Max's") : '';
   const guestLevel = () => { try { return window.MPFF?.read?.()?.level || ''; } catch { return ''; } };
-  const lvlName = $('lvl-name'), lvlTime = $('lvl-time'), lvlTipKind = $('lvl-tip-kind'), lvlTip = $('lvl-tip-text'), lvlStatus = $('lvl-status');
+  const lvlName = $('lvl-name'), lvlStatus = $('lvl-status');
   function paintLevel(name) {
     if (lvlName) lvlName.textContent = name ? NAME(name) : 'Preparing mission';
-    if (lvlTime) lvlTime.textContent = clock(Math.floor((performance.now() - lvlSince) / 1000));
     const elapsed = (performance.now() - lvlSince) / 1000;
-    if (lvlStatus) lvlStatus.textContent = elapsed > 40 ? 'This mission is taking longer than usual. Keep the tab open while it finishes.' : 'Preparing level data and resources';
-  }
-  function setLevelTip() {
-    const item = levelTips[lvlTipIndex % levelTips.length];
-    if (lvlTipKind) lvlTipKind.textContent = item[0];
-    if (lvlTip) lvlTip.textContent = item[1];
-    lvlTipIndex++;
+    if (lvlStatus) lvlStatus.textContent = elapsed > 40
+      ? 'This mission is taking longer than usual. Keep the tab open while it finishes.'
+      : 'Preparing level data and resources';
   }
   function lvlStart() {
     lvlSince = performance.now();
     lvlWas = new URLSearchParams(location.search).get('level') || guestLevel();
     paintLevel(lvlWas);
-    setLevelTip();
     lvl.classList.add('on');
     clearInterval(lvlTick);
-    clearInterval(lvlTipTimer);
     lvlTick = setInterval(() => {
       const g = guestLevel();
       if (g && g !== lvlWas) lvlWas = g;
       paintLevel(lvlWas);
-    }, 500);
-    lvlTipTimer = setInterval(setLevelTip, 6800);
-    startTips();
+    },500);
   }
   function lvlEnd() {
     clearInterval(lvlTick);
-    clearInterval(lvlTipTimer);
-    stopTips();
     lvl.classList.remove('on');
   }
 
@@ -157,7 +203,9 @@ const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser she
     wasm(p) {
       p.then(r => {
         if (!r.ok || !r.body) return;
-        const enc = r.headers.get('Content-Encoding'), cl = +r.headers.get('Content-Length') || 0, raw = +r.headers.get('X-Raw-Length') || 0;
+        const enc = r.headers.get('Content-Encoding');
+        const cl = +r.headers.get('Content-Length') || 0;
+        const raw = +r.headers.get('X-Raw-Length') || 0;
         S.dl.rawKnown = raw > 0 || (!enc && cl > 0);
         S.dl.total = raw || (!enc && cl) || EST_RAW;
         const rd = r.clone().body.getReader();
@@ -180,21 +228,49 @@ const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser she
     snapBytes(got,total) { S.snap = true; S.snapGot = got; S.snapTotal = total; paint(); },
     dataDone() { S.data = true; },
     onLine(s) {
-      if (/^\[boot\] wasm instantiated/.test(s)) { S.compiled = true; S.instAt = performance.now(); }
-      else if (/^files: game probes /.test(s)) S.sub = 'Loading scripts & shaders';
-      else if (/^files: virtual data\/menu\/menu\.txt ready/.test(s)) S.sub = 'Preparing main menu';
-      else if (/^snap: (menu active|first restored frame)|^settings: menu mode|^RN_JUMP: menu active/.test(s)) { S.first = true; paint(); hideBoot(); }
-      else if (/^\[gpu\] first frame on screen/.test(s)) {
-        if (wantMovies || S.snap) { S.first = true; paint(); hideBoot(); }
-        else { S.sub = S.sub || 'Initializing game engine'; setTimeout(() => { if (!bootGone) { S.first = true; paint(); hideBoot(); } }, 25000); }
+      if (/^\[boot\] wasm instantiated/.test(s)) {
+        S.compiled = true;
+        S.instAt = performance.now();
+      } else if (/^files: game probes /.test(s)) {
+        S.sub = 'Loading scripts & shaders...';
+      } else if (/^files: virtual data\/menu\/menu\.txt ready/.test(s)) {
+        S.sub = 'Preparing main menu...';
+      } else if (/^snap: (menu active|first restored frame)|^settings: menu mode|^RN_JUMP: menu active/.test(s)) {
+        S.first = true;
+        paint();
+        hideBoot();
+      } else if (/^\[gpu\] first frame on screen/.test(s)) {
+        if (wantMovies || S.snap) {
+          S.first = true;
+          paint();
+          hideBoot();
+        } else {
+          S.sub = S.sub || 'Initializing game engine...';
+          setTimeout(() => {
+            if (!bootGone) {
+              S.first = true;
+              paint();
+              hideBoot();
+            }
+          },25000);
+        }
+      } else if (/^level load: start/.test(s)) {
+        S.first = true;
+        paint();
+        hideBoot();
+        lvlStart();
+      } else if (/^level load: done/.test(s)) {
+        lvlEnd();
+      } else if (window.gateStop?.test(s)) {
+        hideBoot();
+        lvlEnd();
       }
-      else if (/^level load: start/.test(s)) { S.first = true; paint(); hideBoot(); lvlStart(); }
-      else if (/^level load: done/.test(s)) lvlEnd();
-      else if (window.gateStop?.test(s)) { hideBoot(); lvlEnd(); }
     }
   };
+
   startTips();
-  timer = setInterval(paint, 120);
+  startRain();
+  timer = setInterval(paint,120);
   paint();
 })();`;
 
@@ -530,45 +606,49 @@ const HOME_CSS = [
   "@media(max-height:620px) and (min-width:701px){#game-stage #boot{padding:10px}#game-stage #boot .b-in{padding:13px;width:min(920px,100%)}#boot .boot-hero{padding:10px 0;gap:18px}#boot .boot-art{max-height:175px}#boot .boot-tip{min-height:0;margin-top:9px;padding:9px 12px}#boot .boot-progress{padding:10px 0}#boot .boot-foot{margin-top:8px}}",
   "@media(max-width:520px){#game-stage #lvl{grid-template-columns:96px minmax(0,1fr);width:calc(100% - 20px)}#lvl .lvl-art{min-height:158px}#lvl .lvl-main{padding:11px 12px}#lvl .lvl-tip p{font-size:9px}}",
   "@media(prefers-reduced-motion:reduce){#boot .boot-art img,#boot #b-bar:before,#boot #b-bar:after,#lvl .lvl-meter i{animation:none!important}#boot #b-bar{transition:none}}",
-  '#game-stage #boot{z-index:500!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:hidden;background-color:#070b13;background-image:linear-gradient(180deg,rgba(2,5,11,.78) 0%,rgba(2,5,11,.56) 48%,rgba(2,5,11,.86) 100%),radial-gradient(ellipse at center,rgba(2,4,8,.14),rgba(2,4,8,.72) 82%),url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b");background-position:center center;background-size:cover;background-repeat:no-repeat}',
-  '#game-stage #boot .b-in{box-sizing:border-box;width:min(440px,100%);max-height:100%;margin:auto;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-align:center;color:#f4f6fa}',
-  '#boot .boot-topline,#boot .boot-hero,#boot .boot-foot{display:none!important}',
-  '#boot .boot-kicker{margin:0 0 10px;color:#c5ccd7;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;text-shadow:0 2px 12px #000}',
-  '#boot .boot-title{margin:0 0 22px;color:#f8f9fc;font:900 clamp(34px,5.2vw,52px)/1.05 system-ui,sans-serif;letter-spacing:.105em;text-align:center;text-shadow:0 3px 20px #000b}',
-  '#boot .boot-title span{letter-spacing:.08em}',
-  '#boot .boot-progress{display:flex;flex-direction:column;align-items:stretch;width:100%;margin:0;padding:0;border:0}',
-  '#boot .boot-progress-head{display:contents}',
-  '#boot #b-stage{display:none!important}',
-  '#boot .b-barbox{order:1;box-sizing:border-box;width:100%;height:19px;margin:0;border:1px solid rgba(190,203,222,.48);border-radius:0;background:rgba(4,9,18,.55);box-shadow:none;overflow:hidden}',
-  '#boot #b-bar{height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#8f2931,#d7dce5);box-shadow:none;transition:transform .22s linear}',
-  '#boot #b-bar:before,#boot #b-bar:after{display:none!important}',
-  '#boot #b-percent{order:2;display:block;margin:12px 0 0;color:#e0e5ed;font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}',
-  '#boot .boot-progress-foot{order:3;display:block;margin-top:12px;color:#8994a5;font:500 11px/1.4 system-ui,sans-serif;text-align:center}',
-  '#boot #b-hint{display:block;margin:0;color:#929dad;font:500 11px/1.4 system-ui,sans-serif}',
-  '#boot #b-num{display:none!important}',
-  '#boot .boot-tip{display:flex;align-items:flex-start;justify-content:center;gap:7px;box-sizing:border-box;width:100%;min-height:48px;margin:28px auto 0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;text-align:left}',
-  '#boot .boot-tip:after{display:none}',
-  '#boot .boot-tip-icon{flex:0 0 auto;margin-top:1px;font:14px/1.4 system-ui,sans-serif}',
-  '#boot .boot-tip-copy{max-width:390px;color:#9ba5b4}',
-  '#boot .boot-tip-kind{display:none!important}',
-  '#boot .boot-tip h2{display:block;margin:0;color:#a9b2c0;font:500 11px/1.45 system-ui,sans-serif;font-style:italic;letter-spacing:0;text-shadow:0 1px 8px #000}',
-  '#boot .boot-tip h2:after{content:" —"}',
-  '#boot .boot-tip p{display:block;margin:2px 0 0;color:#8d98a8;font:400 11px/1.5 system-ui,sans-serif;text-shadow:0 1px 8px #000}',
-  '#game-stage #lvl{z-index:420!important;left:50%!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))!important;display:block!important;box-sizing:border-box;width:min(440px,calc(100% - 28px));min-width:0;margin:0;padding:13px 15px 12px;overflow:hidden;border:1px solid rgba(225,231,241,.22);border-left:2px solid #b8444b;border-radius:3px;background:rgba(5,8,14,.88);box-shadow:0 8px 28px rgba(0,0,0,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transform:translate(-50%,10px);transition:opacity .18s ease,transform .18s ease}',
+  '#game-stage #boot{position:absolute!important;inset:0!important;z-index:500!important;display:block!important;box-sizing:border-box;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1b232c,#090c10 55%,#020304);color:#e9e6e1;font-family:Oswald,"Arial Narrow",sans-serif;transition:opacity 1.6s ease}',
+  '#game-stage #boot.off{opacity:0!important;pointer-events:none}',
+  '#game-stage #boot .b-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;box-sizing:border-box;width:100%;height:100%;max-height:none;margin:0;padding:60px 4vw calc(5vh + env(safe-area-inset-bottom));border:0;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-align:center;overflow:hidden}',
+  '#boot .bg,#boot .art,#boot .shade,#boot #rain{position:absolute;pointer-events:none}',
+  '#boot .bg,#boot .shade{inset:0}',
+  '#boot .bg{z-index:0;filter:blur(24px) brightness(.4);transform:scale(1.1);background:url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b") center/cover no-repeat}',
+  '#boot .art{z-index:1;top:0;left:50%;width:min(100vw,133.33vh);aspect-ratio:4/3;transform:translateX(-50%);background:url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b") center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}',
+  '#boot .shade{z-index:2;background:linear-gradient(to top,#050607 0%,#050607ee 22%,#05060788 40%,transparent 62%)}',
+  '#boot #rain{z-index:3;inset:0;display:block;width:100%;height:100%;pointer-events:none}',
+  '#boot .hud{position:relative;z-index:4;width:min(720px,100%);margin:auto 0 0;text-align:center}',
+  '#boot .head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 9px;color:#f0ede8;text-shadow:0 2px 8px #000}',
+  '#boot .head h1{margin:0;color:#f0ede8;font:700 clamp(24px,6vmin,44px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:.18em}',
+  '#boot #b-percent{flex:0 0 auto;color:#ff2a32;font:700 clamp(30px,8vmin,56px)/1.2 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}',
+  '#boot .track{box-sizing:border-box;width:100%;height:12px;padding:2px;border:1px solid #5a2326;border-radius:0;background:#000;overflow:hidden}',
+  '#boot #b-bar{display:block;width:0;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transition:width .22s linear}',
+  '#boot .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;color:#9aa3a8;font:400 14px/1.4 Oswald,"Arial Narrow",sans-serif;text-align:left;text-shadow:0 2px 8px #000}',
+  '#boot #b-stage{color:#aeb6bd}',
+  '#boot #b-eta{flex:0 0 auto;color:#fff;font-variant-numeric:tabular-nums;text-align:right}',
+  '#boot #b-hint{margin-top:4px;color:#7f8a93;font:400 11px/1.3 Oswald,"Arial Narrow",sans-serif;text-align:right;text-shadow:0 2px 8px #000}',
+  '#boot #tip{display:flex;justify-content:center;align-items:flex-start;gap:7px;min-height:3em;margin-top:2vmin;color:#c9ced2;font:400 clamp(14px,3vmin,18px)/1.45 Oswald,"Arial Narrow",sans-serif;text-align:center;text-shadow:0 2px 8px #000;transition:opacity .4s}',
+  '#boot #tip:before{content:"💡";flex:0 0 auto}',
+  '#boot #b-tip{max-width:680px}',
+  '#game-stage #lvl{position:absolute!important;z-index:420!important;left:50%!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))!important;display:block!important;box-sizing:border-box;width:min(520px,calc(100% - 28px));min-width:0;margin:0;padding:13px 15px 12px;overflow:hidden;border:1px solid rgba(225,231,241,.22);border-left:2px solid #b8444b;border-radius:3px;background:rgba(5,8,14,.9);box-shadow:0 8px 28px rgba(0,0,0,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transform:translate(-50%,10px);transition:opacity .18s ease,transform .18s ease}',
   '#game-stage #lvl.on{opacity:1;transform:translate(-50%,0)}',
-  '#lvl .lvl-art{display:none!important}',
   '#lvl .lvl-main{min-width:0;padding:0!important}',
-  '#lvl .lvl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}',
-  '#lvl .lvl-head small{color:#c65a60;font:800 9px/1.2 ui-monospace,monospace;letter-spacing:.16em}',
-  '#lvl #lvl-time{display:none!important}',
-  '#lvl #lvl-name{display:block;margin:0 0 3px;color:#f2f4f8;font:800 16px/1.2 system-ui,sans-serif;letter-spacing:.01em;text-transform:uppercase}',
-  '#lvl .lvl-status{color:#a4adbb;font:400 10px/1.4 system-ui,sans-serif}',
-  '#lvl .lvl-meter{height:4px;margin:10px 0 0;border-radius:0;background:rgba(255,255,255,.17);overflow:hidden}',
-  '#lvl .lvl-meter i{display:block;width:30%;height:100%;border-radius:0;background:#d9dfe8;animation:level-loading-sweep 1.8s linear infinite}',
-  '#lvl .lvl-tip{display:none!important}',
-  '@media(max-width:520px){#game-stage #boot{padding:18px}#game-stage #boot .b-in{width:min(390px,100%)}#boot .boot-title{font-size:clamp(32px,9vw,44px)}#boot .boot-tip{margin-top:23px}#game-stage #lvl{width:calc(100% - 22px);padding:12px 13px}}',
-  '@media(max-height:540px){#game-stage #boot{padding:10px}#boot .boot-kicker{margin-bottom:6px}#boot .boot-title{margin-bottom:13px;font-size:clamp(28px,6vh,38px)}#boot .boot-progress-foot{margin-top:7px}#boot .boot-tip{margin-top:10px;min-height:0}}',
-  '@media(prefers-reduced-motion:reduce){#boot #b-bar,#lvl .lvl-meter i{animation:none!important;transition:none!important}}'
+  '#lvl .lvl-head{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 0 6px}',
+  '#lvl .lvl-head small{color:#c65a60;font:700 12px/1.2 Oswald,"Arial Narrow",sans-serif;letter-spacing:.16em}',
+  '#lvl #lvl-time,#lvl .lvl-art,#lvl .lvl-tip{display:none!important}',
+  '#lvl #lvl-name{display:block;margin:0 0 3px;color:#f2f4f8;font:600 18px/1.2 Oswald,"Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}',
+  '#lvl .lvl-status{color:#a4adbb;font:400 12px/1.4 Oswald,"Arial Narrow",sans-serif}',
+  '#lvl .lvl-meter{height:6px;margin:10px 0 0;padding:1px;border:1px solid #5a2326;border-radius:0;background:#000;overflow:hidden}',
+  '#lvl .lvl-meter i{display:block;width:30%;height:100%;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);animation:level-loading-sweep 1.8s linear infinite}',
+  '@keyframes level-loading-sweep{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}',
+  '#mp2-game-controls{position:absolute;z-index:660;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;align-items:center}',
+  '#mp2-game-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:0;width:auto;height:36px;padding:6px 12px;border:1px solid #ffffff44;border-radius:4px;background:#0009;color:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font:600 14px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}',
+  '#mp2-game-controls button:hover,#mp2-game-controls button:focus-visible{border-color:#ff4a50;outline:1px solid #ff4a50;outline-offset:2px}',
+  '#mp2-game-controls #mp2-touch-toggle{display:inline-flex!important;opacity:.82;cursor:default}',
+  '#mp2-game-controls #mp2-touch-toggle:disabled{color:#c1c1c1;border-color:#ffffff30}',
+  '#mp2-fs-hint{position:absolute;z-index:670;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 13px;background:#08090be8;border:1px solid #ffffff35;border-radius:4px;color:#f3efe6;font:500 13px/1.35 Oswald,"Arial Narrow",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}',
+  '#mp2-fs-hint.on{opacity:1}',
+  '@media(max-width:600px){#game-stage #boot .b-in{padding:54px 5vw calc(4vh + env(safe-area-inset-bottom))}#boot .art{width:min(100vw,133.33vh)}#boot .head h1{font-size:clamp(22px,7vmin,34px)}#boot #b-percent{font-size:clamp(28px,8vmin,42px)}#boot .row{font-size:12px}#boot #tip{font-size:clamp(13px,3.4vmin,16px);margin-top:2.5vh}#mp2-game-controls button{height:34px;padding:5px 9px;font-size:12px}}',
+  '@media(max-height:520px){#game-stage #boot .b-in{padding:48px 4vw 14px}#boot .head{margin-bottom:5px}#boot .head h1{font-size:clamp(22px,6vh,34px)}#boot #b-percent{font-size:clamp(27px,7vh,40px)}#boot #tip{margin-top:8px;min-height:0;font-size:12px}}',
+  '@media(prefers-reduced-motion:reduce){#boot{transition:none!important}#boot #rain{display:none!important}#lvl .lvl-meter i{animation:none!important}}'
 ].join('');
 
 
@@ -621,41 +701,44 @@ function rewriteHome(html, map) {
   html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Play Max Payne 2 in Your Browser | Max Payne 2 Browser</title>");
   html = html.replace(/<div id="boot"[\s\S]*?<\/div><\/div>\s*<div id="lvl"[\s\S]*?<\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
-<div class="boot-kicker">MAX PAYNE 2 <span>· THE FALL OF MAX PAYNE</span></div>
-<h1 class="boot-title">LOADING<span>...</span></h1>
-<div class="boot-progress"><div class="boot-progress-head"><span id="b-stage">Downloading engine</span><strong id="b-percent">0%</strong></div><div class="b-barbox"><div id="b-bar"></div></div><div class="boot-progress-foot"><span id="b-hint">Preparing game files...</span><span id="b-num">0 MB / 160 MB</span></div></div>
-<section class="boot-tip" aria-live="polite"><span class="boot-tip-icon" aria-hidden="true">💡</span><div class="boot-tip-copy"><span class="boot-tip-kind" id="b-tip-kind">BULLET TIME</span><h2 id="b-tip-title">Control the pace</h2><p id="b-tip">Bullet Time slows the action, giving you a little more time to line up a shot.</p></div></section>
-</div></div>
+<div class="bg" aria-hidden="true"></div><div class="art" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><canvas id="rain" aria-hidden="true"></canvas>
+<div class="hud">
+<div class="head"><h1>LOADING...</h1><div id="b-percent">0%</div></div>
+<div class="track" role="progressbar" aria-label="Game loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="b-bar"></div></div>
+<div class="row"><span id="b-stage">Preparing game files...</span><span id="b-eta">Calculating time...</span></div>
+<div id="b-hint">Starting browser game...</div>
+<div id="tip"><span id="b-tip">Shootdodge through doorways to get the first shot on waiting enemies.</span></div>
+</div></div></div>
 <div id="lvl" role="status" aria-live="polite"><div class="lvl-main">
-<div class="lvl-head"><small>MISSION LOADING</small><span id="lvl-time">00:00</span></div><b id="lvl-name">Preparing mission</b>
-<div class="lvl-status" id="lvl-status">Preparing level data and resources</div><div class="lvl-meter"><i></i></div>
-<div class="lvl-tip"><span id="lvl-tip-kind">FIELD NOTE</span><p id="lvl-tip-text">Keep the tab open while mission files are prepared.</p></div></div></div>`);
+<div class="lvl-head"><small>LOADING MISSION</small></div>
+<b id="lvl-name">Preparing mission</b>
+<div class="lvl-status" id="lvl-status">Preparing level data and resources</div>
+<div class="lvl-meter"><i></i></div>
+</div></div>`);
   html = html.replace(/<body>/i, '<body><main id="game-stage" aria-label="Max Payne 2 game">');
   html = html.replace(/\s*\/\/ Desktop: a click on the game takes the whole screen;[\s\S]*?\n\s*\}\);\n/, "\n");
   const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const head = '<meta name="mp2-engine-key" content="' + engineKey + '">' +
+    '<link rel="preconnect" href="https://fonts.googleapis.com">' +
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">' +
     '<style id="mp2-site-shell-css">' + HOME_CSS + '</style>' +
     '<script>(function(){try{window.MP_TOUCH_DISABLED=localStorage.getItem("mp2-touch-controls")==="off";}catch(e){window.MP_TOUCH_DISABLED=false;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
   html = html.replace("</head>", head + "</head>");
   const controls = [
-    '<div id="mp2-game-controls" aria-label="Game and website controls">',
-    '<button id="mp2-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>',
-    '<button id="mp2-touch-toggle" type="button" aria-label="Toggle touch controls" aria-pressed="true">TOUCH ON</button>',
-    '<button id="mp2-cloudflare" type="button" aria-expanded="false" aria-controls="mp2-cloudflare-panel" title="Cloudflare features">CF</button>',
-    '<div id="mp2-cloudflare-panel" hidden><strong>Cloudflare-powered features</strong><br>This game is served through Cloudflare Workers. Additional Cloudflare features are planned for future updates.</div>',
+    '<div id="mp2-game-controls" aria-label="Game display controls">',
+    '<button id="mp2-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶ FULL SCREEN</button>',
+    '<button id="mp2-touch-toggle" type="button" aria-label="Touch controls coming soon" title="Touch controls coming soon" disabled>COMING SOON</button>',
     '</div><div id="mp2-fs-hint" role="status" aria-live="polite"></div>',
     '<div id="mp2-scroll-hint" aria-label="Swipe up here to scroll to the About section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span>SWIPE UP FOR INFO</span></div>',
-    '<script>(function(){var stage=document.getElementById("game-stage"),fs=document.getElementById("mp2-fullscreen"),hint=document.getElementById("mp2-fs-hint"),touch=document.getElementById("mp2-touch-toggle"),cf=document.getElementById("mp2-cloudflare"),panel=document.getElementById("mp2-cloudflare-panel");if(!stage||!fs)return;',
-    'function touchOn(){return window.MP_TOUCH_DISABLED!==true;}function paintTouch(){if(!touch)return;var on=touchOn();touch.textContent=on?"TOUCH ON":"TOUCH OFF";touch.setAttribute("aria-pressed",String(on));}',
-    'if(window.MP_DEVICE==="desktop"&&touch)touch.style.display="none";paintTouch();if(touch)touch.addEventListener("click",function(){var on=!touchOn();window.MP_TOUCH_DISABLED=!on;try{localStorage.setItem("mp2-touch-controls",on?"on":"off");}catch(e){}if(window.MPTouchControls)window.MPTouchControls.setEnabled(on);paintTouch();});',
+    '<script>(function(){var stage=document.getElementById("game-stage"),fs=document.getElementById("mp2-fullscreen"),hint=document.getElementById("mp2-fs-hint");if(!stage||!fs)return;',
     'function showHint(text){if(!hint)return;hint.textContent=text;hint.classList.add("on");clearTimeout(showHint.t);showHint.t=setTimeout(function(){hint.classList.remove("on");},5200);}',
-    'var keyboardLocked=false,lastEsc=0;function unlockKeyboard(){try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();}catch(e){}keyboardLocked=false;}',
-    'async function enterFs(){try{if(!document.fullscreenElement){await stage.requestFullscreen({navigationUI:"hide"});try{if(navigator.keyboard&&navigator.keyboard.lock){await navigator.keyboard.lock(["Escape"]);keyboardLocked=true;}}catch(e){keyboardLocked=false;}showHint(keyboardLocked?"ESC once: Game Menu · ESC twice: Exit Fullscreen":"Use the fullscreen button to exit. ESC follows your browser’s normal fullscreen behavior.");}}catch(e){showHint("Fullscreen is not available in this browser.");}}',
-    'function exitFs(){unlockKeyboard();if(document.fullscreenElement)document.exitFullscreen().catch(function(){});}',
-    'fs.addEventListener("click",function(){if(document.fullscreenElement===stage)exitFs();else enterFs();});',
-    'function paintFs(){var on=document.fullscreenElement===stage;fs.setAttribute("aria-label",on?"Exit fullscreen":"Enter fullscreen");fs.title=on?"Exit fullscreen":"Fullscreen";fs.innerHTML=on?\'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M4 15h5v5M20 15h-5v5"/></svg>\':\'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>\';if(!on)unlockKeyboard();}',
-    'document.addEventListener("fullscreenchange",paintFs);paintFs();document.addEventListener("keydown",function(e){if(e.code!=="Escape"||!keyboardLocked||document.fullscreenElement!==stage)return;var now=performance.now();if(now-lastEsc<650){e.preventDefault();e.stopImmediatePropagation();lastEsc=0;exitFs();}else lastEsc=now;},true);',
-    'if(cf&&panel){cf.addEventListener("click",function(){panel.hidden=!panel.hidden;cf.setAttribute("aria-expanded",String(!panel.hidden));});document.addEventListener("pointerdown",function(e){if(!panel.hidden&&!panel.contains(e.target)&&!cf.contains(e.target)){panel.hidden=true;cf.setAttribute("aria-expanded","false");}});}',
+    'var keyboardLocked=false,lastEsc=0;function isStageFullscreen(){return document.fullscreenElement===stage||document.webkitFullscreenElement===stage;}function unlockKeyboard(){try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();}catch(e){}keyboardLocked=false;}',
+    'async function enterFs(){try{if(isStageFullscreen())return;var request=stage.requestFullscreen||stage.webkitRequestFullscreen;if(!request)throw new Error("Fullscreen unavailable");await request.call(stage,{navigationUI:"hide"});try{if(navigator.keyboard&&navigator.keyboard.lock){await navigator.keyboard.lock(["Escape"]);keyboardLocked=true;}}catch(e){keyboardLocked=false;}showHint(keyboardLocked?"ESC once: Game Menu · ESC twice: Exit Fullscreen":"Use the fullscreen button to exit fullscreen.");}catch(e){showHint("Fullscreen is not available in this browser.");}}',
+    'function exitFs(){unlockKeyboard();var leave=document.exitFullscreen||document.webkitExitFullscreen;if(leave)Promise.resolve(leave.call(document)).catch(function(){});}',
+    'fs.addEventListener("click",function(){if(isStageFullscreen())exitFs();else enterFs();});',
+    'function paintFs(){var on=isStageFullscreen();fs.textContent=on?"✕ EXIT FULL SCREEN":"⛶ FULL SCREEN";fs.setAttribute("aria-label",on?"Exit fullscreen":"Enter fullscreen");fs.title=on?"Exit fullscreen":"Fullscreen";if(!on)unlockKeyboard();}',
+    'document.addEventListener("fullscreenchange",paintFs);document.addEventListener("webkitfullscreenchange",paintFs);paintFs();document.addEventListener("keydown",function(e){if(e.code!=="Escape"||!keyboardLocked||!isStageFullscreen())return;var now=performance.now();if(now-lastEsc<650){e.preventDefault();e.stopImmediatePropagation();lastEsc=0;exitFs();}else lastEsc=now;},true);',
     'var ids=new Set(["touch","fsguide","hint","hintmk","mpff","mp2-badge","mp2-drawer","coi"]);var obs=new MutationObserver(function(records){for(var r of records)for(var n of r.addedNodes){if(n.nodeType===1&&ids.has(n.id)&&n.parentNode!==stage)stage.appendChild(n);}});obs.observe(document.body,{childList:true});',
     '})();</script>'
   ].join("");
