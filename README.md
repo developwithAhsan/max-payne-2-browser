@@ -62,7 +62,7 @@ The headless verification tools (`web/play.mjs`, `web/check.mjs`, `tools/matrix.
 
 ## Self-hosting
 
-`python3 tools/build_public.py --cdn` produces a self-contained static directory that any HTTPS host supporting HTTP `Range` (`206 Partial Content`) requests can serve. Because the engine uses `SharedArrayBuffer` (`-pthread`), the host must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. See [docs/hosting.md](docs/hosting.md) for the exact Cloudflare R2 and zone rules used by `maxpayne2.cc`.
+`python3 tools/build_public.py --cdn` produces a self-contained static directory that any HTTPS host supporting HTTP `Range` (`206 Partial Content`) requests can serve. Because the engine uses `SharedArrayBuffer` (`-pthread`), the host must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. See [docs/hosting.md](docs/hosting.md) for an example R2 configuration and [Worker setup](docs/cloudflare-proxy.md) for the site and game file host.
 
 ## Around the repo
 

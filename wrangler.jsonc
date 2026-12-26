@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "max-payne-2-browser",
   "main": "./cloudflare/worker.js",
+  "keep_names": false,
   "compatibility_date": "2026-12-25",
   "observability": {
     "enabled": true

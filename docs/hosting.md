@@ -1,18 +1,18 @@
 # Hosting on Cloudflare R2
 
-The browser build is plain static files — no server code and no folder picking. The page streams your own copy of Max Payne 2 v1.01 directly from `/game/` via HTTP Range reads, and saves stay in your browser's OPFS. Publishing and serving it on the maintainer's domain is authorized standing (maintainer 2026-12-11, `AGENTS.md`): no per-upload go and no Cloudflare Access lock is required, the same shape as Max Payne 1 on maxpayne.cc.
+The browser build is plain static files — no server code and no folder picking. The page streams your own copy of Max Payne 2 v1.01 directly from `/game/` via HTTP Range reads, and saves stay in your browser's OPFS. The steps below describe an optional file host. The public website runs on a separate [Cloudflare Worker](cloudflare-proxy.md).
 
 Before uploading:
-1. **R2 bucket:** Cloudflare Dashboard -> **R2** -> a bucket of yours (maxpayne2.cc uses `maxpayne2`).
-2. **Bind a custom domain on your Cloudflare zone:** Bucket -> **Settings** -> **Custom Domains** -> connect your domain, e.g. `maxpayne2.cc` (proxied through Cloudflare, orange cloud). Every route (`/`, `/out/*`, `/img/*`, `/game/*`, `/movies/*`, `/packs/*`) is served on `https://maxpayne2.cc/`.
+1. **R2 bucket:** Cloudflare Dashboard -> **R2** -> a bucket of yours.
+2. **Bind a custom domain on your Cloudflare zone:** Bucket -> **Settings** -> **Custom Domains** -> connect your domain, e.g. `assets.example.com` (proxied through Cloudflare, orange cloud). Every route (`/`, `/out/*`, `/img/*`, `/game/*`, `/movies/*`, `/packs/*`) is served on `https://assets.example.com/`.
 3. **No Cloudflare Access app on this hostname**, or players get a login page.
 
-## Cloudflare Zone Rules (on `maxpayne2.cc`)
+## Cloudflare Zone Rules (on `assets.example.com`)
 | Rule | Match | Action | Why |
 |---|---|---|---|
-| **Response Header Transform** | `http.host eq "maxpayne2.cc"` | Set `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: same-origin` | Enables `SharedArrayBuffer` (pthreads); without `crossOriginIsolated` the page refuses to boot |
-| **URL Rewrite (Transform)** | `http.host eq "maxpayne2.cc" and http.request.uri.path eq "/"` | Rewrite path to `/index.html` | R2 has no directory index |
-| **Cache Rule** | `http.host eq "maxpayne2.cc"` | Eligible for cache, **Respect origin** | Caching at the edge avoids hitting R2 on repeated Range reads |
+| **Response Header Transform** | `http.host eq "assets.example.com"` | Set `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`, `Cross-Origin-Resource-Policy: same-origin` | Enables `SharedArrayBuffer` (pthreads); without `crossOriginIsolated` the page refuses to boot |
+| **URL Rewrite (Transform)** | `http.host eq "assets.example.com" and http.request.uri.path eq "/"` | Rewrite path to `/index.html` | R2 has no directory index |
+| **Cache Rule** | `http.host eq "assets.example.com"` | Eligible for cache, **Respect origin** | Caching at the edge avoids hitting R2 on repeated Range reads |
 | **Browser Cache TTL** | Zone setting | `Respect Existing Headers` (0) | Default 4 h TTL overrides `no-cache` and mixes old JS with new WASM |
 
 All requests use HTTPS (required for `SharedArrayBuffer` and OPFS) and standard R2 `Range` (`206 Partial Content`) reads.
@@ -48,7 +48,7 @@ Never uploaded: `_headers`, `manifest.json`, `out/maxpayne2.<v>.{wasm,js}.br` (t
 names for engine/index fetches plus `window.RN_MAP` for Emscripten's `locateFile`.
 
 ## Upload Command
-The custom domain and zone rules above are live on `https://maxpayne2.cc`; run:
+Replace the example hostname and bucket name with your own before uploading files you have permission to distribute.
 ```bash
 python3 tools/upload_r2.py maxpayne2
 ```
@@ -57,6 +57,6 @@ python3 tools/upload_r2.py maxpayne2
 ## Post-Upload Check
 ```bash
 # Confirm the live domain serves COOP/COEP/CORP, the Brotli wasm and Range 206
-python3 tools/upload_r2.py maxpayne2 --verify-live https://maxpayne2.cc --compare-dist
+python3 tools/upload_r2.py maxpayne2 --verify-live https://assets.example.com --compare-dist
 ```
-Then open `https://maxpayne2.cc/` on desktop and phone and play.
+Then open `https://assets.example.com/` on desktop and phone and play.
