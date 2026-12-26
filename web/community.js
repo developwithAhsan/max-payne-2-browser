@@ -3,6 +3,27 @@
   const editable = e => e.target.isContentEditable || /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
   document.addEventListener('contextmenu', e => { if (!editable(e)) e.preventDefault(); });
   document.addEventListener('copy', e => { if (desktop.matches && !editable(e)) e.preventDefault(); });
+  const panel = document.getElementById('embed');
+  if (panel) {
+    for (const link of document.querySelectorAll('.embed-link')) link.href = '#embed';
+    const status = panel.querySelector('.copy-result');
+    for (const button of panel.querySelectorAll('[data-copy]')) {
+      const target = document.getElementById(button.dataset.copy);
+      button.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(target.value);
+          copied = true;
+        } catch {
+          target.focus();
+          target.select();
+          target.setSelectionRange(0, target.value.length);
+          try { copied = document.execCommand('copy'); } catch {}
+        }
+        status.textContent = copied ? (target.id === 'embed-url' ? 'Player URL copied.' : 'Iframe code copied.') : 'Text selected. Use your device’s Copy command.';
+      });
+    }
+  }
   const links = document.querySelector('#mp2-site-footer .social');
   if (!links) return;
   const key = 'mp2-follow-date';
@@ -34,7 +55,9 @@
     box.id = 'follow-ahsan';
     box.setAttribute('aria-label', 'Follow Ahsan');
     box.innerHTML = '<strong>Follow Ahsan</strong><button type="button" aria-label="Dismiss">×</button>';
-    box.append(links.cloneNode(true));
+    const profiles = links.cloneNode(true);
+    profiles.querySelector('.embed-link')?.remove();
+    box.append(profiles);
     document.body.append(box);
     let hide;
     const wait = () => clearTimeout(hide);

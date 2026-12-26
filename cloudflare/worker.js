@@ -592,7 +592,8 @@ function startPlayer() {
   const key = 'mp2.starting';
   if (!window.URLSearchParams || !window.MutationObserver || !window.Promise) return;
   const params = new URLSearchParams(location.search);
-  const lite = params.get('lite') === '1';
+  const embedded = stage.hasAttribute('data-embedded');
+  const lite = !embedded && params.get('lite') === '1';
   const remember = value => {
     try {
       if (value) sessionStorage.setItem(key, String(Date.now()));
@@ -687,12 +688,20 @@ function startPlayer() {
     for (const id of ['#b-eta','#b-hint','#tip']) cover.querySelector(id).textContent = '';
     document.getElementById('player-reason').textContent = reason;
     const help = document.createElement('a');
-    help.href = '#download-help';
-    help.textContent = 'Why did loading stop? ↓';
+    const guide = document.getElementById('download-help');
     help.style.cssText = 'color:#ff998c;pointer-events:auto;display:inline-block;padding:6px 0';
-    help.onclick = () => { document.getElementById('download-help').open = true; };
+    if (embedded) {
+      help.href = window.top === window ? '/guide/#fix' : '/embed';
+      help.target = '_blank';
+      help.rel = 'noopener';
+      help.textContent = window.top === window ? 'Loading help ↗' : 'Open game in new tab ↗';
+    } else if (guide) {
+      help.href = '#download-help';
+      help.textContent = 'Why did loading stop? ↓';
+      help.onclick = () => { guide.open = true; };
+      guide.open = true;
+    }
     cover.querySelector('#b-eta').append(help);
-    document.getElementById('download-help').open = true;
     notice.hidden = dismissed;
     posterRain(cover);
   }
@@ -817,7 +826,7 @@ function startPlayer() {
     const cover = showPoster();
     if (!window.crossOriginIsolated || !window.SharedArrayBuffer || !window.Atomics ||
         !window.WebAssembly || !window.Worker || !window.fetch) {
-      pause('This browser cannot run the game’s WebAssembly threads.');
+      pause(embedded && window.top !== window && !window.crossOriginIsolated ? 'This page can’t run the game inside a frame. Open the player in a new tab.' : 'This browser cannot run the game’s WebAssembly threads.');
       return;
     }
     if (automatic && interrupted) {
@@ -892,7 +901,15 @@ const PLAYER_CSS = `
 #player-exit{position:absolute;top:64px;left:12px;padding:0 12px;background:black;z-index:2147483646;font:15px/3 system-ui}
 `;
 
-function rewriteHome(html, map) {
+function rewriteHome(html, map, embedded = false) {
+  if (embedded) {
+    html = html.replace(/<title>[\s\S]*?<link rel="apple-touch-icon"/, `<title>Max Payne 2 Player | MaxPayne2.net</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<base href="/">
+<style>html,body{overflow:hidden}body #game-stage{min-height:0!important}#game-stage #mp2-scroll-hint{display:none!important}</style>
+<link rel="apple-touch-icon"`);
+  }
   // Isolation is provided by this Worker. Do not run the static host reload loop.
   html = html.replace(/<script>\s*\/\/ Static-host COOP[\s\S]*?<\/script>/, '');
   html = rewriteEngineFetch(html);
@@ -942,9 +959,14 @@ function rewriteHome(html, map) {
   const stageStart = html.indexOf('>', html.indexOf('<main id="game-stage"', bodyStart)) + 1;
   const end = html.lastIndexOf('</body>');
   if (bodyStart < 0 || stageStart <= bodyStart || end <= stageStart) throw new Error('Invalid player shell');
-  const player = html.slice(stageStart, end).replace('</pre>', () => '</pre>' + controls);
-  html = html.slice(0, bodyStart) + '<body><main id="game-stage" class="reading" aria-label="Max Payne 2 game">' +
-    PLAYER_CARD + belowGame + '<template id="player-template">' + storage + player +
+  const toolbar = embedded ? controls.replace(/<div id="mp2-scroll-hint".*?<\/div>/, '') : controls;
+  const player = html.slice(stageStart, end).replace('</pre>', () => '</pre>' + toolbar);
+  const card = embedded ? PLAYER_CARD
+    .replace('You can read the guide below without the game. Enable JavaScript to play.', 'Enable JavaScript to play.')
+    .replace(/<a href="#mp2-about">.*<\/a>/, '<a href="/embed" target="_blank" rel="noopener">Open player ↗</a>')
+    .replace('href="/?lite=1" hidden>Continue without the game', 'href="/embed" target="_blank" rel="noopener" hidden>Open player ↗') : PLAYER_CARD;
+  html = html.slice(0, bodyStart) + '<body><main id="game-stage" class="reading" aria-label="Max Payne 2 game"' + (embedded ? ' data-embedded' : '') + '>' +
+    card + (embedded ? '</main>' : belowGame) + '<template id="player-template">' + storage + player +
     '</template><script>(' + startPlayer.toString() + ')();</script>' + html.slice(end);
   return html;
 }
@@ -1037,16 +1059,26 @@ export default {
         }), true);
       }
     }
-    if ((pathKey === "/" || path === "/") && request.method === "GET") {
+    if (path === '/index.html' || path === '/embed.html' || path === '/embed/') {
+      return Response.redirect(new URL((path === '/index.html' ? '/' : '/embed') + url.search, url), 301);
+    }
+    const embedded = path === '/embed';
+    if ((path === "/" || embedded) && (request.method === "GET" || request.method === "HEAD")) {
       try {
         const [asset, map] = await Promise.all([
-          env.ASSETS.fetch(request),
+          env.ASSETS.fetch(new Request(new URL("/", url))),
           // Never wait for an upstream game server before serving the site.
           caches.default.match(MAP_CACHE_KEY).then(hit => hit ? hit.json() : null).catch(() => null)
         ]);
         if (asset.ok) {
-          const html = rewriteHome(await asset.text(), map);
-          return isolated(pageResponse(asset, html, 200), true);
+          const html = rewriteHome(await asset.text(), map, embedded);
+          const result = isolated(pageResponse(asset, request.method === 'HEAD' ? null : html, 200), true);
+          if (embedded) {
+            result.headers.set('Cross-Origin-Resource-Policy','cross-origin');
+            result.headers.set('X-Robots-Tag','noindex');
+            result.headers.delete('X-Frame-Options');
+          }
+          return result;
         }
         return isolated(asset);
       } catch (error) {

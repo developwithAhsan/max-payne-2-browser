@@ -4,7 +4,7 @@
 
 - Play: https://maxpayne2.net/
 - How to play (devices, controls, saves): https://maxpayne2.net/guide/
-- Embeddable card for other sites: https://maxpayne2.net/embed.html
+- Game-only player: https://maxpayne2.net/embed
 
 ## What it is
 
@@ -18,4 +18,4 @@
 
 - Static recompilation, not emulation: `MaxPayne2.exe` and its 26 DLLs were translated ahead of time from x86 machine code to C and compiled to WebAssembly.
 - A small host layer stands in for Windows, DirectX 8 and DirectInput. Direct3D 8 drawing runs on WebGPU, or on WebGL 2 where WebGPU is missing.
-- The page needs SharedArrayBuffer (threads), so it is served cross-origin isolated (COOP/COEP). That is also why other sites embed a card that opens the game rather than the game itself.
+- The page needs SharedArrayBuffer (threads), so it is served cross-origin isolated (COOP/COEP). For iframe permissions and the new-tab fallback see https://maxpayne2.net/guide/#embed-setup.

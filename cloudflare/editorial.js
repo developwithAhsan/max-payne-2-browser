@@ -8,7 +8,20 @@ const mail = `<a href="mailto:${email}">${email}</a>`;
 // Brand marks from Simple Icons v13, served inline without third-party requests.
 const githubIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
 const instagramIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>';
-const byline = `Browser project by <a href="${portfolio}">Ahsan</a> <span class="social"><a href="${github}">${githubIcon}GitHub</a><a href="${instagram}">${instagramIcon}Instagram</a></span>`;
+const embedUrl = origin + '/embed';
+const frameCode = `<iframe src="${embedUrl}" title="Max Payne 2 on MaxPayne2.net" loading="lazy" allow="cross-origin-isolated; fullscreen; gamepad; autoplay" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;min-height:320px;border:0;background:#090a0c"></iframe>`;
+const embedLink = `<a class="embed-link" href="/#embed"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Embed</a>`;
+const embedPanel = `<section id="embed" class="embed-panel" aria-labelledby="embed-title">
+<small>FOR WEBSITE OWNERS</small><h2 id="embed-title">Embed the Max Payne 2 player</h2>
+<p>Show the game, loading screen and controls on your own page. The guide, social links and footer stay here on MaxPayne2.net.</p>
+<label for="embed-url">Player URL</label><div class="copy-line"><input id="embed-url" value="${embedUrl}" readonly><button type="button" data-copy="embed-url">Copy URL</button></div>
+<details><summary>Get the iframe code</summary><textarea id="embed-code" aria-label="HTML iframe code" rows="5" readonly>${frameCode.replaceAll('<','&lt;').replaceAll('>','&gt;')}</textarea>
+<button type="button" data-copy="embed-code">Copy iframe code</button></details>
+<span role="status" class="copy-result"></span>
+<p class="embed-note">In-page play requires HTTPS and cross-origin isolation. If the host page doesn’t support it, players can open the game in a new tab.</p>
+<a href="/guide/#embed-setup">Setup instructions</a> · <a href="${embedUrl}" target="_blank" rel="noopener">Preview player ↗</a>
+</section>`;
+const byline = `Browser project by <a href="${portfolio}">Ahsan</a> <span class="social"><a href="${github}">${githubIcon}GitHub</a><a href="${instagram}">${instagramIcon}Instagram</a>${embedLink}</span>`;
 const gallery = `<figure class="reel">
 <img loading="lazy" decoding="async" width="739" height="415" src="/gallery/scene-0.jpg" alt="Max in a hospital corridor under the title The Fall of Max Payne">
 <figcaption><span>01 / 05</span> <b>Back in the hospital</b></figcaption>
@@ -21,6 +34,7 @@ const pages = {
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
 <p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign opens in your browser, with no PC installer or mobile app to download. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
 <p class="credit">${byline}</p></div>${gallery}</div>
+${embedPanel}
 <nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/guide/#fix">Loading help</a></nav>
 <div class="columns"><section><small>01 / GET STARTED</small><h2>Keyboard or touch?</h2>
 <p>On a computer, click inside the game to aim with your mouse. Press Esc to release it. On Android, open this page directly in Chrome and turn the phone sideways. On iPhone, use Safari. Move with your left thumb and aim with your right.</p>
@@ -45,9 +59,12 @@ const pages = {
 <li><strong>The bar moved before it stopped.</strong> If the message mentions a connection problem, switch to stable Wi-Fi and reopen the page. Avoid clearing site data as a first step. It can erase your saved chapters.</li></ol>
 <p>Still stuck? <a href="${instagram}">DM me on Instagram @ahsan0world</a> with your device model, browser and a screenshot of the warning. Crop out any personal information. I’ll reply and help you work out what to try next. — Ahsan</p></details>
 <details><summary>What happens when I close the loading warning?</summary><p>The × closes the message. The poster and rain stay visible, but the progress bar stays paused. Scroll down to read the guide or <a href="/guide/#fix">check why loading stopped</a>.</p></details></section>`],
-  '/guide/': ['How to play','Max Payne 2 Browser Controls, Mobile Setup and Save Help',
-    'Set up Max Payne 2 on PC, Mac, Android or iPhone. Find touch and controller mappings, recover missing browser saves and troubleshoot a black screen.',
-    `<h1>How to play Max Payne 2 in your browser</h1><p>Open <a href="/">maxpayne2.net</a> in a regular browser tab. If a friend sent you the link on Instagram, use the app’s menu to open it in your browser first. Wait for the main menu before switching to fullscreen.</p>
+  '/guide/': ['How to play','Max Payne 2 Controls, Saves & Embed Guide | MaxPayne2.net',
+    'Play Max Payne 2 on MaxPayne2.net. Set up touch controls or a gamepad, find a missing save, fix a paused download and embed the player on your site.',
+    `<p><small>MAXPAYNE2.NET / PLAYER GUIDE</small></p><h1>How to play Max Payne 2 on MaxPayne2.net</h1>
+<p>Open <a href="/">the player</a> in a regular browser tab. If you arrived from Instagram, use its menu to open the link in your browser. On a supported device, the red bar starts moving automatically. Choose <strong>New Game</strong> for the hospital opening or <strong>Load Game</strong> to continue a chapter.</p>
+<nav class="jump" aria-label="Guide sections"><a href="#devices">Requirements</a><a href="#controls">Controls</a><a href="#saves">Saves</a><a href="#fix">Loading help</a><a href="#embed-setup">Embed player</a></nav>
+<p><strong>First time here?</strong> Try moving and looking around before you reach the first doorway. If the camera turns too quickly, lower the sensitivity in Options. Select Full Screen to fill the display with the game alone.</p>
 <h2 id="devices">Choose your device</h2>
 <p><strong>Windows 10 or 11 and Linux.</strong> Start in an up-to-date Chrome window with graphics acceleration available. If you’re using a Chromebook, close other memory-heavy tabs before loading. The Windows version number alone won’t tell you whether your graphics driver supports the game.</p>
 <p><strong>Mac.</strong> Try Safari or Chrome. A mouse makes it easier to aim and fire at the same time. If a trackpad gesture takes you back a page, switch to a mouse or controller.</p>
@@ -60,18 +77,27 @@ const pages = {
 <p><strong>Touch.</strong> Press the left side to place the movement stick. Drag on the right to look around. Keep dragging on the fire button to adjust your aim as you shoot. Touch defaults to On on phones. You can change it beside Full Screen, even on a PC. The buttons appear once you control the character. Tap the arrows to cycle weapons, Heal for a painkiller, or Slow for Bullet Time. Hold a direction and tap Dodge to dive. Nade uses your equipped secondary action, so check what you have selected first.</p>
 <h3>Standard gamepad layout</h3><dl><dt>Move / aim</dt><dd>Left / right stick</dd><dt>Fire / Bullet Time</dt><dd>Right / left trigger</dd><dt>Jump / crouch</dt><dd>A / B</dd><dt>Reload / use or zoom</dt><dd>X / Y</dd><dt>Change weapon</dt><dd>Left or right bumper</dd><dt>Melee / shootdodge</dt><dd>Click left / right stick</dd><dt>Painkillers / pause</dt><dd>Back / Start</dd></dl>
 <h2 id="saves">A save is missing. What should I check?</h2>
-<ol><li>Check the address bar. A save on workers.dev belongs to that address. Return there in the original browser if you played there first.</li><li>Use the same device, browser and profile. A private tab may lose its data when you close it.</li><li>Open Load Game and look for the slot. Browser sync doesn’t copy this game’s local files. There’s no account backup here to restore deleted saves.</li></ol>
+<ol><li>Check the address bar. If you played inside an embedded player, return to the page where you started. Browsers can keep embedded saves separate from saves made directly on MaxPayne2.net.</li><li>Use the same device, browser and profile. A private tab may lose its data when you close it.</li><li>Open Load Game and look for the slot. Browser sync doesn’t copy this game’s local files. There’s no account backup here to restore deleted saves.</li></ol>
 <h2 id="fix">When the game won’t start</h2>
 <p><strong>Paused at 0%.</strong> A moving rain effect belongs to the poster. Only the red bar shows download progress. Close the warning with × or Escape to keep browsing. If Data Saver is on, turn it off only if you want your browser to fetch game files.</p>
 <p><strong>Graphics unavailable.</strong> Check whether your browser allows hardware acceleration, then restart it if you change that setting. A managed Chromebook may restrict graphics features. You can still read the same guide and FAQ without running the engine.</p>
 <p><strong>Black screen.</strong> Try a current browser with WebAssembly threads and either WebGPU or WebGL 2. Leave an in-app browser, close another game or video tab, then reload once. Avoid clearing site data, which can remove saves.</p>
 <p><strong>No sound.</strong> Click or tap the game once to allow audio, then check both the tab mute setting and device volume.</p>
-<p><strong>Still stuck?</strong> Note the last loading message and whether you reached the menu. <a href="/contact/">Send a report to Ahsan</a> with your device and browser version.</p>`],
+<p><strong>Still stuck?</strong> Note the last loading message and whether you reached the menu. <a href="/contact/">Send a report to Ahsan</a> with your device and browser version.</p>
+<h2 id="embed-setup">How to embed Max Payne 2 on your website</h2>
+<ol><li>Open the <a href="/#embed">embed panel</a>. Choose <strong>Copy URL</strong> if your site builder accepts a player address. For a custom HTML block, expand <strong>Get the iframe code</strong> and copy the full snippet.</li>
+<li>Paste it into an HTTPS page. The player uses <a href="/embed" target="_blank" rel="noopener">https://maxpayne2.net/embed</a>. Keep the fullscreen permission and leave room for the touch controls. A landscape frame works best.</li>
+<li>For in-page play, the top-level page also needs cross-origin isolation for WebAssembly threads. A common setup sends these HTTP response headers on the host page.</li></ol>
+<pre class="headers-example">Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp</pre>
+<p>Keep <code>cross-origin-isolated</code> in the iframe’s allow list. Check your host’s permissions policy and allow https://maxpayne2.net in any frame-src policy. Test on a separate page first because isolation can affect external scripts and sign-in windows.</p>
+<p>If your site builder can’t set headers, the poster offers a link to open the player in its own tab. Test the published page on a phone and desktop before sharing it.</p>`],
   '/about/': ['About Us','About Us | MaxPayne2.net Browser Project',
     'Meet Ahsan, the developer behind MaxPayne2.net. See how the browser player loads Max Payne 2, stores your saves and handles devices with limited graphics.',
     `<h1>About Us</h1><p>MaxPayne2.net is an independent browser project maintained by <a href="${portfolio}">Ahsan</a>. It brings the 2003 PC campaign to a browser tab. Open the game here, save your progress and return to the same browser profile to continue your chapter.</p>
 <h2>What you can play today</h2><p>The player runs the single-player campaign of <em>Max Payne 2: The Fall of Max Payne</em>. You can use a keyboard and mouse on PC, a compatible controller or touch controls on a supported phone. Multiplayer is in development. There’s no public multiplayer mode yet.</p>
 ${gallery}
+${embedPanel}
 <h2>Why the loading screen matters</h2><p>On the first visit, the site checks graphics and browser support before starting a large game download. On a capable computer, WebAssembly runs the engine locally. On a device with too little memory, the site keeps the poster on screen and leaves the controls guide and troubleshooting pages available.</p>
 <h2>Who looks after the site?</h2><p>Ahsan maintains the website, browser interface and player guides. Remedy Entertainment developed the original game and Rockstar Games published it. This site is independent of both companies.</p>
 <p>If a chapter won’t load, <a href="/contact/">send Ahsan the chapter name and the last loading message</a>. For a missing save, start with the <a href="/guide/#saves">save checklist</a>.</p>`],
@@ -112,7 +138,7 @@ ${gallery}
 };
 const paths = Object.keys(pages);
 const links = paths.map(p => `<a href="${p}">${pages[p][0]}</a>`).join(' ');
-pages['/sitemap/'][3] = '<h1>Site map</h1>' + paths.slice(0,-1).map(p=>`<p><a href="${p}">${pages[p][0]}</a><br>${pages[p][2]}</p>`).join('') + '<a href="/sitemap.xml">XML sitemap</a>';
+pages['/sitemap/'][3] = '<small>MAXPAYNE2.NET</small><h1>Site map</h1><p>Jump to <a href="/guide/#controls">controls</a>, <a href="/#download-help">loading help</a> or <a href="/#embed">embed code</a>.</p>' + paths.slice(0,-1).map(p=>`<p><a href="${p}">${pages[p][0]}</a><br>${pages[p][2]}</p>`).join('') + '<a href="/sitemap.xml">XML sitemap</a>';
 const footer = `<footer id="mp2-site-footer"><nav aria-label="Site links">${links}</nav><p>${byline}</p><p>© 2026 Ahsan · Independent website. Game and artwork belong to their respective owners.</p></footer><script defer src="/community.js"></script>`;
 export const belowGame = `</main><article id="mp2-about">${pages['/'][3]}</article>${footer}`;
 export function metadata(path) {
@@ -143,7 +169,7 @@ ${path==='/'?'<meta name="keywords" content="Max Payne 2 online, Max Payne 2 bro
 }
 function documentPage(head,body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head>
-<body class="reader"><main id="mp2-about"><a href="/">← MaxPayne2.net</a>${body}</main>${footer}</body></html>`;
+<body class="reader"><main id="mp2-about"><a href="/">← MaxPayne2.net</a>${body}</main>${body.includes('id="embed"') ? footer.replace('href="/#embed"','href="#embed"') : footer}</body></html>`;
 }
 export const missing = documentPage('<title>Page not found | MaxPayne2.net</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/reading.css">','<h1>Page not found</h1><a href="/sitemap/">Browse the site map</a>');
 export function editorialResponse(url) {
@@ -151,7 +177,7 @@ export function editorialResponse(url) {
   const key = path.replace(/\/+$/,'');
   if(path==='/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>'<url><loc>'+origin+p+'</loc></url>').join('\n')}</urlset>`,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
-  const canonical = key==='/terms-and-conditions'?'/terms-of-service/':key==='/guide.html'?'/guide/':key+'/';
+  const canonical = key==='/terms-and-conditions'?'/terms-of-service/':key==='/guide.html'?'/guide/':key==='/sitemap.html'?'/sitemap/':key+'/';
   if(!key || !pages[canonical]) return null;
   if(path!==canonical) return Response.redirect(new URL(canonical+url.search,url),301);
   return new Response(documentPage(metadata(path),pages[path][3]),{headers:{'Content-Type':'text/html; charset=utf-8'}});
