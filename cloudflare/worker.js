@@ -595,20 +595,80 @@ function startPlayer() {
   };
   let interrupted = false;
   try { interrupted = Date.now() - Number(sessionStorage.getItem(key)) < 180000; } catch {}
-  if (!window.crossOriginIsolated || !window.SharedArrayBuffer || !window.Atomics ||
-      !window.WebAssembly || !window.Worker || !window.fetch ||
-      !(navigator.gpu || window.WebGL2RenderingContext) || !template.content) {
-    message.textContent = 'This browser lacks a feature needed for the game. You can still read the guide and browse every page.';
-    return;
-  }
-  const manual = lite || interrupted || /CrOS/i.test(navigator.userAgent) ||
-    (navigator.userAgentData && navigator.userAgentData.platform === 'Chrome OS') ||
-    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  const notice = document.getElementById('player-warning');
+  const close = document.getElementById('player-dismiss');
+  const dismissKey = 'mp2.dismissed';
+  const constrained = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-    (navigator.connection && navigator.connection.saveData) ||
-    (!navigator.deviceMemory && window.MP_DEVICE !== 'desktop');
+    (!navigator.deviceMemory && (/CrOS/i.test(navigator.userAgent) || window.MP_DEVICE !== 'desktop'));
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem(dismissKey) === '1'; } catch {}
+  const poster = template.content && template.content.querySelector('#boot');
+  if (!poster) return;
+
+  function showPoster() {
+    const cover = poster.cloneNode(true);
+    cover.querySelector('#b-stage').textContent = 'Checking browser and graphics…';
+    for (const id of ['#b-eta','#b-hint','#tip']) cover.querySelector(id).textContent = '';
+    stage.appendChild(cover);
+    stage.classList.remove('reading');
+    stage.classList.add('checking');
+    return cover;
+  }
+
+  function pause(reason) {
+    const cover = document.getElementById('boot') || showPoster();
+    cover.dispatchEvent(new Event('mp2-stop-loading'));
+    stage.classList.remove('checking');
+    stage.classList.add('paused');
+    cover.querySelector('.boot-label').textContent = 'PAUSED';
+    cover.querySelector('#b-stage').textContent = 'Close the message to browse the website.';
+    for (const id of ['#b-eta','#b-hint','#tip']) cover.querySelector(id).textContent = '';
+    document.getElementById('player-reason').textContent = reason;
+    notice.hidden = false;
+  }
+
+  function dismiss() {
+    if (notice.hidden) return;
+    notice.hidden = true;
+    stage.hidden = true;
+    try { sessionStorage.setItem(dismissKey, '1'); } catch {}
+    const article = document.getElementById('mp2-about');
+    article.setAttribute('tabindex','-1');
+    article.focus({preventScroll:true});
+  }
+  close.addEventListener('click', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !notice.hidden) dismiss();
+  });
+
+  // Probe an independent, tiny canvas. Never bind or change the game canvas.
+  async function graphics() {
+    let forceGL = params.get('gl') === 'webgl2';
+    try { forceGL = forceGL || sessionStorage.getItem('mp.forceWebGL2') === '1'; } catch {}
+    let timeout;
+    try {
+      if (!forceGL && navigator.gpu && navigator.gpu.requestAdapter) {
+        const adapter = await Promise.race([
+          navigator.gpu.requestAdapter({featureLevel:'compatibility'}),
+          new Promise(resolve => { timeout = setTimeout(() => resolve(null), 2500); })
+        ]);
+        if (adapter && !adapter.isFallbackAdapter && !(adapter.info && adapter.info.isFallbackAdapter)) return true;
+      }
+    } catch {} finally { clearTimeout(timeout); }
+    let gl;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 2;
+      gl = canvas.getContext('webgl2', {failIfMajorPerformanceCaveat:true, antialias:false});
+      return !!gl && !gl.isContextLost() && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 2048;
+    } catch { return false; }
+    finally {
+      try { if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}
+    }
+  }
   let started = false, settled = false, observer, timer;
-  function finish(failed) {
+  function finish(failed, reason) {
     if (settled) return;
     settled = true;
     clearTimeout(timer);
@@ -618,12 +678,7 @@ function startPlayer() {
     remember(false);
     if (!failed) return;
     if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
-    stage.classList.add('reading');
-    const boot = document.getElementById('boot');
-    if (boot) boot.dispatchEvent(new Event('mp2-stop-loading'));
-    message.textContent = 'The game could not start. The guide and all site pages are still available.';
-    const retry = document.getElementById('player-retry');
-    retry.hidden = false;
+    pause(reason || 'The game could not start. Check your connection or try another browser.');
   }
   function scriptError(event) {
     if (event.filename && event.filename.startsWith(location.origin + '/')) finish(true);
@@ -645,7 +700,11 @@ function startPlayer() {
         for (const record of records) {
           for (const node of record.addedNodes) {
             if (/^STOP/.test(node.textContent) || (window.gateStop && window.gateStop.test(node.textContent))) {
-              finish(true);
+              const reason = /out of memory|memory (allocation|refused)|allocate memory/i.test(node.textContent)
+                ? 'The browser could not reserve enough memory for the game.'
+                : /no adapter|WebGL 2 unavailable|WebGPU unavailable/i.test(node.textContent)
+                  ? 'The browser could not start the graphics device.' : '';
+              finish(true, reason);
               return;
             }
           }
@@ -670,7 +729,7 @@ function startPlayer() {
         document.head.appendChild(link);
       }
       for (const node of scripts) {
-        if (stage.classList.contains('reading')) break;
+        if (settled) break;
         const script = document.createElement('script');
         if (node.hasAttribute('src')) {
           await new Promise((resolve,reject) => {
@@ -686,12 +745,42 @@ function startPlayer() {
       }
     } catch { finish(true); }
   }
-  if (manual) {
-    play.hidden = false;
-    play.addEventListener('click', start, {once:true});
-    message.textContent = 'Browse the guide now. Game files will load only when you choose Play.';
-  } else {
+  async function check(automatic) {
+    play.hidden = true;
+    const cover = showPoster();
+    if (!window.crossOriginIsolated || !window.SharedArrayBuffer || !window.Atomics ||
+        !window.WebAssembly || !window.Worker || !window.fetch) {
+      pause('This browser cannot run the game’s WebAssembly threads.');
+      return;
+    }
+    if (automatic && interrupted) {
+      pause('The last game launch was interrupted. Automatic loading is paused.');
+      return;
+    }
+    if (automatic && constrained) {
+      pause('This device may not have enough memory or processing power to run the game.');
+      return;
+    }
+    if (automatic && navigator.connection && navigator.connection.saveData) {
+      pause('Data Saver is on. Game downloads are paused.');
+      return;
+    }
+    if (!await graphics()) {
+      pause('No usable WebGPU or accelerated WebGL 2 graphics detected.');
+      return;
+    }
+    cover.remove();
+    stage.classList.remove('checking');
     start();
+  }
+  if (lite) {
+    play.hidden = false;
+    play.addEventListener('click', () => check(false), {once:true});
+    message.textContent = 'Browse the guide now. Game files will load only when you choose Play.';
+  } else if (dismissed) {
+    stage.hidden = true;
+  } else {
+    check(true);
   }
 }
 
@@ -699,11 +788,27 @@ const PLAYER_CARD = `<div id="player-card">
   <strong>Max Payne 2</strong>
   <p id="player-note" role="status">You can read the guide below without the game. Enable JavaScript to play.</p>
   <button type="button" hidden id="player-start">Play Max Payne 2</button>
-  <a hidden id="player-retry" href="/?lite=1">Reload without the game</a>
   <a href="#mp2-about">Read the guide ↓</a> <a href="/guide/#fix">Loading help</a>
+</div>
+<div id="player-warning" hidden>
+  <div role="alert"><strong>Game loading paused</strong><span id="player-reason"></span></div>
+  <button type="button" id="player-dismiss" aria-label="Close and continue to the website">×</button>
 </div><a id="player-exit" href="/?lite=1" hidden>Continue without the game</a>`;
 
 const PLAYER_CSS = `
+#game-stage[hidden],#player-warning[hidden]{display:none!important}
+#game-stage.paused > :not(#boot):not(#player-warning){display:none!important}
+#game-stage.paused #boot{opacity:1!important;display:block!important;transition:none!important}
+#game-stage.paused #boot *,#game-stage.paused #boot *::before,#game-stage.paused #boot *::after{animation-play-state:paused!important;transition:none!important}
+#game-stage:is(.checking,.paused) #boot .bg{filter:none;transform:none;opacity:.32}
+#game-stage:is(.checking,.paused) #boot #rain,#game-stage:is(.checking,.paused) #tip{display:none!important}
+#player-warning{position:absolute;z-index:2147483647;top:38%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-start;box-sizing:border-box;width:min(390px,92%);border:1px solid #ffffff40;border-left:3px solid #f1343c;border-radius:7px;background:#101114f7;color:white;box-shadow:0 8px 30px #0008;font:14px/1.45 system-ui,sans-serif;touch-action:manipulation}
+#player-warning [role=alert]{flex:1;padding:14px 0 15px 16px}
+#player-reason{display:block;margin-top:4px;color:#d1d3d8}
+#player-dismiss{flex:none;width:46px;height:46px;font:26px/1 system-ui;color:white;cursor:pointer;border:0;background:transparent;border-radius:6px}
+#player-dismiss:focus-visible{outline:2px solid #ff746e}
+@media(max-height:450px){#player-warning{top:26%}}
+
 #game-stage.reading{height:auto!important;min-height:0;background:#0d0e10;color:#fff}
 #game-stage.reading > :not(#player-card),#game-stage:not(.reading) #player-card{display:none!important}
 #player-card{padding:clamp(24px,6vw,70px) 6vw;background:linear-gradient(105deg,#090a0c 40%,#321116);font:16px/1.55 system-ui,sans-serif}
