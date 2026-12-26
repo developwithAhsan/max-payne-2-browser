@@ -1,7 +1,7 @@
 # Target: Max Payne 2 v1.01 in the browser
 
-The goal is the game running in a browser tab from the maintainer's own copy, the way Max Payne 1 runs at
-maxpayne.cc: the shipped x86 binaries are translated to C ahead of time, compiled to WebAssembly,
+The goal is the game running in a browser tab from the maintainer's own copy, following the Max Payne 1 port.
+The shipped x86 binaries are translated to C ahead of time, compiled to WebAssembly,
 and a small host stands in for Windows, DirectX 8 and DirectInput. No game code is rewritten by hand.
 
 ## Which install, and why it matters

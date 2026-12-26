@@ -1,11 +1,11 @@
 # Cloudflare proxy for the browser build
 
-The Worker source is in `cloudflare/worker.js`. It lets this site reuse the publicly served game assets at `https://maxpayne2.cc` rather than making a second copy of the game files in this account's R2 bucket.
+The Worker source is in `cloudflare/worker.js`. The [MaxPayne2.net](https://maxpayne2.net/) Worker serves the site and requests game files from a separate host. Set the Worker binding `GAME_ASSET_ORIGIN` to an HTTPS origin serving the matching hashed manifests and assets. Never use the public website itself, which would create a request loop. Test the diagnostics endpoint before switching hosts.
 
 ## Request flow
 
 - The existing website files continue to be served by the Worker Static Assets collection.
-- Game requests are proxied to the fixed upstream host `https://maxpayne2.cc`.
+- Game requests are proxied to the configured game file host.
 - The Worker discovers the current content-hashed game index, image index, engine JavaScript and WebAssembly paths from the upstream homepage. The map is cached at the edge for five minutes.
 - Public aliases used by this browser build (`/game-files.json`, `/img-files.json`, `/out/maxpayne2.js` and `/out/maxpayne2.wasm`) are mapped to the current upstream hashed paths.
 - `Range`, `If-Range`, request method and query string are forwarded. Response bodies are streamed; the Worker does not buffer large game files.

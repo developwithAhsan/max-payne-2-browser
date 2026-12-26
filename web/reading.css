@@ -1,0 +1,70 @@
+body.reader{margin:0;background:#090a0c;color:#eee}
+#mp2-about,#mp2-site-footer{
+  --accent:#ff7768;--line:#38393b;
+  background:#0c0d10;color:#d0d1d4;font:17px/1.7 system-ui,sans-serif;
+  padding:clamp(44px,7vw,96px) max(6vw,calc((100% - 1120px)/2));
+  border-top:1px solid var(--line);overflow-wrap:anywhere;user-select:text
+}
+.reader #mp2-about{padding-inline:max(6vw,calc((100% - 740px)/2))}
+#mp2-about :is(h1,h2,h3){line-height:1.1;color:#f8f5ed;letter-spacing:-.035em;text-wrap:balance}
+#mp2-about h1{font-size:clamp(34px,4vw,58px);margin:.4em 0}
+#mp2-about h2{font-size:clamp(24px,2.4vw,32px);margin:.55em 0}
+.reader #mp2-about h2{margin-top:1.65em;scroll-margin-top:24px}
+#mp2-about p{margin:.8em 0}
+#mp2-about small{font:700 12px/1.4 monospace;color:var(--accent);letter-spacing:.12em}
+:is(#mp2-about,#mp2-site-footer) a{color:#ff9a8b;text-underline-offset:4px;transition:color .2s}
+:is(#mp2-about,#mp2-site-footer) a:hover{color:white}
+:is(#mp2-about,#mp2-site-footer) :focus-visible{outline:3px solid #ffba91;outline-offset:4px}
+#mp2-about .split,#mp2-about .columns{display:grid;grid-template-columns:1fr 1fr;gap:30px 6%}
+#mp2-about .split{align-items:center}
+#mp2-about .credit,#mp2-site-footer{font-size:14px;color:#b4b6bc}
+#mp2-about .reel{margin:28px 0;min-width:0;background:#17181c;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#mp2-about .reel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#050608}
+#mp2-about figcaption{font-size:14px;padding:12px 16px}
+#mp2-about figcaption span{margin-right:12px;color:var(--accent);font:600 13px monospace}
+#mp2-about .social,#mp2-site-footer .social{display:inline-flex;align-items:center;gap:15px;flex-wrap:wrap;margin-inline-start:12px;vertical-align:middle}
+:is(#mp2-about,#mp2-site-footer) .social a{display:inline-flex;align-items:center;gap:6px;min-height:40px;text-decoration:none}
+:is(#mp2-about,#mp2-site-footer) .social a:hover{text-decoration:underline}
+:is(#mp2-about,#mp2-site-footer) .social svg{color:#f5f4f2;flex:none}
+:is(#mp2-about,#mp2-site-footer) .social a:last-child svg{color:#ff7598}
+@media(max-width:580px){#mp2-about .social,#mp2-site-footer .social{display:flex;margin-inline-start:0}}
+#mp2-about .jump,#mp2-site-footer nav{display:flex;gap:12px 26px;flex-wrap:wrap;font-size:15px;font-weight:600}
+#mp2-about .jump{padding:22px 0;border-block:1px solid var(--line);margin:36px 0}
+#mp2-about .answers{margin-top:42px}
+#mp2-about details{border-bottom:1px solid var(--line);padding:18px 0}
+#mp2-about summary{cursor:pointer;font-weight:600;color:#fff}
+#mp2-about summary::marker{color:var(--accent)}
+#mp2-about dl{display:grid;grid-template-columns:1fr 1fr}
+#mp2-about :is(dt,dd){margin:0;padding:10px;border-bottom:1px solid var(--line)}
+#mp2-site-footer{background:#060709;padding-block:36px}
+#mp2-site-footer nav a{color:#eee}
+@media(max-width:800px){#mp2-about .split,#mp2-about .columns{grid-template-columns:100%;gap:16px}#mp2-about{font-size:16px}#mp2-about .jump{margin-top:0}}
+@keyframes mp2-reveal{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#mp2-about details[open] p,#mp2-about .reel .changed{animation:mp2-reveal .35s ease-out}}
+@media(prefers-reduced-motion:reduce){:is(#mp2-about,#mp2-site-footer) a{transition:none}}
+@font-face{font-family:Inter;src:url('/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#mp2-about,#mp2-site-footer,#follow-ahsan{font-family:Inter,system-ui,sans-serif}
+#mp2-about li{margin-block:1em}
+#mp2-about ol{padding-left:1.4em}
+#mp2-about .answers details{scroll-margin-top:24px}
+#mp2-about .answers strong{color:#fff}
+::selection{background:#ff7768;color:#110a09}
+@media(hover:hover) and (pointer:fine){body :not(input,textarea,[contenteditable=true]),#mp2-about,#mp2-site-footer{-webkit-user-select:none!important;user-select:none!important}}
+:is(#mp2-about,#mp2-site-footer,#follow-ahsan) .social{display:inline-flex;gap:10px;flex-wrap:wrap;align-items:center}
+:is(#mp2-about,#mp2-site-footer,#follow-ahsan) .social a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;gap:8px;padding:0 10px;background:#191b20;color:#ff998c;border:1px solid #41434b;border-radius:10px;text-decoration:none;font-size:14px;font-weight:650}
+:is(#mp2-about,#mp2-site-footer,#follow-ahsan) .social a svg{display:block;width:28px;height:28px;fill:currentColor;color:white;flex:none}
+:is(#mp2-about,#mp2-site-footer,#follow-ahsan) .social a:last-child svg{color:#ff779d}
+:is(#mp2-about,#mp2-site-footer,#follow-ahsan) .social a:hover{background:#2b1c20;border-color:#ff7768;color:white}
+#follow-ahsan{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));background:#101115fa;border:1px solid #3e4047;border-left:3px solid #ff7768;border-radius:12px;padding:10px 14px 14px;box-shadow:0 10px 38px #0009;color:white;font-size:16px;max-width:calc(100vw - 54px)}
+#follow-ahsan strong{display:block;line-height:32px;margin-bottom:6px}
+#follow-ahsan button{position:absolute;right:4px;top:2px;background:none;color:#ddd;border:0;font:24px/40px system-ui;width:44px;cursor:pointer}
+@media(max-width:620px){#mp2-about .social,#mp2-site-footer .social{display:flex;margin:12px 0 0}#mp2-about h1{font-size:clamp(30px,8vw,40px)}#mp2-about .jump,#mp2-site-footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#mp2-about .jump a,#mp2-site-footer nav a{display:flex;align-items:center;min-height:44px}#mp2-about .reel{margin:10px 0 22px}#mp2-about figcaption{font-size:13px;padding:10px}}
+@keyframes follow-slide{from{opacity:0;transform:translateX(-110%)}to{opacity:1;transform:none}}
+@keyframes photo-arrive{from{opacity:.45;transform:scale(1.045)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ #follow-ahsan{animation:follow-slide .32s ease-out}
+ #follow-ahsan.leaving{transition:transform .22s,opacity .22s;transform:translateX(-110%);opacity:0;animation:none}
+ #mp2-about .reel img.changed{animation:photo-arrive 1.2s ease-out;clip-path:inset(0)}
+ .social svg{transition:transform .25s}
+ .social a:hover svg{transform:translateY(-2px) scale(1.06)}
+}
