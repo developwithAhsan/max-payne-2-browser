@@ -12,8 +12,8 @@ const gallery = `<figure class="reel">
 </figure><script defer src="/gallery.js"></script>`;
 
 const pages = {
-  '/': ['Home', 'Play Max Payne 2 Online in Your Browser | MaxPayne2.net',
-    'Play Max Payne 2 online in your browser with WebAssembly. Learn the PC and mobile controls, how to use Bullet Time and where your browser saves progress.',
+  '/': ['Home', 'Play Max Payne 2 Online, Play Free in Your Browser',
+    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 2 (𝙋𝘾 2003) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play with proper controls on Mobile and PC. Use Bullet Time and save your progress on maxpayne2.net.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne&nbsp;2 online in your browser</h1>
 <p>Max wakes up in a New York hospital. The corridors are empty, the phone rings, and the first challenge is finding your way out. If you just landed here, give the game above time to reach its menu, then choose <strong>New Game</strong>.</p>
