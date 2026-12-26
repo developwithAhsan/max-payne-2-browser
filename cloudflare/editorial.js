@@ -34,7 +34,7 @@ const gallery = `<figure class="reel">
 
 const pages = {
   '/': ['Home', 'Play Max Payne 2 Online, Play Free in Your Browser',
-    'Play Max Payne 2 (PC 2003) online in your browser. Use Bullet Time and touch or mouse controls on mobile and PC at MaxPayne2.net.',
+    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play free at MaxPayne2.net with Bullet Time, touch controls on mobile and mouse controls on PC.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
 <p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign opens in your browser, with no PC installer or mobile app to download. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
@@ -164,17 +164,19 @@ export function metadata(path) {
 <meta name="description" content="${description}">
 <meta name="author" content="Ahsan">
 <meta name="robots" content="index,follow,max-image-preview:large">
-${path==='/'?'<meta name="keywords" content="Max Payne 2 online, Max Payne 2 browser game, play Max Payne 2 in browser, Max Payne 2 WebAssembly, Max Payne 2 on mobile">':''}
+${path==='/'?'<meta name="keywords" content="max payne 2 online, max payne 2 browser, play max payne 2 online, max payne 2 online game, max payne 2 browser game, max payne 2 web browser, max payne 2 browser port, max payne web port, max payne web assembly, play max payne 2 in browser, play max payne 2 online free, max payne 2 pc online, max payne 2 the fall of max payne online, max payne 2 on pc, max payne 2 on mac, max payne 2 on mobile, max payne 2 on phone, play max payne 2 on mac, how to play max payne 2 online in browser, how to play max payne 2 on android">':''}
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon.ico">
 <link rel="help" href="/guide/">
 <link rel="stylesheet" href="/reading.css">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MaxPayne2.net">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/share.jpg">
-<meta property="og:image:alt" content="Max Payne 2 main menu">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/max-payne-2-loading-poster.jpg">
+<meta property="og:image:width" content="640"><meta property="og:image:height" content="480">
+<meta property="og:image:alt" content="Max Payne and Mona Sax on the Max Payne 2: The Fall of Max Payne loading poster">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}">
-<meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${origin}/share.jpg">
+<meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${origin}/max-payne-2-loading-poster.jpg">
+<meta name="twitter:image:alt" content="Max Payne and Mona Sax on the Max Payne 2: The Fall of Max Payne loading poster">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>`;
 }
 function documentPage(head,body) {
