@@ -34,10 +34,10 @@ const gallery = `<figure class="reel">
 
 const pages = {
   '/': ['Home', 'Play Max Payne 2 Online, Play Free in Your Browser',
-    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play free at MaxPayne2.net with Bullet Time, touch controls on mobile and mouse controls on PC.',
+    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play free on MaxPayne2.net with Bullet Time and touch or mouse input.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
-<p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign opens in your browser, with no PC installer or mobile app to download. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
+<p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign needs no PC installer or mobile app. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
 <p class="credit">${byline.replace(embedLink,'')}</p></div>${gallery}</div>
 ${homeEmbed}
 <nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/guide/#fix">Loading help</a></nav>
@@ -51,20 +51,20 @@ ${homeEmbed}
 <section><small>04 / BEFORE YOU LEAVE</small><h2>Keep your save</h2>
 <p>Save from the game menu, then check that the slot appears under Load Game. Come back using the same browser profile and address. A save from a different domain, even on the same laptop, won’t show up here.</p></section></div>
 <section class="campaign" aria-labelledby="campaign-title">
-<div><small>05 / THE CAMPAIGN</small><h2 id="campaign-title">Playing as Max and Mona in Max Payne 2</h2></div>
-<div><p>When you play Max Payne 2 online at MaxPayne2.net, you start as Max in a hospital. Later, the story puts you behind Mona Sax’s rifle. From high above a construction site, you can see threats that Max can’t see from the ground.</p>
+<div><small>05 / THE CAMPAIGN</small><h2 id="campaign-title">Switching between Max and Mona</h2></div>
+<div><p>You start in the hospital as Max. Later, the story puts you behind Mona Sax’s rifle. From high above a construction site, you can see threats that Max can’t see from the ground.</p>
 <p>In Mona’s chapters, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p></div>
 </section>
-<section class="answers"><small>PLAYER QUESTIONS</small><h2>Playing Max Payne 2 online</h2>
-<details><summary>Can I play Max Payne 2 online with friends?</summary><p>No. Multiplayer features are in development at MaxPayne2.net. For now, you can play the single-player campaign online in your browser. You can’t join a lobby or invite friends yet.</p></details>
+<section class="answers"><small>PLAYER QUESTIONS</small><h2>Before you play</h2>
+<details><summary>Can I play with friends?</summary><p>No. Multiplayer is in development. Only the single-player campaign is available right now. You can’t join a lobby or invite friends yet.</p></details>
 <details><summary>Can I play Max Payne 2 online free without installing an app?</summary><p>Yes. Open <a href="/">MaxPayne2.net</a> on a supported PC or phone. You don’t need to download an Android APK, an iPhone app or a PC installer. Allow about two minutes for the first load on a fast connection. The game opens in the same tab when it’s ready. Slower connections and devices can take longer.</p></details>
-<details><summary>What are the browser requirements for Max Payne 2?</summary><p>Use a current browser with WebAssembly threads and either WebGPU or hardware-accelerated WebGL 2. A PC with graphics acceleration enabled is the best starting point. A high-end phone can also work. A 2 GB phone is below our supported range. You can still use the <a href="/guide/#devices">device guide</a> if the game can’t start.</p></details>
+<details><summary>Which browser features do I need?</summary><p>Use a current browser with WebAssembly threads and either WebGPU or hardware-accelerated WebGL 2. A PC with graphics acceleration enabled is the best starting point. A high-end phone can also work. A 2 GB phone is below our supported range. You can still use the <a href="/guide/#devices">device guide</a> if the game can’t start.</p></details>
 <details><summary>Where can I play Max Payne 2 on mobile?</summary><p>Go to <a href="/">MaxPayne2.net</a> in Chrome on Android or Safari on iPhone. Open the link directly in the browser, turn your phone sideways and use the <a href="/guide/#controls">touch controls</a>. If you opened the link inside Instagram, use its menu to open it in your regular browser first.</p></details>
-<details><summary>Where can I play Max Payne 2 on PC or Mac?</summary><p>Visit <a href="/">MaxPayne2.net</a> in Chrome on Windows or Safari on Mac. After the compatibility check, the game loads automatically on supported computers. Click inside the game to aim with your mouse. Press Esc to release the pointer.</p></details>
+<details><summary>How do I start on a PC or Mac?</summary><p>Visit <a href="/">MaxPayne2.net</a> in Chrome on Windows or Safari on Mac. After the compatibility check, the game loads automatically on supported computers. Click inside the game to aim with your mouse. Press Esc to release the pointer.</p></details>
 <details><summary>Why does the first load take longer?</summary><p>Your browser downloads the WebAssembly game engine and fetches the files needed for the opening menu and first scenes. It also prepares the engine to run on your device. On later visits, the browser can reuse cached files. If the bar says <strong>Paused</strong>, check the message above it before waiting for a download.</p></details>
 <details id="download-help"><summary>Why does the game say “Download stopped” and how can I fix it?</summary>
 <p>If the bar stops before the game starts, read the message above it. The rain is part of the poster. It can keep moving even when the browser has stopped downloading game files. Closing the warning leaves the page open so you can check the cause here.</p>
-<ol><li><strong>Graphics unavailable.</strong> Open MaxPayne2.net in an up-to-date browser outside Instagram. On a PC, check that graphics acceleration is enabled in your browser settings, then restart the browser. The game needs either WebGPU or hardware-accelerated WebGL 2. WebGL 1 alone won’t work.</li>
+<ol><li><strong>Graphics unavailable.</strong> Open this page in an up-to-date browser outside Instagram. On a PC, check that graphics acceleration is enabled in your browser settings, then restart the browser. The game needs either WebGPU or hardware-accelerated WebGL 2. WebGL 1 alone won’t work.</li>
 <li><strong>Low memory or processing power.</strong> On a 2 GB phone, try a higher-end phone or a PC with more memory. Some Chromebooks also pause when the browser can’t report available resources. If you normally play on this device, close other tabs and heavy apps, then reload once.</li>
 <li><strong>The bar moved before it stopped.</strong> If the message mentions a connection problem, switch to stable Wi-Fi and reopen the page. Avoid clearing site data as a first step. It can erase your saved chapters.</li></ol>
 <p>Still stuck? <a href="${instagram}">DM me on Instagram @ahsan0world</a> with your device model, browser and a screenshot of the warning. Crop out any personal information. I’ll reply and help you work out what to try next. — Ahsan</p></details>
