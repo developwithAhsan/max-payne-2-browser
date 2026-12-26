@@ -616,26 +616,81 @@ function startPlayer() {
     return cover;
   }
 
+  // The stopped player has no engine or loader running. Draw only the rain.
+  function posterRain(cover) {
+    const canvas = cover.querySelector('#rain');
+    if (!canvas || !window.requestAnimationFrame ||
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const drops = Array.from({length:85}, () => ({
+      x:Math.random(), y:Math.random(), speed:.00045 + Math.random() * .0007
+    }));
+    let frame = 0, last = 0, visible = true;
+    function resize() {
+      const scale = Math.min(1, 960 / Math.max(stage.clientWidth,stage.clientHeight,1));
+      canvas.width = Math.max(1, Math.round(stage.clientWidth * scale));
+      canvas.height = Math.max(1, Math.round(stage.clientHeight * scale));
+    }
+    function draw(now) {
+      frame = requestAnimationFrame(draw);
+      const elapsed = now - last;
+      if (elapsed < 40) return;
+      last = now;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0,0,w,h);
+      ctx.strokeStyle = 'rgba(190,205,215,.18)';
+      ctx.beginPath();
+      for (const drop of drops) {
+        drop.y = (drop.y + drop.speed * Math.min(elapsed,80)) % 1;
+        const x = w*drop.x, y = h*drop.y;
+        ctx.moveTo(x,y);
+        ctx.lineTo(x-3,y+18);
+      }
+      ctx.stroke();
+    }
+    function sync() {
+      if (document.hidden || !visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!frame) frame = requestAnimationFrame(draw);
+    }
+    resize();
+    window.addEventListener('resize', resize, {passive:true});
+    document.addEventListener('visibilitychange', sync);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(stage);
+    }
+    sync();
+  }
+
   function pause(reason) {
     const cover = document.getElementById('boot') || showPoster();
     cover.dispatchEvent(new Event('mp2-stop-loading'));
     stage.classList.remove('checking');
     stage.classList.add('paused');
     cover.querySelector('.boot-label').textContent = 'PAUSED';
-    cover.querySelector('#b-stage').textContent = 'Close the message to browse the website.';
+    cover.querySelector('#b-stage').textContent = 'Download stopped';
+    const track = cover.querySelector('.track');
+    track.setAttribute('aria-valuetext', 'Paused');
+    track.setAttribute('aria-label', 'Game download paused');
+    cover.querySelector('#b-bar').style.width = cover.querySelector('#b-percent').textContent;
     for (const id of ['#b-eta','#b-hint','#tip']) cover.querySelector(id).textContent = '';
     document.getElementById('player-reason').textContent = reason;
-    notice.hidden = false;
+    cover.querySelector('#b-eta').textContent = 'Scroll down for the guide ↓';
+    notice.hidden = dismissed;
+    posterRain(cover);
   }
 
   function dismiss() {
     if (notice.hidden) return;
     notice.hidden = true;
-    stage.hidden = true;
     try { sessionStorage.setItem(dismissKey, '1'); } catch {}
-    const article = document.getElementById('mp2-about');
-    article.setAttribute('tabindex','-1');
-    article.focus({preventScroll:true});
+    stage.setAttribute('tabindex','-1');
+    stage.focus({preventScroll:true});
   }
   close.addEventListener('click', dismiss);
   document.addEventListener('keydown', event => {
@@ -777,8 +832,6 @@ function startPlayer() {
     play.hidden = false;
     play.addEventListener('click', () => check(false), {once:true});
     message.textContent = 'Browse the guide now. Game files will load only when you choose Play.';
-  } else if (dismissed) {
-    stage.hidden = true;
   } else {
     check(true);
   }
@@ -792,7 +845,7 @@ const PLAYER_CARD = `<div id="player-card">
 </div>
 <div id="player-warning" hidden>
   <div role="alert"><strong>Game loading paused</strong><span id="player-reason"></span></div>
-  <button type="button" id="player-dismiss" aria-label="Close and continue to the website">×</button>
+  <button type="button" id="player-dismiss" aria-label="Dismiss warning">×</button>
 </div><a id="player-exit" href="/?lite=1" hidden>Continue without the game</a>`;
 
 const PLAYER_CSS = `
@@ -801,7 +854,15 @@ const PLAYER_CSS = `
 #game-stage.paused #boot{opacity:1!important;display:block!important;transition:none!important}
 #game-stage.paused #boot *,#game-stage.paused #boot *::before,#game-stage.paused #boot *::after{animation-play-state:paused!important;transition:none!important}
 #game-stage:is(.checking,.paused) #boot .bg{filter:none;transform:none;opacity:.32}
-#game-stage:is(.checking,.paused) #boot #rain,#game-stage:is(.checking,.paused) #tip{display:none!important}
+#game-stage.checking #boot #rain,#game-stage:is(.checking,.paused) #tip{display:none!important}
+#game-stage.paused #boot #rain{display:block!important}
+#game-stage.paused #boot .track{border-color:#863039;background:repeating-linear-gradient(125deg,#130d10 0 7px,#552128 7px 10px)}
+#game-stage.paused #boot .boot-label::before{content:'';display:inline-block;width:.33em;height:.67em;border-inline:.14em solid #ff3841;margin-right:.4em;vertical-align:baseline}
+#game-stage.paused #boot #b-stage{color:#ff989c}
+#game-stage.paused #boot .row{flex-wrap:wrap;gap:3px 14px}
+#game-stage.paused #boot .head{flex-wrap:wrap}
+#game-stage.paused #boot .boot-label{letter-spacing:.08em}
+#game-stage.paused #boot .boot-label::after{animation:none}
 #player-warning{position:absolute;z-index:2147483647;top:38%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-start;box-sizing:border-box;width:min(390px,92%);border:1px solid #ffffff40;border-left:3px solid #f1343c;border-radius:7px;background:#101114f7;color:white;box-shadow:0 8px 30px #0008;font:14px/1.45 system-ui,sans-serif;touch-action:manipulation}
 #player-warning [role=alert]{flex:1;padding:14px 0 15px 16px}
 #player-reason{display:block;margin-top:4px;color:#d1d3d8}

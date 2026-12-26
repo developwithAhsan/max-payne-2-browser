@@ -10,42 +10,35 @@
     ['Through the double doors','Max faces open doors in a green industrial corridor']
   ];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const [prev, play, next] = reel.querySelectorAll('button');
-  let index = 0, visible = false, auto = !motion.matches, timer, sequence = 0;
+  let index = 0, visible = false, timer, fetching = false;
   function schedule() {
     clearTimeout(timer);
-    play.textContent = auto ? 'Pause' : 'Play';
-    if (auto && visible && !document.hidden) timer = setTimeout(() => show(1), 6500);
+    if (visible && !document.hidden && !motion.matches && !fetching) timer = setTimeout(advance, 6500);
   }
-  function show(step) {
-    const id = ++sequence;
-    const n = (index + step + stills.length) % stills.length;
+  function advance() {
+    const n = (index + 1) % stills.length;
+    fetching = true;
     const image = new Image();
     image.alt = stills[n][1];
     image.className = 'changed';
     image.onload = () => {
-      if (id !== sequence) return;
-      index = n;
-      reel.querySelector('img').replaceWith(image);
-      reel.querySelector('span').textContent = '0'+(n+1)+' / 05';
-      reel.querySelector('b').textContent = stills[n][0];
+      fetching = false;
+      if (!motion.matches && visible && !document.hidden) {
+        index = n;
+        reel.querySelector('img').replaceWith(image);
+        reel.querySelector('span').textContent = '0'+(n+1)+' / 05';
+        reel.querySelector('b').textContent = stills[n][0];
+      }
       schedule();
     };
-    image.onerror = () => { auto = false; schedule(); };
+    image.onerror = () => { fetching = false; index = n; schedule(); };
     image.src = '/gallery/scene-'+n+'.jpg';
   }
-  function pause() { sequence++; auto = false; schedule(); }
-  prev.onclick = () => { pause(); show(-1); };
-  next.onclick = () => { pause(); show(1); };
-  play.onclick = () => { if (auto) pause(); else { auto = true; schedule(); } };
-  reel.addEventListener('focusin', e => { if (e.target !== play) pause(); });
-  if (motion.addEventListener) motion.addEventListener('change', pause);
-  else if (motion.addListener) motion.addListener(pause);
+  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  else if (motion.addListener) motion.addListener(schedule);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+    visible = entry.isIntersecting;
     schedule();
-  }, {threshold:0.25}).observe(reel);
-  schedule();
-  play.parentElement.hidden = false;
+  }).observe(reel);
 })();
