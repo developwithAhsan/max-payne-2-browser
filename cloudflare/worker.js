@@ -568,7 +568,7 @@ const HOME_CSS = [
   '#lvl .lvl-tip{display:none!important}',
   '@media(max-width:520px){#game-stage #boot{padding:18px}#game-stage #boot .b-in{width:min(390px,100%)}#boot .boot-title{font-size:clamp(32px,9vw,44px)}#boot .boot-tip{margin-top:23px}#game-stage #lvl{width:calc(100% - 22px);padding:12px 13px}}',
   '@media(max-height:540px){#game-stage #boot{padding:10px}#boot .boot-kicker{margin-bottom:6px}#boot .boot-title{margin-bottom:13px;font-size:clamp(28px,6vh,38px)}#boot .boot-progress-foot{margin-top:7px}#boot .boot-tip{margin-top:10px;min-height:0}}',
-  '@media(prefers-reduced-motion:reduce){#boot #b-bar,#lvl .lvl-meter i{animation:none!important;transition:none!important}}"
+  '@media(prefers-reduced-motion:reduce){#boot #b-bar,#lvl .lvl-meter i{animation:none!important;transition:none!important}}'
 ].join('');
 
 
@@ -620,7 +620,7 @@ function rewriteHome(html, map) {
   html = rewriteEngineFetch(html);
   html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Play Max Payne 2 in Your Browser | Max Payne 2 Browser</title>");
-  html = html.replace(/<div id="boot"[\\s\\S]*?<\\/div><\\/div>\\s*<div id="lvl"[\\s\\S]*?<\\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
+  html = html.replace(/<div id="boot"[\s\S]*?<\/div><\/div>\s*<div id="lvl"[\s\S]*?<\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
 <div class="boot-kicker">MAX PAYNE 2 <span>· THE FALL OF MAX PAYNE</span></div>
 <h1 class="boot-title">LOADING<span>...</span></h1>
 <div class="boot-progress"><div class="boot-progress-head"><span id="b-stage">Downloading engine</span><strong id="b-percent">0%</strong></div><div class="b-barbox"><div id="b-bar"></div></div><div class="boot-progress-foot"><span id="b-hint">Preparing game files...</span><span id="b-num">0 MB / 160 MB</span></div></div>
