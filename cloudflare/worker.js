@@ -499,7 +499,7 @@ const HOME_CSS = [
   '#boot .head h1{margin:0;color:#f0ede8;font:700 clamp(24px,6vmin,44px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:.18em}',
   '#boot #b-percent{flex:0 0 auto;color:#ff2a32;font:700 clamp(30px,8vmin,56px)/1.2 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}',
   '#boot .track{box-sizing:border-box;width:100%;height:12px;padding:2px;border:1px solid #5a2326;border-radius:0;background:#000;overflow:hidden}',
-  '#boot #b-bar{display:block;width:0;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transition:width .22s linear}',
+  '#boot #b-bar{display:block;width:0;transform:none;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transition:width .22s linear}',
   '#boot .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;color:#9aa3a8;font:400 14px/1.4 Oswald,"Arial Narrow",sans-serif;text-align:left;text-shadow:0 2px 8px #000}',
   '#boot #b-stage{color:#aeb6bd}',
   '#boot #b-eta{flex:0 0 auto;color:#fff;font-variant-numeric:tabular-nums;text-align:right}',
