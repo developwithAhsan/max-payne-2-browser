@@ -103,7 +103,7 @@
     const elapsed = (performance.now() - t0) / 1000;
     const startElapsed = S.startAt ? (performance.now() - S.startAt) / 1000 : 0;
 
-    if (barEl) barEl.style.width = percent + '%';
+    if (barEl) barEl.style.setProperty('--mp2-progress', String(progress));
     if (stageEl) stageEl.textContent = label;
     if (percentEl) percentEl.textContent = percent + '%';
     if (trackEl) trackEl.setAttribute('aria-valuenow',String(percent));
