@@ -611,8 +611,8 @@ const HOME_CSS = [
   '#game-stage #boot .b-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;box-sizing:border-box;width:100%;height:100%;max-height:none;margin:0;padding:60px 4vw calc(5vh + env(safe-area-inset-bottom));border:0;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-align:center;overflow:hidden}',
   '#boot .bg,#boot .art,#boot .shade,#boot #rain{position:absolute;pointer-events:none}',
   '#boot .bg,#boot .shade{inset:0}',
-  '#boot .bg{z-index:0;filter:blur(24px) brightness(.4);transform:scale(1.1);background:url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b") center/cover no-repeat}',
-  '#boot .art{z-index:1;top:0;left:50%;width:min(100vw,133.33vh);aspect-ratio:4/3;transform:translateX(-50%);background:url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b") center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}',
+  '#boot .bg{z-index:0;filter:blur(24px) brightness(.4);transform:scale(1.1);background:url("/max-payne-2-loading-poster.jpg") center/cover no-repeat}',
+  '#boot .art{z-index:1;top:0;left:50%;width:min(100vw,133.33vh);aspect-ratio:4/3;transform:translateX(-50%);background:url("/max-payne-2-loading-poster.jpg") center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}',
   '#boot .shade{z-index:2;background:linear-gradient(to top,#050607 0%,#050607ee 22%,#05060788 40%,transparent 62%)}',
   '#boot #rain{z-index:3;inset:0;display:block;width:100%;height:100%;pointer-events:none}',
   '#boot .hud{position:relative;z-index:4;width:min(720px,100%);margin:auto 0 0;text-align:center}',
@@ -719,6 +719,7 @@ function rewriteHome(html, map) {
   html = html.replace(/\s*\/\/ Desktop: a click on the game takes the whole screen;[\s\S]*?\n\s*\}\);\n/, "\n");
   const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const head = '<meta name="mp2-engine-key" content="' + engineKey + '">' +
+    '<link rel="preload" as="image" href="/max-payne-2-loading-poster.jpg" fetchpriority="high">' +
     '<link rel="preconnect" href="https://fonts.googleapis.com">' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">' +
@@ -810,11 +811,68 @@ function rewriteInput(source) {
 
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     const pathKey = path.length > 1 ? path.replace(/\/+$/, "") : path;
+
+    // The page is cross-origin isolated (COEP=require-corp). Proxy the poster
+    // through this origin so the browser can render it as a CSS background.
+    if (path === "/max-payne-2-loading-poster.jpg" && (request.method === "GET" || request.method === "HEAD")) {
+      try {
+        const cache = caches.default;
+        const cacheKey = new Request(new URL("/max-payne-2-loading-poster.jpg", url.origin).toString(), { method: "GET" });
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          return isolated(request.method === "HEAD"
+            ? new Response(null, { status: cached.status, headers: cached.headers })
+            : cached);
+        }
+
+        const upstream = await fetch("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b", {
+          method: "GET",
+          headers: {
+            "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            "User-Agent": "Mozilla/5.0 (compatible; MaxPayne2Browser/1.0)"
+          },
+          redirect: "follow"
+        });
+        if (!upstream.ok) {
+          return isolated(new Response("Loading poster upstream returned HTTP " + upstream.status, {
+            status: 502,
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+          }), true);
+        }
+
+        const contentType = (upstream.headers.get("content-type") || "image/jpeg").split(";")[0].trim().toLowerCase();
+        if (!["image/jpeg", "image/png", "image/webp", "image/avif"].includes(contentType)) {
+          return isolated(new Response("Loading poster source did not return an image (" + contentType + ")", {
+            status: 502,
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+          }), true);
+        }
+
+        const headers = new Headers({
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=86400, s-maxage=604800",
+          "Cross-Origin-Resource-Policy": "same-origin",
+          "X-Content-Type-Options": "nosniff"
+        });
+        const imageResponse = new Response(upstream.body, { status: 200, headers });
+        ctx.waitUntil(cache.put(cacheKey, imageResponse.clone()));
+        return isolated(request.method === "HEAD" ? new Response(null, { status: 200, headers }) : imageResponse);
+      } catch (error) {
+        console.error(JSON.stringify({
+          event: "loading_poster_proxy_error",
+          error: error instanceof Error ? error.message : String(error)
+        }));
+        return isolated(new Response("Loading poster is temporarily unavailable", {
+          status: 502,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+        }), true);
+      }
+    }
     if ((pathKey === "/" || path === "/") && request.method === "GET") {
       try {
         const [asset, map] = await Promise.all([
