@@ -613,6 +613,81 @@ function startPlayer() {
   const poster = template.content && template.content.querySelector('#boot');
   if (!poster) return;
 
+  const mobile = window.MP_DEVICE === 'phone' || window.MP_DEVICE === 'tablet';
+  const portrait = window.matchMedia('(orientation: portrait)');
+  let rotationFullscreen = false;
+  function releaseRotation() {
+    if (!rotationFullscreen) return;
+    rotationFullscreen = false;
+    try { screen.orientation?.unlock?.(); } catch {}
+    if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+  }
+
+  // Only the stage waits for landscape. Keep the player template inert until then.
+  function requestStart(automatic) {
+    if (!mobile || !portrait.matches) return check(automatic);
+    play.hidden = true;
+    stage.classList.remove('reading');
+    stage.classList.add('waiting-rotation');
+    const panel = document.createElement('section');
+    panel.id = 'rotate-prompt';
+    panel.setAttribute('aria-label', 'Landscape mode');
+    panel.innerHTML = `<div class="rotate-art" aria-hidden="true"></div>
+      <div class="rotate-info">
+        <button type="button" aria-describedby="rotate-tip">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="5" width="14" height="22" rx="3" transform="rotate(45 16 16)"/>
+            <path d="M3 13A13 13 0 0 1 13 3M3 7v6h6M29 19a13 13 0 0 1-10 10m10-4v-6h-6"/>
+          </svg>Rotate screen</button>
+        <p id="rotate-tip" role="status">Turn your device sideways to start the game.</p>
+      </div>`;
+    if (!embedded) {
+      const link = document.createElement('a');
+      link.href = '#mp2-about';
+      link.textContent = 'Read the guide below ↓';
+      panel.querySelector('.rotate-info').append(link);
+    }
+    stage.append(panel);
+    const button = panel.querySelector('button');
+    let fallback;
+    function resume() {
+      if (portrait.matches || !panel.isConnected) return;
+      clearTimeout(fallback);
+      window.removeEventListener('resize', resume);
+      portrait.removeListener(resume);
+      panel.remove();
+      stage.classList.remove('waiting-rotation');
+      check(automatic);
+    }
+    function manual() {
+      if (!panel.isConnected) return;
+      releaseRotation();
+      button.disabled = false;
+      panel.querySelector('p').textContent = 'Enable auto-rotate or turn off Portrait Lock, then turn your device sideways.';
+    }
+    button.onclick = async () => {
+      if (!portrait.matches) return resume();
+      if (!screen.orientation?.lock) return manual();
+      button.disabled = true;
+      try {
+        if (!document.fullscreenElement && stage.requestFullscreen) {
+          rotationFullscreen = true;
+          await stage.requestFullscreen();
+        }
+        if (!panel.isConnected) return;
+        fallback = setTimeout(manual, 3000);
+        await screen.orientation.lock('landscape');
+        resume();
+      } catch {
+        clearTimeout(fallback);
+        manual();
+      }
+    };
+    portrait.addListener(resume);
+    window.addEventListener('resize', resume);
+    resume();
+  }
+
   function showPoster() {
     const cover = poster.cloneNode(true);
     cover.querySelector('#b-stage').textContent = 'Checking browser and graphics…';
@@ -703,6 +778,7 @@ function startPlayer() {
     }
     cover.querySelector('#b-eta').append(help);
     notice.hidden = dismissed;
+    releaseRotation();
     posterRain(cover);
   }
 
@@ -841,7 +917,14 @@ function startPlayer() {
       pause('Data Saver is on. Game downloads are paused.');
       return;
     }
-    if (!await graphics()) {
+    const capable = await graphics();
+    if (mobile && portrait.matches) {
+      cover.remove();
+      stage.classList.remove('checking');
+      releaseRotation();
+      return requestStart(automatic);
+    }
+    if (!capable) {
       pause('No usable WebGPU or accelerated WebGL 2 graphics detected.');
       return;
     }
@@ -851,10 +934,10 @@ function startPlayer() {
   }
   if (lite) {
     play.hidden = false;
-    play.addEventListener('click', () => check(false), {once:true});
+    play.addEventListener('click', () => requestStart(false), {once:true});
     message.textContent = 'Browse the guide now. Game files will load only when you choose Play.';
   } else {
-    check(true);
+    requestStart(true);
   }
 }
 
@@ -870,6 +953,26 @@ const PLAYER_CARD = `<div id="player-card">
 </div><a id="player-exit" href="/?lite=1" hidden>Continue without the game</a>`;
 
 const PLAYER_CSS = `
+#game-stage.waiting-rotation:not(:fullscreen){min-height:0;height:auto;touch-action:pan-y;background:#08090b}
+#rotate-prompt{display:flex;flex-direction:column;align-items:center;background:#08090b;color:#fff;text-align:center;font:15px/1.45 Inter,system-ui,sans-serif}
+#rotate-prompt .rotate-art{width:100%;aspect-ratio:4/3;max-height:62vh;max-height:62svh;background:url("/max-payne-2-loading-poster.jpg") center/contain no-repeat;position:relative}
+#rotate-prompt .rotate-art:after{content:"";position:absolute;inset:75% 0 0;background:linear-gradient(transparent,#08090b)}
+#rotate-prompt .rotate-info{position:relative;padding:0 18px 16px;margin-top:-4px}
+#rotate-prompt button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:10px 24px;border:1px solid #ff6368;border-radius:9px;background:#b6101a;color:white;box-shadow:0 4px 20px #d00a152b;cursor:pointer;font:700 17px/1.3 Inter,system-ui,sans-serif}
+#rotate-prompt button:focus-visible{outline:3px solid white;outline-offset:3px}
+#rotate-prompt button svg{width:28px;height:28px}
+#rotate-prompt p{max-width:38ch;margin:12px auto 2px;color:#e3e3e8}
+#rotate-prompt a{display:inline-block;line-height:42px;color:#ff998c;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){#rotate-prompt svg{animation:turn-device 2.6s ease-in-out 3}}
+@keyframes turn-device{0%,100%{transform:rotate(-40deg)}45%,65%{transform:rotate(40deg)}}
+#game-stage[data-embedded].waiting-rotation .rotate-art{max-height:calc(100dvh - 154px)}
+html:is([data-device="phone"],[data-device="tablet"]) #game-stage #boot .art{width:100%;height:100%;inset:0;transform:none;aspect-ratio:auto;background-size:contain;background-position:center top;-webkit-mask-image:none;mask-image:none}
+html:is([data-device="phone"],[data-device="tablet"]) #game-stage #boot .bg{display:none}
+html:is([data-device="phone"],[data-device="tablet"]) #game-stage.paused #player-warning{top:max(10px,env(safe-area-inset-top));transform:translateX(-50%)}
+@media(orientation:portrait){
+ html:is([data-device="phone"],[data-device="tablet"]) #game-stage.paused:not([data-embedded]){height:calc(75vw + 142px);min-height:0;max-height:100dvh}
+ html:is([data-device="phone"],[data-device="tablet"]) #game-stage.paused #boot .shade{background:linear-gradient(transparent 48%,#08090b 84%)}
+}
 #game-stage[hidden],#player-warning[hidden]{display:none!important}
 #game-stage.paused > :not(#boot):not(#player-warning){display:none!important}
 #game-stage.paused #boot{opacity:1!important;display:block!important;transition:none!important}
