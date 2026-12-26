@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -760,7 +760,7 @@ async function rnFetchRelay(e) {
   startGpu(M, canvas, s => line(s, 'dim'), () => { ratchetClear(); line('[gpu] first frame on screen'); }, (pk, t, ms) => { if (window.__pkt) window.__pkt(pk, t, ms); }).catch(e => line('STOP gpu.js: ' + (e?.message || e), 'stop'));
   const inp = window.__mpInput = startInput(M, canvas, s => line(s, 'dim'));
   startMenuPad(inp);
-  startTouch(inp, canvas);
+  // Mobile game HUD is provided by touch-controls.js through window.__mpInput.
   startGamepad(inp, s => line(s, 'dim'));
   window.MPFF?.start(M, canvas, inp);                              // F held = x4, F tapped = milestones (web/ffwd.js)
   // Dev page: the pre-roll movies end the way the game's own skip works (a key during the movie ends it), so the URL shows
@@ -784,5 +784,6 @@ async function rnFetchRelay(e) {
   canvas.focus();
 })().catch(e => line('STOP boot: ' + (e?.stack || e), 'stop'));
 </script>
+<script src="touch-controls.js"></script>
 </body>
 </html>
