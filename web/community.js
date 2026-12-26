@@ -7,6 +7,16 @@
   if (panel) {
     for (const link of document.querySelectorAll('.embed-link')) link.href = '#embed';
     const status = panel.querySelector('.copy-result');
+    if (panel.classList.contains('embed-strip') && !window.CSS?.supports('field-sizing', 'content')) {
+      const code = panel.querySelector('textarea');
+      const fit = () => {
+        code.style.height = 'auto';
+        code.rows = 1;
+        code.style.height = code.scrollHeight + 2 + 'px';
+      };
+      fit();
+      window.addEventListener('resize', fit, {passive: true});
+    }
     for (const button of panel.querySelectorAll('[data-copy]')) {
       const target = document.getElementById(button.dataset.copy);
       button.addEventListener('click', async () => {

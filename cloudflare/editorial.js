@@ -11,6 +11,11 @@ const instagramIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="28" he
 const embedUrl = origin + '/embed';
 const frameCode = `<iframe src="${embedUrl}" title="Max Payne 2 on MaxPayne2.net" loading="lazy" allow="cross-origin-isolated; fullscreen; gamepad; autoplay" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;min-height:320px;border:0;background:#090a0c"></iframe>`;
 const embedLink = `<a class="embed-link" href="/#embed"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Embed</a>`;
+const homeEmbed = `<div id="embed" class="embed-strip">
+<div class="embed-actions"><a href="${embedUrl}" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Embed on your site</a>
+<button type="button" data-copy="embed-code"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copy code</button></div>
+<textarea id="embed-code" aria-label="Player iframe code" rows="10" readonly>${frameCode.replaceAll('<','&lt;').replaceAll('>','&gt;')}</textarea>
+<span role="status" class="copy-result"></span></div>`;
 const embedPanel = `<section id="embed" class="embed-panel" aria-labelledby="embed-title">
 <small>FOR WEBSITE OWNERS</small><h2 id="embed-title">Embed the Max Payne 2 player</h2>
 <p>Show the game, loading screen and controls on your own page. The guide, social links and footer stay here on MaxPayne2.net.</p>
@@ -33,8 +38,8 @@ const pages = {
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
 <p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign opens in your browser, with no PC installer or mobile app to download. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
-<p class="credit">${byline}</p></div>${gallery}</div>
-${embedPanel}
+<p class="credit">${byline.replace(embedLink,'')}</p></div>${gallery}</div>
+${homeEmbed}
 <nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/guide/#fix">Loading help</a></nav>
 <div class="columns"><section><small>01 / GET STARTED</small><h2>Keyboard or touch?</h2>
 <p>On a computer, click inside the game to aim with your mouse. Press Esc to release it. On Android, open this page directly in Chrome and turn the phone sideways. On iPhone, use Safari. Move with your left thumb and aim with your right.</p>
@@ -45,6 +50,11 @@ ${embedPanel}
 <p>WebAssembly (Wasm) is a format browsers can run as code. In this browser port, your device runs the game logic and draws each frame. The network brings in game files. That’s why a faster connection can shorten loading while a busy graphics processor can still make aiming feel slow.</p></section>
 <section><small>04 / BEFORE YOU LEAVE</small><h2>Keep your save</h2>
 <p>Save from the game menu, then check that the slot appears under Load Game. Come back using the same browser profile and address. A save from a different domain, even on the same laptop, won’t show up here.</p></section></div>
+<section class="campaign" aria-labelledby="campaign-title">
+<div><small>05 / THE CAMPAIGN</small><h2 id="campaign-title">Playing as Max and Mona in Max Payne 2</h2></div>
+<div><p>When you play Max Payne 2 online at MaxPayne2.net, you start as Max in a hospital. Later, the story puts you behind Mona Sax’s rifle. From high above a construction site, you can see threats that Max can’t see from the ground.</p>
+<p>In Mona’s chapters, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p></div>
+</section>
 <section class="answers"><small>PLAYER QUESTIONS</small><h2>Playing Max Payne 2 online</h2>
 <details><summary>Can I play Max Payne 2 online with friends?</summary><p>No. Multiplayer features are in development at MaxPayne2.net. For now, you can play the single-player campaign online in your browser. You can’t join a lobby or invite friends yet.</p></details>
 <details><summary>Can I play Max Payne 2 online free without installing an app?</summary><p>Yes. Open <a href="/">MaxPayne2.net</a> on a supported PC or phone. You don’t need to download an Android APK, an iPhone app or a PC installer. Allow about two minutes for the first load on a fast connection. The game opens in the same tab when it’s ready. Slower connections and devices can take longer.</p></details>
@@ -140,7 +150,7 @@ const paths = Object.keys(pages);
 const links = paths.map(p => `<a href="${p}">${pages[p][0]}</a>`).join(' ');
 pages['/sitemap/'][3] = '<small>MAXPAYNE2.NET</small><h1>Site map</h1><p>Jump to <a href="/guide/#controls">controls</a>, <a href="/#download-help">loading help</a> or <a href="/#embed">embed code</a>.</p>' + paths.slice(0,-1).map(p=>`<p><a href="${p}">${pages[p][0]}</a><br>${pages[p][2]}</p>`).join('') + '<a href="/sitemap.xml">XML sitemap</a>';
 const footer = `<footer id="mp2-site-footer"><nav aria-label="Site links">${links}</nav><p>${byline}</p><p>© 2026 Ahsan · Independent website. Game and artwork belong to their respective owners.</p></footer><script defer src="/community.js"></script>`;
-export const belowGame = `</main><article id="mp2-about">${pages['/'][3]}</article>${footer}`;
+export const belowGame = `</main><article id="mp2-about">${pages['/'][3]}</article>${footer.replace(embedLink,'')}`;
 export function metadata(path) {
   const [label,title,description] = pages[path];
   const url = origin + path;
