@@ -26,7 +26,7 @@ const embedPanel = `<section id="embed" class="embed-panel" aria-labelledby="emb
 <p class="embed-note">In-page play requires HTTPS and cross-origin isolation. If the host page doesn’t support it, players can open the game in a new tab.</p>
 <a href="/guide/#embed-setup">Setup instructions</a> · <a href="${embedUrl}" target="_blank" rel="noopener">Preview player ↗</a>
 </section>`;
-const byline = `Browser project by <a href="${portfolio}">Ahsan</a> <span class="social"><a href="${github}">${githubIcon}GitHub</a><a href="${instagram}">${instagramIcon}Instagram</a>${embedLink}</span>`;
+const byline = `Developed by <a href="${portfolio}">Ahsan</a> <span class="social"><a href="${github}">${githubIcon}GitHub</a><a href="${instagram}">${instagramIcon}Instagram</a>${embedLink}</span>`;
 const gallery = `<figure class="reel">
 <img loading="lazy" decoding="async" width="739" height="415" src="/gallery/scene-0.jpg" alt="Max in a hospital corridor under the title The Fall of Max Payne">
 <figcaption><span>01 / 05</span> <b>Back in the hospital</b></figcaption>
@@ -149,7 +149,7 @@ ${embedPanel}
 const paths = Object.keys(pages);
 const links = paths.map(p => `<a href="${p}">${pages[p][0]}</a>`).join(' ');
 pages['/sitemap/'][3] = '<small>MAXPAYNE2.NET</small><h1>Site map</h1><p>Jump to <a href="/guide/#controls">controls</a>, <a href="/#download-help">loading help</a> or <a href="/#embed">embed code</a>.</p>' + paths.slice(0,-1).map(p=>`<p><a href="${p}">${pages[p][0]}</a><br>${pages[p][2]}</p>`).join('') + '<a href="/sitemap.xml">XML sitemap</a>';
-const footer = `<footer id="mp2-site-footer"><nav aria-label="Site links">${links}</nav><p>${byline}</p><p>© 2026 Ahsan · Independent website. Game and artwork belong to their respective owners.</p></footer><script defer src="/community.js"></script>`;
+const footer = `<footer id="mp2-site-footer"><nav aria-label="Site links">${links}</nav><p>${byline}</p><p>© 2026 Ahsan. All rights reserved. Game and artwork belong to their respective owners.</p><p class="made-with">Made with ❤️ and one cup of tea 🍵</p></footer><script defer src="/community.js"></script>`;
 export const belowGame = `</main><article id="mp2-about">${pages['/'][3]}</article>${footer.replace(embedLink,'')}`;
 export function metadata(path) {
   const [label,title,description] = pages[path];
