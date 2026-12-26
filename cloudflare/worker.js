@@ -106,7 +106,7 @@ const LOADING_JS_OVERRIDE = String.raw`// Loading experience for the browser she
     const elapsed = (performance.now() - t0) / 1000;
     const startElapsed = S.startAt ? (performance.now() - S.startAt) / 1000 : 0;
 
-    if (barEl) barEl.style.width = percent + '%';
+    if (barEl) barEl.style.setProperty('--mp2-progress', String(progress));
     if (stageEl) stageEl.textContent = label;
     if (percentEl) percentEl.textContent = percent + '%';
     if (trackEl) trackEl.setAttribute('aria-valuenow',String(percent));
@@ -572,7 +572,7 @@ const HOME_CSS = [
   "#boot .boot-progress-head{color:#f3efe6;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}",
   "#boot #b-percent{color:#e04a3d;font:900 20px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}",
   "#boot .b-barbox{height:9px;margin:12px 0 9px;border:1px solid #ffffff18;border-radius:99px;background:#ffffff0c;overflow:hidden;box-shadow:inset 0 1px 3px #000b}",
-  "#boot #b-bar{height:100%;min-width:2px;border-radius:99px;background:linear-gradient(90deg,#7e1716,#e04a3d 62%,#ffb19b);box-shadow:0 0 15px #e04a3d8a;transform:scaleX(var(--p));transform-origin:left;transition:transform .22s linear;position:relative;overflow:hidden}",
+  "#boot #b-bar{display:block;width:100%;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transform:scaleX(var(--mp2-progress,0));transform-origin:left;transition:transform .22s linear;position:relative;overflow:hidden}",
   "#boot #b-bar:before{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff24 0 5px,transparent 5px 12px);animation:boot-bar-stripes 1.2s linear infinite}",
   "#boot #b-bar:after{content:\"\";position:absolute;top:0;bottom:0;left:-32%;width:32%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:boot-bar-sheen 1.6s ease-in-out infinite}",
   "#boot .boot-progress-foot{color:#999fa8;font:600 10px/1.35 ui-monospace,monospace}#boot #b-hint{margin:0;min-height:0;color:#aeb2bb;font:600 10px/1.35 ui-monospace,monospace}",
@@ -620,7 +620,7 @@ const HOME_CSS = [
   '#boot .head h1{margin:0;color:#f0ede8;font:700 clamp(24px,6vmin,44px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:.18em}',
   '#boot #b-percent{flex:0 0 auto;color:#ff2a32;font:700 clamp(30px,8vmin,56px)/1.2 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}',
   '#boot .track{box-sizing:border-box;width:100%;height:12px;padding:2px;border:1px solid #5a2326;border-radius:0;background:#000;overflow:hidden}',
-  '#boot #b-bar{display:block;width:0;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transition:width .22s linear}',
+  '#boot #b-bar{display:block;width:100%;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transform:scaleX(var(--mp2-progress,0));transform-origin:left;transition:transform .22s linear}',
   '#boot .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;color:#9aa3a8;font:400 14px/1.4 Oswald,"Arial Narrow",sans-serif;text-align:left;text-shadow:0 2px 8px #000}',
   '#boot #b-stage{color:#aeb6bd}',
   '#boot #b-eta{flex:0 0 auto;color:#fff;font-variant-numeric:tabular-nums;text-align:right}',
