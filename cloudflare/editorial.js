@@ -13,9 +13,9 @@ const gallery = `<figure class="reel">
 
 const pages = {
   '/': ['Home', 'Play Max Payne 2 Online, Play Free in Your Browser',
-    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 2 (𝙋𝘾 2003) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play with proper controls on Mobile and PC. Use Bullet Time and save your progress on maxpayne2.net.',
+    'Play Max Payne 2 online for free in your browser with WebAssembly. Use Bullet Time, aim with a mouse or touch controls, and save your progress on this device.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
-<h1>Play Max Payne&nbsp;2 online in your browser</h1>
+<h1>Play Max Payne 2 Online for Free in Your Browser</h1>
 <p>Max wakes up in a New York hospital. The corridors are empty, the phone rings, and the first challenge is finding your way out. If you just landed here, give the game above time to reach its menu, then choose <strong>New Game</strong>.</p>
 <p class="credit">${byline}</p></div>${gallery}</div>
 <nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/guide/#fix">Loading help</a></nav>
@@ -68,7 +68,7 @@ ${gallery}<h2>What runs where?</h2><p>The WebAssembly build runs on your device.
     `<h1>Privacy policy</h1><p>Updated 26 December 2026 · Ahsan operates MaxPayne2.net. You can play without creating an account or entering payment details.</p>
 <h2>On your device</h2><p>The browser can store saves and menu snapshots in its private file system, remember the touch toggle in local storage and cache engine files. Clearing this site’s data in browser settings removes local data and may permanently erase progress.</p>
 <h2>When you connect</h2><p>Cloudflare handles traffic and can process IP addresses, browser headers, timestamps and request paths for delivery and security. The Worker logs operational details such as file paths, response status and byte ranges. It requests some files from maxpayne2.cc. The homepage also requests Google Fonts, which receives network information including your IP address.</p>
-<p>The game can send diagnostic and progress requests to /log and /progress. The current Worker acknowledges those requests without saving their bodies. Infrastructure logs may still record the requests. Provider retention depends on service settings. This site does not require advertising cookies to play.</p>
+<p>The game can send diagnostic and progress requests to /log and /progress. The current Worker acknowledges those requests without saving their bodies. Infrastructure logs may still record the requests. Provider retention depends on service settings. The homepage loads Google AdSense. Google may use cookies, device information and your IP address for advertising, measurement and fraud prevention. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data on partner sites</a> and <a href="https://myadcenter.google.com/">manage your ad preferences</a>.</p>
 <h2>Messages and choices</h2><p>If you email me, I receive your address and whatever details you include. I use them to respond and investigate the issue. To request access, correction or deletion of correspondence, contact ${mail}. External sites linked here have their own policies.</p>`],
   '/terms-of-service/': ['Terms','Terms of Service | MaxPayne2.net',
     'Read the terms for using MaxPayne2.net, including personal access, game rights, responsible use, browser compatibility and local save limitations.',

@@ -496,7 +496,7 @@ const HOME_CSS = [
   '#boot #rain{z-index:3;inset:0;display:block;width:100%;height:100%;pointer-events:none}',
   '#boot .hud{position:relative;z-index:4;width:min(720px,100%);margin:auto 0 0;text-align:center}',
   '#boot .head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 9px;color:#f0ede8;text-shadow:0 2px 8px #000}',
-  '#boot .head h1{margin:0;color:#f0ede8;font:700 clamp(24px,6vmin,44px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:.18em}',
+  '#boot .head .boot-label{margin:0;color:#f0ede8;font:700 clamp(24px,6vmin,44px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:.18em}',
   '#boot #b-percent{flex:0 0 auto;color:#ff2a32;font:700 clamp(30px,8vmin,56px)/1.2 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}',
   '#boot .track{box-sizing:border-box;width:100%;height:12px;padding:2px;border:1px solid #5a2326;border-radius:0;background:#000;overflow:hidden}',
   '#boot #b-bar{display:block;width:0;transform:none;height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#6d060b,#e0151e,#ff4a50);box-shadow:0 0 16px #ff1e28aa;transition:width .22s linear}',
@@ -525,8 +525,8 @@ const HOME_CSS = [
   '#mp2-game-controls #mp2-touch-toggle:disabled{color:#c1c1c1;border-color:#ffffff30}',
   '#mp2-fs-hint{position:absolute;z-index:670;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 13px;background:#08090be8;border:1px solid #ffffff35;border-radius:4px;color:#f3efe6;font:500 13px/1.35 Oswald,"Arial Narrow",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}',
   '#mp2-fs-hint.on{opacity:1}',
-  '@media(max-width:600px){#game-stage #boot .b-in{padding:54px 5vw calc(4vh + env(safe-area-inset-bottom))}#boot .art{width:min(100vw,133.33vh)}#boot .head h1{font-size:clamp(22px,7vmin,34px)}#boot #b-percent{font-size:clamp(28px,8vmin,42px)}#boot .row{font-size:12px}#boot #tip{font-size:clamp(13px,3.4vmin,16px);margin-top:2.5vh}#mp2-game-controls button{height:34px;padding:5px 9px;font-size:12px}}',
-  '@media(max-height:520px){#game-stage #boot .b-in{padding:48px 4vw 14px}#boot .head{margin-bottom:5px}#boot .head h1{font-size:clamp(22px,6vh,34px)}#boot #b-percent{font-size:clamp(27px,7vh,40px)}#boot #tip{margin-top:8px;min-height:0;font-size:12px}}',
+  '@media(max-width:600px){#game-stage #boot .b-in{padding:54px 5vw calc(4vh + env(safe-area-inset-bottom))}#boot .art{width:min(100vw,133.33vh)}#boot .head .boot-label{font-size:clamp(22px,7vmin,34px)}#boot #b-percent{font-size:clamp(28px,8vmin,42px)}#boot .row{font-size:12px}#boot #tip{font-size:clamp(13px,3.4vmin,16px);margin-top:2.5vh}#mp2-game-controls button{height:34px;padding:5px 9px;font-size:12px}}',
+  '@media(max-height:520px){#game-stage #boot .b-in{padding:48px 4vw 14px}#boot .head{margin-bottom:5px}#boot .head .boot-label{font-size:clamp(22px,6vh,34px)}#boot #b-percent{font-size:clamp(27px,7vh,40px)}#boot #tip{margin-top:8px;min-height:0;font-size:12px}}',
   '@media(prefers-reduced-motion:reduce){#boot{transition:none!important}#boot #rain{display:none!important}#lvl .lvl-meter i{animation:none!important}}'
 ].join('');
 
@@ -581,7 +581,7 @@ function rewriteHome(html, map) {
   html = html.replace(/<div id="boot"[\s\S]*?<\/div><\/div>\s*<div id="lvl"[\s\S]*?<\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
 <div class="bg" aria-hidden="true"></div><div class="art" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><canvas id="rain" aria-hidden="true"></canvas>
 <div class="hud">
-<div class="head"><h1>LOADING...</h1><div id="b-percent">0%</div></div>
+<div class="head"><div class="boot-label">LOADING...</div><div id="b-percent">0%</div></div>
 <div class="track" role="progressbar" aria-label="Game loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="b-bar"></div></div>
 <div class="row"><span id="b-stage">Preparing game files...</span><span id="b-eta">Calculating time...</span></div>
 <div id="b-hint">Starting browser game...</div>
@@ -673,6 +673,12 @@ function rewriteInput(source) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.hostname === "www.maxpayne2.net" ||
+        (url.hostname === "maxpayne2.net" && url.protocol === "http:")) {
+      url.protocol = "https:";
+      url.host = "maxpayne2.net";
+      return Response.redirect(url.href, 301);
+    }
     const path = url.pathname;
 
     const pathKey = path.length > 1 ? path.replace(/\/+$/, "") : path;
