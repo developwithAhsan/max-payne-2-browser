@@ -273,17 +273,7 @@
     var current=inputApi();
     if(!current || typeof current.mode!=="function") return;
     var next=current.mode()===3 ? "game" : "menu";
-    if(next!==mode) {
-      mode=next;
-      if(mode!=="game") {
-        showControl("use",false);
-        showControl("scope",false);
-      } else {
-        showControl("use",true);
-        // Scope is contextual: show it only when the game/UI integration requests it.
-      }
-      render();
-    }
+    if(next!==mode && window.touchUI) window.touchUI.setMode(next);
   }
   function showControl(action,visible) {
     var el=pad.querySelector('[data-a="'+action+'"]');
@@ -292,7 +282,17 @@
 
   window.touchUI = {
     show:function(action,visible){showControl(action,!!visible);},
-    setMode:function(next){mode=next==="game"?"game":"menu";if(mode!=="game"){showControl("use",false);showControl("scope",false);}else showControl("use",true);render();},
+    setMode:function(next){
+      mode=next==="game"?"game":"menu";
+      if(mode!=="game"){
+        window.touchUI.show("use",false);
+        window.touchUI.show("scope",false);
+      }else{
+        window.touchUI.show("use",true);
+        // Scope remains hidden until the game/UI layer reports a scoped weapon.
+      }
+      render();
+    },
     isEnabled:function(){return on;},
     getMode:function(){return mode;}
   };
