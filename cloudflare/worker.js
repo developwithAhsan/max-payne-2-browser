@@ -529,7 +529,46 @@ const HOME_CSS = [
   "@media(max-width:700px){#game-stage #boot .b-in{padding:13px;border-radius:8px}#boot .boot-hero{grid-template-columns:1fr;gap:13px;padding:14px 0}#boot .boot-art{max-height:190px}#boot .boot-copy h1{font-size:clamp(34px,10vw,48px)}#boot .boot-copy p{font-size:12px}#boot .boot-flags{margin-top:10px}#boot .boot-tip{min-height:0}#boot .boot-foot{font-size:7px}}",
   "@media(max-height:620px) and (min-width:701px){#game-stage #boot{padding:10px}#game-stage #boot .b-in{padding:13px;width:min(920px,100%)}#boot .boot-hero{padding:10px 0;gap:18px}#boot .boot-art{max-height:175px}#boot .boot-tip{min-height:0;margin-top:9px;padding:9px 12px}#boot .boot-progress{padding:10px 0}#boot .boot-foot{margin-top:8px}}",
   "@media(max-width:520px){#game-stage #lvl{grid-template-columns:96px minmax(0,1fr);width:calc(100% - 20px)}#lvl .lvl-art{min-height:158px}#lvl .lvl-main{padding:11px 12px}#lvl .lvl-tip p{font-size:9px}}",
-  "@media(prefers-reduced-motion:reduce){#boot .boot-art img,#boot #b-bar:before,#boot #b-bar:after,#lvl .lvl-meter i{animation:none!important}#boot #b-bar{transition:none}}"
+  "@media(prefers-reduced-motion:reduce){#boot .boot-art img,#boot #b-bar:before,#boot #b-bar:after,#lvl .lvl-meter i{animation:none!important}#boot #b-bar{transition:none}}",
+  '#game-stage #boot{z-index:500!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:hidden;background-color:#070b13;background-image:linear-gradient(180deg,rgba(2,5,11,.78) 0%,rgba(2,5,11,.56) 48%,rgba(2,5,11,.86) 100%),radial-gradient(ellipse at center,rgba(2,4,8,.14),rgba(2,4,8,.72) 82%),url("https://preview.redd.it/happy-20th-birthday-to-max-payne-2-the-fall-of-max-payne-2-v0-iyoes4wtx6ub1.jpg?width=640&crop=smart&auto=webp&s=04ef9b6119525ff78191e0d61caefcddace57b0b");background-position:center center;background-size:cover;background-repeat:no-repeat}',
+  '#game-stage #boot .b-in{box-sizing:border-box;width:min(440px,100%);max-height:100%;margin:auto;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-align:center;color:#f4f6fa}',
+  '#boot .boot-topline,#boot .boot-hero,#boot .boot-foot{display:none!important}',
+  '#boot .boot-kicker{margin:0 0 10px;color:#c5ccd7;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase;text-shadow:0 2px 12px #000}',
+  '#boot .boot-title{margin:0 0 22px;color:#f8f9fc;font:900 clamp(34px,5.2vw,52px)/1.05 system-ui,sans-serif;letter-spacing:.105em;text-align:center;text-shadow:0 3px 20px #000b}',
+  '#boot .boot-title span{letter-spacing:.08em}',
+  '#boot .boot-progress{display:flex;flex-direction:column;align-items:stretch;width:100%;margin:0;padding:0;border:0}',
+  '#boot .boot-progress-head{display:contents}',
+  '#boot #b-stage{display:none!important}',
+  '#boot .b-barbox{order:1;box-sizing:border-box;width:100%;height:19px;margin:0;border:1px solid rgba(190,203,222,.48);border-radius:0;background:rgba(4,9,18,.55);box-shadow:none;overflow:hidden}',
+  '#boot #b-bar{height:100%;min-width:0;border-radius:0;background:linear-gradient(90deg,#8f2931,#d7dce5);box-shadow:none;transition:transform .22s linear}',
+  '#boot #b-bar:before,#boot #b-bar:after{display:none!important}',
+  '#boot #b-percent{order:2;display:block;margin:12px 0 0;color:#e0e5ed;font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}',
+  '#boot .boot-progress-foot{order:3;display:block;margin-top:12px;color:#8994a5;font:500 11px/1.4 system-ui,sans-serif;text-align:center}',
+  '#boot #b-hint{display:block;margin:0;color:#929dad;font:500 11px/1.4 system-ui,sans-serif}',
+  '#boot #b-num{display:none!important}',
+  '#boot .boot-tip{display:flex;align-items:flex-start;justify-content:center;gap:7px;box-sizing:border-box;width:100%;min-height:48px;margin:28px auto 0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;text-align:left}',
+  '#boot .boot-tip:after{display:none}',
+  '#boot .boot-tip-icon{flex:0 0 auto;margin-top:1px;font:14px/1.4 system-ui,sans-serif}',
+  '#boot .boot-tip-copy{max-width:390px;color:#9ba5b4}',
+  '#boot .boot-tip-kind{display:none!important}',
+  '#boot .boot-tip h2{display:block;margin:0;color:#a9b2c0;font:500 11px/1.45 system-ui,sans-serif;font-style:italic;letter-spacing:0;text-shadow:0 1px 8px #000}',
+  '#boot .boot-tip h2:after{content:" —"}',
+  '#boot .boot-tip p{display:block;margin:2px 0 0;color:#8d98a8;font:400 11px/1.5 system-ui,sans-serif;text-shadow:0 1px 8px #000}',
+  '#game-stage #lvl{z-index:420!important;left:50%!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))!important;display:block!important;box-sizing:border-box;width:min(440px,calc(100% - 28px));min-width:0;margin:0;padding:13px 15px 12px;overflow:hidden;border:1px solid rgba(225,231,241,.22);border-left:2px solid #b8444b;border-radius:3px;background:rgba(5,8,14,.88);box-shadow:0 8px 28px rgba(0,0,0,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transform:translate(-50%,10px);transition:opacity .18s ease,transform .18s ease}',
+  '#game-stage #lvl.on{opacity:1;transform:translate(-50%,0)}',
+  '#lvl .lvl-art{display:none!important}',
+  '#lvl .lvl-main{min-width:0;padding:0!important}',
+  '#lvl .lvl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}',
+  '#lvl .lvl-head small{color:#c65a60;font:800 9px/1.2 ui-monospace,monospace;letter-spacing:.16em}',
+  '#lvl #lvl-time{display:none!important}',
+  '#lvl #lvl-name{display:block;margin:0 0 3px;color:#f2f4f8;font:800 16px/1.2 system-ui,sans-serif;letter-spacing:.01em;text-transform:uppercase}',
+  '#lvl .lvl-status{color:#a4adbb;font:400 10px/1.4 system-ui,sans-serif}',
+  '#lvl .lvl-meter{height:4px;margin:10px 0 0;border-radius:0;background:rgba(255,255,255,.17);overflow:hidden}',
+  '#lvl .lvl-meter i{display:block;width:30%;height:100%;border-radius:0;background:#d9dfe8;animation:level-loading-sweep 1.8s linear infinite}',
+  '#lvl .lvl-tip{display:none!important}',
+  '@media(max-width:520px){#game-stage #boot{padding:18px}#game-stage #boot .b-in{width:min(390px,100%)}#boot .boot-title{font-size:clamp(32px,9vw,44px)}#boot .boot-tip{margin-top:23px}#game-stage #lvl{width:calc(100% - 22px);padding:12px 13px}}',
+  '@media(max-height:540px){#game-stage #boot{padding:10px}#boot .boot-kicker{margin-bottom:6px}#boot .boot-title{margin-bottom:13px;font-size:clamp(28px,6vh,38px)}#boot .boot-progress-foot{margin-top:7px}#boot .boot-tip{margin-top:10px;min-height:0}}',
+  '@media(prefers-reduced-motion:reduce){#boot #b-bar,#lvl .lvl-meter i{animation:none!important;transition:none!important}}"
 ].join('');
 
 
@@ -581,7 +620,16 @@ function rewriteHome(html, map) {
   html = rewriteEngineFetch(html);
   html = html.replace(/<section id="about" class="sr"[\s\S]*?<\/section>/i, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Play Max Payne 2 in Your Browser | Max Payne 2 Browser</title>");
-  html = html.replace(/<div id="boot"[\s\S]*?<\/div><\/div>\s*<div id="lvl"[\s\S]*?<\/div>/i, "<div id=\"boot\" role=\"status\" aria-live=\"polite\"><div class=\"b-in\">\n<div class=\"boot-topline\"><span class=\"boot-brand\">MAX PAYNE 2 <i>WEB EDITION</i></span><span class=\"boot-top-status\">INITIALIZING BROWSER BUILD</span></div>\n<div class=\"boot-hero\"><div class=\"boot-art\"><img src=\"/share.jpg\" alt=\"Max Payne 2 game preview\"><span>THE FALL OF MAX PAYNE</span></div>\n<div class=\"boot-copy\"><div class=\"boot-eyebrow\">A NOIR ACTION EXPERIENCE</div><h1>Max Payne 2</h1><div class=\"b-sub\">Preparing your game</div><p>Setting up the original PC experience for your browser.</p><div class=\"boot-flags\"><span>WEBASSEMBLY</span><span>PC v1.01</span><span>SINGLE PLAYER</span></div></div></div>\n<div class=\"boot-progress\"><div class=\"boot-progress-head\"><span id=\"b-stage\">Downloading engine</span><strong id=\"b-percent\">0%</strong></div><div class=\"b-barbox\"><div id=\"b-bar\"></div></div><div class=\"boot-progress-foot\"><span id=\"b-hint\">Preparing browser runtime</span><span id=\"b-num\">0 MB / 160 MB</span></div></div>\n<section class=\"boot-tip\" aria-live=\"polite\"><div class=\"boot-tip-head\"><span class=\"boot-tip-mark\">FIELD NOTES</span><span id=\"b-tip-kind\">BULLET TIME</span></div><h2 id=\"b-tip-title\">Control the pace</h2><p id=\"b-tip\">Bullet Time slows the action, giving you a little more time to line up a shot.</p></section>\n<div class=\"boot-foot\"><span>KEEP THIS TAB OPEN WHILE THE GAME PREPARES</span><span>NO INSTALLER · NO ACCOUNT</span></div></div></div>\n<div id=\"lvl\" role=\"status\" aria-live=\"polite\"><div class=\"lvl-art\"><img src=\"/share.jpg\" alt=\"\" aria-hidden=\"true\"><span class=\"lvl-art-label\">MISSION DATA</span></div>\n<div class=\"lvl-main\"><div class=\"lvl-head\"><small>LOADING MISSION</small><span id=\"lvl-time\">00:00</span></div><b id=\"lvl-name\">Preparing mission</b>\n<div class=\"lvl-status\" id=\"lvl-status\">Preparing level data and resources</div><div class=\"lvl-meter\"><i></i></div>\n<div class=\"lvl-tip\"><span id=\"lvl-tip-kind\">FIELD NOTE</span><p id=\"lvl-tip-text\">Keep the tab open while mission files are prepared.</p></div></div></div>");
+  html = html.replace(/<div id="boot"[\\s\\S]*?<\\/div><\\/div>\\s*<div id="lvl"[\\s\\S]*?<\\/div>/i, `<div id="boot" role="status" aria-live="polite"><div class="b-in">
+<div class="boot-kicker">MAX PAYNE 2 <span>· THE FALL OF MAX PAYNE</span></div>
+<h1 class="boot-title">LOADING<span>...</span></h1>
+<div class="boot-progress"><div class="boot-progress-head"><span id="b-stage">Downloading engine</span><strong id="b-percent">0%</strong></div><div class="b-barbox"><div id="b-bar"></div></div><div class="boot-progress-foot"><span id="b-hint">Preparing game files...</span><span id="b-num">0 MB / 160 MB</span></div></div>
+<section class="boot-tip" aria-live="polite"><span class="boot-tip-icon" aria-hidden="true">💡</span><div class="boot-tip-copy"><span class="boot-tip-kind" id="b-tip-kind">BULLET TIME</span><h2 id="b-tip-title">Control the pace</h2><p id="b-tip">Bullet Time slows the action, giving you a little more time to line up a shot.</p></div></section>
+</div></div>
+<div id="lvl" role="status" aria-live="polite"><div class="lvl-main">
+<div class="lvl-head"><small>MISSION LOADING</small><span id="lvl-time">00:00</span></div><b id="lvl-name">Preparing mission</b>
+<div class="lvl-status" id="lvl-status">Preparing level data and resources</div><div class="lvl-meter"><i></i></div>
+<div class="lvl-tip"><span id="lvl-tip-kind">FIELD NOTE</span><p id="lvl-tip-text">Keep the tab open while mission files are prepared.</p></div></div></div>`);
   html = html.replace(/<body>/i, '<body><main id="game-stage" aria-label="Max Payne 2 game">');
   html = html.replace(/\s*\/\/ Desktop: a click on the game takes the whole screen;[\s\S]*?\n\s*\}\);\n/, "\n");
   const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
