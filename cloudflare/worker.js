@@ -522,8 +522,8 @@ const HOME_CSS = [
   '#mp2-game-controls{position:absolute;z-index:660;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;align-items:center}',
   '#mp2-game-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:0;width:auto;height:36px;padding:6px 12px;border:1px solid #ffffff44;border-radius:4px;background:#0009;color:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font:600 14px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}',
   '#mp2-game-controls button:hover,#mp2-game-controls button:focus-visible{border-color:#ff4a50;outline:1px solid #ff4a50;outline-offset:2px}',
-  '#mp2-game-controls #mp2-touch-toggle{display:inline-flex!important;opacity:.82;cursor:default}',
-  '#mp2-game-controls #mp2-touch-toggle:disabled{color:#c1c1c1;border-color:#ffffff30}',
+  '#mp2-game-controls #mp2-touch-toggle{display:inline-flex!important;opacity:1;cursor:pointer}',
+  '#mp2-game-controls #mp2-touch-toggle[aria-pressed=true]{background:#971721;border-color:#ff797e}#mp2-game-controls button{min-height:44px;cursor:pointer;font:700 12px/1 Inter,system-ui,sans-serif;border-radius:8px}#game-stage.in-mission #mp2-scroll-hint,#menupad{display:none!important}#game-stage #touch{z-index:210}#mp2-game-controls{top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}@media(max-width:540px),(pointer:coarse){#mp2-game-controls button{height:46px;padding:0 10px;font-size:12px}}',
   '#mp2-fs-hint{position:absolute;z-index:670;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 13px;background:#08090be8;border:1px solid #ffffff35;border-radius:4px;color:#f3efe6;font:500 13px/1.35 Oswald,"Arial Narrow",sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}',
   '#mp2-fs-hint.on{opacity:1}',
   '@media(max-width:600px){#game-stage #boot .b-in{padding:54px 5vw calc(4vh + env(safe-area-inset-bottom))}#boot .art{width:min(100vw,133.33vh)}#boot .head .boot-label{font-size:clamp(22px,7vmin,34px)}#boot #b-percent{font-size:clamp(28px,8vmin,42px)}#boot .row{font-size:12px}#boot #tip{font-size:clamp(13px,3.4vmin,16px);margin-top:2.5vh}#mp2-game-controls button{height:34px;padding:5px 9px;font-size:12px}}',
@@ -680,7 +680,13 @@ function startPlayer() {
     cover.querySelector('#b-bar').style.width = cover.querySelector('#b-percent').textContent;
     for (const id of ['#b-eta','#b-hint','#tip']) cover.querySelector(id).textContent = '';
     document.getElementById('player-reason').textContent = reason;
-    cover.querySelector('#b-eta').textContent = 'Scroll down for the guide ↓';
+    const help = document.createElement('a');
+    help.href = '#download-help';
+    help.textContent = 'Why did loading stop? ↓';
+    help.style.cssText = 'color:#ff998c;pointer-events:auto;display:inline-block;padding:6px 0';
+    help.onclick = () => { document.getElementById('download-help').open = true; };
+    cover.querySelector('#b-eta').append(help);
+    document.getElementById('download-help').open = true;
     notice.hidden = dismissed;
     posterRain(cover);
   }
@@ -905,16 +911,18 @@ function rewriteHome(html, map) {
   const engineKey = (map && map.engineWasm ? map.engineWasm : "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const head = '<meta name="mp2-engine-key" content="' + engineKey + '">' +
     '<style id="mp2-site-shell-css">' + HOME_CSS + PLAYER_CSS + '</style>';
-  const storage = '<script>(function(){try{window.MP_TOUCH_DISABLED=localStorage.getItem("mp2-touch-controls")==="off";}catch(e){window.MP_TOUCH_DISABLED=false;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
+  const storage = '<script>(function(){try{var pref;try{pref=localStorage.getItem("mp2-touch-controls");}catch(e){}window.MP_TOUCH_DISABLED=pref?pref==="off":window.MP_DEVICE==="desktop"&&!new URLSearchParams(location.search).has("touch");}catch(e){window.MP_TOUCH_DISABLED=true;}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(e){}})();</script>';
   html = html.replace("</head>", head + "</head>");
   const controls = [
     '<div id="mp2-game-controls" aria-label="Game display controls">',
     '<button id="mp2-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶ FULL SCREEN</button>',
-    '<button id="mp2-touch-toggle" type="button" aria-label="Touch controls coming soon" title="Touch controls coming soon" disabled>COMING SOON</button>',
+    '<button id="mp2-touch-toggle" type="button" aria-label="Touch controls" title="Show touch controls during missions" aria-pressed="false">TOUCH OFF</button>',
     '</div><div id="mp2-fs-hint" role="status" aria-live="polite"></div>',
     '<div id="mp2-scroll-hint" aria-label="Swipe up here to scroll to the About section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span>SWIPE UP FOR INFO</span></div>',
     '<script>(function(){var stage=document.getElementById("game-stage"),fs=document.getElementById("mp2-fullscreen"),hint=document.getElementById("mp2-fs-hint");if(!stage||!fs)return;',
     'function showHint(text){if(!hint)return;hint.textContent=text;hint.classList.add("on");clearTimeout(showHint.t);showHint.t=setTimeout(function(){hint.classList.remove("on");},5200);}',
+    'var toggle=document.getElementById("mp2-touch-toggle");function paintTouch(){toggle.setAttribute("aria-pressed",String(!window.MP_TOUCH_DISABLED));toggle.textContent=window.MP_TOUCH_DISABLED?"TOUCH OFF":"TOUCH ON";}paintTouch();',
+    'toggle.addEventListener("click",function(){var on=!!window.MP_TOUCH_DISABLED;window.MP_TOUCH_DISABLED=!on;try{localStorage.setItem("mp2-touch-controls",on?"on":"off");}catch(e){}window.MPTouchControls?.setEnabled(on);paintTouch();if(stage.classList.contains("in-mission"))document.getElementById("screen")?.focus({preventScroll:true});if(on&&!stage.classList.contains("in-mission"))showHint("Touch controls will appear when you enter a mission.");});',
     'var keyboardLocked=false,lastEsc=0;function isStageFullscreen(){return document.fullscreenElement===stage||document.webkitFullscreenElement===stage;}function unlockKeyboard(){try{if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock();}catch(e){}keyboardLocked=false;}',
     'async function enterFs(){try{if(isStageFullscreen())return;var request=stage.requestFullscreen||stage.webkitRequestFullscreen;if(!request)throw new Error("Fullscreen unavailable");await request.call(stage,{navigationUI:"hide"});try{if(navigator.keyboard&&navigator.keyboard.lock){await navigator.keyboard.lock(["Escape"]);keyboardLocked=true;}}catch(e){keyboardLocked=false;}showHint(keyboardLocked?"ESC once: Game Menu · ESC twice: Exit Fullscreen":"Use the fullscreen button to exit fullscreen.");}catch(e){showHint("Fullscreen is not available in this browser.");}}',
     'function exitFs(){unlockKeyboard();var leave=document.exitFullscreen||document.webkitExitFullscreen;if(leave)Promise.resolve(leave.call(document)).catch(function(){});}',
@@ -944,31 +952,6 @@ async function rewriteAssetText(response, transform) {
   headers.set("Content-Type", "application/javascript; charset=utf-8");
   headers.set("Cache-Control", "no-store");
   return new Response(output, { status: response.status, headers });
-}
-
-function rewriteTouch(source) {
-  source = source.replace(
-    "const canFullscreen = typeof document.documentElement.requestFullscreen === 'function';",
-    "const canFullscreen = typeof document.getElementById('game-stage')?.requestFullscreen === 'function';"
-  );
-  source = source.replace(
-    "document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});",
-    "document.getElementById('game-stage')?.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});"
-  );
-  source = source.replace(
-    "if (canFullscreen) addEventListener('pointerup', onTouchFs, true);",
-    "// Do not auto-enter fullscreen on arbitrary game taps; the dedicated page control owns fullscreen."
-  );
-  source = source.replace("root.id = 'touch';", "root.id = 'touch';\n  root.hidden = !!window.MP_TOUCH_DISABLED;");
-  source = source.replace(
-    "if (e.pointerType !== 'touch' && !forced) return;",
-    "if (window.MP_TOUCH_DISABLED || (e.pointerType !== 'touch' && !forced)) return;"
-  );
-  source = source.replace(
-    "const syncFull = () => root.classList.toggle('full', isFull());",
-    "window.MPTouchControls = { setEnabled(value) { const enabled = !!value; window.MP_TOUCH_DISABLED = !enabled; root.hidden = !enabled; if (!enabled) dispatchTouch('reset'); try { localStorage.setItem('mp2-touch-controls', enabled ? 'on' : 'off'); } catch {} return enabled; }, isEnabled() { return !window.MP_TOUCH_DISABLED; } };\n  const syncFull = () => root.classList.toggle('full', isFull());"
-  );
-  return source;
 }
 
 function rewriteInput(source) {
@@ -1073,10 +1056,6 @@ export default {
         : response, true);
     }
 
-    if (request.method === "GET" && path === "/touch.js") {
-      try { return isolated(await rewriteAssetText(await env.ASSETS.fetch(request), rewriteTouch), true); }
-      catch (error) { console.error(JSON.stringify({ event: "touch_asset_rewrite_error", error: String(error) })); }
-    }
     if (request.method === "GET" && path === "/input.js") {
       try { return isolated(await rewriteAssetText(await env.ASSETS.fetch(request), rewriteInput), true); }
       catch (error) { console.error(JSON.stringify({ event: "input_asset_rewrite_error", error: String(error) })); }
