@@ -11,6 +11,10 @@ This repository tracks Ahsan’s browser deployment of *Max Payne 2: The Fall of
 - **Download stopped?** — The site can pause startup on devices with limited memory or graphics support. The poster keeps moving even when downloads stop. Read the [device requirements](https://maxpayne2.net/guide/#devices) before retrying.
 - **Continuing a chapter?** — Return in the same browser profile. Clearing site data can erase local saves. See [how saves work](https://maxpayne2.net/guide/#saves).
 
+## Embed the player
+
+Use the [game-only URL](https://maxpayne2.net/embed) or copy the responsive iframe from the [embed panel](https://maxpayne2.net/#embed). The host page needs cross-origin isolation for in-frame play. See [setup instructions](https://maxpayne2.net/guide/#embed-setup) for headers and the fallback.
+
 ## About this repository
 
 [Ahsan](https://muhammad-ahsan.pages.dev/) maintains the [MaxPayne2.net browser project](https://maxpayne2.net/about/), including its Cloudflare delivery, compatibility checks, player interface and guides. The site changes are on [the player guide branch](https://github.com/developwithAhsan/max-payne-2-browser/tree/seo/player-guide). The underlying browser port comes from [Caliko06/max-payne-2-browser](https://github.com/Caliko06/max-payne-2-browser). The engineering notes below describe that port.
