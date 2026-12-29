@@ -33,8 +33,8 @@ const gallery = `<figure class="reel">
 </figure><script defer src="/gallery.js"></script>`;
 
 const pages = {
-  '/': ['Home', 'Play Max Payne 2 Online, Play Free in Your Browser',
-    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play free on MaxPayne2.net with Bullet Time and touch or mouse input.',
+  '/': ['Home', 'Play Max Payne 2 Online | Play Free in Your Browser',
+    '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play with proper controls on mobile and PC. Experience Bullet Time at MaxPayne2.net.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
 <p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign needs no PC installer or mobile app. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
@@ -59,7 +59,7 @@ ${homeEmbed}
 <details><summary>Can I play with friends?</summary><p>No. Multiplayer is in development. Only the single-player campaign is available right now. You can’t join a lobby or invite friends yet.</p></details>
 <details><summary>Can I play Max Payne 2 online free without installing an app?</summary><p>Yes. Open <a href="/">MaxPayne2.net</a> on a supported PC or phone. You don’t need to download an Android APK, an iPhone app or a PC installer. Allow about two minutes for the first load on a fast connection. The game opens in the same tab when it’s ready. Slower connections and devices can take longer.</p></details>
 <details><summary>Which browser features do I need?</summary><p>Use a current browser with WebAssembly threads and either WebGPU or hardware-accelerated WebGL 2. A PC with graphics acceleration enabled is the best starting point. A high-end phone can also work. A 2 GB phone is below our supported range. You can still use the <a href="/guide/#devices">device guide</a> if the game can’t start.</p></details>
-<details><summary>Where can I play Max Payne 2 on mobile?</summary><p>Go to <a href="/">MaxPayne2.net</a> in Chrome on Android or Safari on iPhone. Open the link directly in the browser, turn your phone sideways and use the <a href="/guide/#controls">touch controls</a>. If you opened the link inside Instagram, use its menu to open it in your regular browser first.</p></details>
+<details><summary>Where can I play Max Payne 2 on mobile?</summary><p><span data-nosnippet>Go to <a href="/">MaxPayne2.net</a> in Chrome on Android or Safari on iPhone. Open the link directly in the browser, turn your phone sideways and use the <a href="/guide/#controls">touch controls</a>. If you opened the link inside Instagram, use its menu to open it in your regular browser first.</span></p></details>
 <details><summary>How do I start on a PC or Mac?</summary><p>Visit <a href="/">MaxPayne2.net</a> in Chrome on Windows or Safari on Mac. After the compatibility check, the game loads automatically on supported computers. Click inside the game to aim with your mouse. Press Esc to release the pointer.</p></details>
 <details><summary>Why does the first load take longer?</summary><p>Your browser downloads the WebAssembly game engine and fetches the files needed for the opening menu and first scenes. It also prepares the engine to run on your device. On later visits, the browser can reuse cached files. If the bar says <strong>Paused</strong>, check the message above it before waiting for a download.</p></details>
 <details id="download-help"><summary>Why does the game say “Download stopped” and how can I fix it?</summary>
