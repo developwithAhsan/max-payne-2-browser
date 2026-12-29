@@ -106,3 +106,19 @@ body.reader{margin:0;background:#090a0c;color:#eee}
  #mp2-about .embed-strip textarea{padding:10px 12px;font-size:12px}
 }
 #mp2-site-footer .made-with{margin:20px 0 0;text-align:center;font-size:13px;line-height:1.5}
+#mp2-about .chapter-list>div{border-top:1px solid var(--line);padding:20px 0 10px;scroll-margin-top:18px}
+#mp2-about .chapter-list h3{font-size:1.25em;margin:6px 0}
+#mp2-about .chapter-list h3 a{color:inherit;text-decoration:none}
+#mp2-about .chapter-list h3 a:hover{color:var(--accent);text-decoration:underline}
+#mp2-about .chapter-list>div:target{padding-left:16px;border-left:3px solid var(--accent)}
+#mp2-about .results{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+#mp2-about .results table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+#mp2-about .results caption{text-align:left;padding:12px;background:#231719;color:#fff;font-weight:700}
+#mp2-about .results :is(th,td){text-align:left;border-top:1px solid var(--line);padding:10px;vertical-align:top}
+#mp2-about .results th:first-letter{text-transform:uppercase}
+#mp2-about .results tbody tr:nth-child(odd){background:#14161b}
+#mp2-about .results td:last-child{color:#ffa69c}
+@media(max-width:580px){
+ #mp2-about .results table{font-size:13px}
+ #mp2-about .results :is(th,td){padding:8px 4px;hyphens:auto}
+}

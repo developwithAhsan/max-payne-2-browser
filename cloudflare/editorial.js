@@ -1,3 +1,5 @@
+import { resources, project } from './resources.js';
+import { devicePage } from './device-cases.js';
 // Only static, author-written strings are rendered in these templates.
 const origin = 'https://maxpayne2.net';
 const email = 'ahsan.ahsan.2977@gmail.com';
@@ -47,13 +49,13 @@ ${homeEmbed}
 <section><small>02 / FIRST FIREFIGHT</small><h2>Pick a landing spot first</h2>
 <p>A shootdodge looks spectacular until you land in the middle of a doorway. Look for a wall or a desk on the far side before you dive. If you only need time to aim, use Bullet Time while standing instead. You can still step back behind cover.</p></section>
 <section><small>03 / UNDER THE HOOD</small><h2>What is WebAssembly?</h2>
-<p>WebAssembly (Wasm) is a format browsers can run as code. In this browser port, your device runs the game logic and draws each frame. The network brings in game files. That’s why a faster connection can shorten loading while a busy graphics processor can still make aiming feel slow.</p></section>
+<p>WebAssembly (Wasm) is a format browsers can run as code. In this browser port, your device runs the game logic and draws each frame. The network brings in game files. That’s why a faster connection can shorten loading while a busy graphics processor can still make aiming feel slow.</p><p><a href="/how-it-works/">Follow the launch checks</a> · <a href="/device-tests/">Device test results</a></p></section>
 <section><small>04 / BEFORE YOU LEAVE</small><h2>Keep your save</h2>
 <p>Save from the game menu, then check that the slot appears under Load Game. Come back using the same browser profile and address. A save from a different domain, even on the same laptop, won’t show up here.</p></section></div>
 <section class="campaign" aria-labelledby="campaign-title">
 <div><small>05 / THE CAMPAIGN</small><h2 id="campaign-title">Switching between Max and Mona</h2></div>
 <div><p>You start in the hospital as Max. Later, the story puts you behind Mona Sax’s rifle. From high above a construction site, you can see threats that Max can’t see from the ground.</p>
-<p>In Mona’s chapters, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p></div>
+<p>In Mona’s chapters, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p><p><a href="/missions/">Find your chapter in the mission guide →</a></p></div>
 </section>
 <section class="answers"><small>PLAYER QUESTIONS</small><h2>Before you play</h2>
 <details><summary>Can I play with friends?</summary><p>No. Multiplayer is in development. Only the single-player campaign is available right now. You can’t join a lobby or invite friends yet.</p></details>
@@ -65,9 +67,9 @@ ${homeEmbed}
 <details id="download-help"><summary>Why does the game say “Download stopped” and how can I fix it?</summary>
 <p>If the bar stops before the game starts, read the message above it. The rain is part of the poster. It can keep moving even when the browser has stopped downloading game files. Closing the warning leaves the page open so you can check the cause here.</p>
 <ol><li><strong>Graphics unavailable.</strong> Open this page in an up-to-date browser outside Instagram. On a PC, check that graphics acceleration is enabled in your browser settings, then restart the browser. The game needs either WebGPU or hardware-accelerated WebGL 2. WebGL 1 alone won’t work.</li>
-<li><strong>Low memory or processing power.</strong> On a 2 GB phone, try a higher-end phone or a PC with more memory. Some Chromebooks also pause when the browser can’t report available resources. If you normally play on this device, close other tabs and heavy apps, then reload once.</li>
+<li><strong>Low memory or processing power.</strong> On a 2 GB phone, try a higher-end phone or a PC with more memory. If your phone, tablet or Chromebook doesn’t report memory, choose <strong>Check &amp; play</strong> to check graphics and start on a compatible device. If you normally play on this device, close other tabs and heavy apps, then reload once.</li>
 <li><strong>The bar moved before it stopped.</strong> If the message mentions a connection problem, switch to stable Wi-Fi and reopen the page. Avoid clearing site data as a first step. It can erase your saved chapters.</li></ol>
-<p>Still stuck? <a href="${instagram}">DM me on Instagram @ahsan0world</a> with your device model, browser and a screenshot of the warning. Crop out any personal information. I’ll reply and help you work out what to try next. — Ahsan</p></details>
+<p><a href="/loading-fix/">Find the fix for your last loading message</a>. Still stuck? <a href="${instagram}">DM me on Instagram @ahsan0world</a> with your device model, browser and a screenshot of the warning. Crop out any personal information. I’ll reply and help you work out what to try next. — Ahsan</p></details>
 <details><summary>What happens when I close the loading warning?</summary><p>The × closes the message. The poster and rain stay visible, but the progress bar stays paused. Scroll down to read the guide or <a href="/guide/#fix">check why loading stopped</a>.</p></details></section>`],
   '/guide/': ['How to play','Max Payne 2 Controls, Saves & Embed Guide | MaxPayne2.net',
     'Play Max Payne 2 on MaxPayne2.net. Set up touch controls or a gamepad, find a missing save, fix a paused download and embed the player on your site.',
@@ -81,27 +83,31 @@ ${homeEmbed}
 <p><strong>Android and iPhone.</strong> Use Chrome on Android or Safari on iPhone. Turn off portrait lock and rotate to landscape. On iPhone, Share → Add to Home Screen can give you more room. Choose where you want to play before starting a long campaign, since storage may be separate.</p>
 <h3>What the browser checks</h3>
 <p>The player needs WebAssembly threads and a working graphics connection through WebGPU or accelerated WebGL 2. If WebGPU is unavailable, the player checks WebGL 2 before giving up. Having only WebGL 1 won’t be enough.</p>
-<p>To protect the tab from running out of memory, automatic loading pauses when the browser reports 4 GB of memory or less, or only one or two processor threads. These readings are estimates. If a phone or Chromebook doesn’t report memory, the site may also pause as a precaution. A 2 GB phone can display the site, but we don’t support gameplay on it.</p>
+<p>To protect the tab from running out of memory, automatic loading pauses when the browser reports 4 GB of memory or less, or only one or two processor threads. These readings are estimates. A phone, tablet or Chromebook with no memory estimate can offer <strong>Check &amp; play</strong>. Press it to check graphics and start the download if supported. A 2 GB phone can display the site, but we don’t support gameplay on it.</p>
+<p><a href="/device-tests/">Compare launch tests</a> · <a href="/how-it-works/">How the game runs in a browser</a></p>
 <h2 id="controls">Controls and aiming</h2>
 <p><strong>Keyboard and mouse.</strong> Click the game, move with WASD and aim with the mouse. Use the left mouse button to fire. Check Options for your current bindings and sensitivity. If your aim swings past a target, lower sensitivity a little and try tracking a doorframe while walking sideways.</p>
 <p><strong>Touch.</strong> Press the left side to place the movement stick. Drag on the right to look around. Keep dragging on the fire button to adjust your aim as you shoot. Touch defaults to On on phones. You can change it beside Full Screen, even on a PC. The buttons appear once you control the character. Tap the arrows to cycle weapons, Heal for a painkiller, or Slow for Bullet Time. Hold a direction and tap Dodge to dive. Nade uses your equipped secondary action, so check what you have selected first.</p>
 <h3>Standard gamepad layout</h3><dl><dt>Move / aim</dt><dd>Left / right stick</dd><dt>Fire / Bullet Time</dt><dd>Right / left trigger</dd><dt>Jump / crouch</dt><dd>A / B</dd><dt>Reload / use or zoom</dt><dd>X / Y</dd><dt>Change weapon</dt><dd>Left or right bumper</dd><dt>Melee / shootdodge</dt><dd>Click left / right stick</dd><dt>Painkillers / pause</dt><dd>Back / Start</dd></dl>
 <h2 id="saves">A save is missing. What should I check?</h2>
 <ol><li>Check the address bar. If you played inside an embedded player, return to the page where you started. Browsers can keep embedded saves separate from saves made directly on MaxPayne2.net.</li><li>Use the same device, browser and profile. A private tab may lose its data when you close it.</li><li>Open Load Game and look for the slot. Browser sync doesn’t copy this game’s local files. There’s no account backup here to restore deleted saves.</li></ol>
+<p><a href="/missions/">Match the location in your save to a chapter</a>.</p>
 <h2 id="fix">When the game won’t start</h2>
 <p><strong>Paused at 0%.</strong> A moving rain effect belongs to the poster. Only the red bar shows download progress. Close the warning with × or Escape to keep browsing. If Data Saver is on, turn it off only if you want your browser to fetch game files.</p>
 <p><strong>Graphics unavailable.</strong> Check whether your browser allows hardware acceleration, then restart it if you change that setting. A managed Chromebook may restrict graphics features. You can still read the same guide and FAQ without running the engine.</p>
 <p><strong>Black screen.</strong> Try a current browser with WebAssembly threads and either WebGPU or WebGL 2. Leave an in-app browser, close another game or video tab, then reload once. Avoid clearing site data, which can remove saves.</p>
 <p><strong>No sound.</strong> Click or tap the game once to allow audio, then check both the tab mute setting and device volume.</p>
-<p><strong>Still stuck?</strong> Note the last loading message and whether you reached the menu. <a href="/contact/">Send a report to Ahsan</a> with your device and browser version.</p>
+<p><strong>Still stuck?</strong> <a href="/loading-fix/">Check your last loading message</a>. Note the last loading message and whether you reached the menu. <a href="/contact/">Send a report to Ahsan</a> with your device and browser version.</p>
 <h2 id="embed-setup">How to embed Max Payne 2 on your website</h2>
-<ol><li>Open the <a href="/#embed">embed panel</a>. Choose <strong>Copy URL</strong> if your site builder accepts a player address. For a custom HTML block, expand <strong>Get the iframe code</strong> and copy the full snippet.</li>
+<ol><li>Open the <a href="/#embed">embed panel</a>. Use <strong>Copy code</strong> for a custom HTML block. If your builder accepts only an address, copy the player URL below.</li>
 <li>Paste it into an HTTPS page. The player uses <a href="/embed" target="_blank" rel="noopener">https://maxpayne2.net/embed</a>. Keep the fullscreen permission and leave room for the touch controls. A landscape frame works best.</li>
 <li>For in-page play, the top-level page also needs cross-origin isolation for WebAssembly threads. A common setup sends these HTTP response headers on the host page.</li></ol>
 <pre class="headers-example">Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp</pre>
 <p>Keep <code>cross-origin-isolated</code> in the iframe’s allow list. Check your host’s permissions policy and allow https://maxpayne2.net in any frame-src policy. Test on a separate page first because isolation can affect external scripts and sign-in windows.</p>
-<p>If your site builder can’t set headers, the poster offers a link to open the player in its own tab. Test the published page on a phone and desktop before sharing it.</p>`],
+<p>If your site builder can’t set headers, the poster offers a link to open the player in its own tab. Test the published page on a phone and desktop before sharing it. See the <a href="${project}/blob/main/docs/embedding.md">GitHub integration example</a> for a direct-link fallback.</p>`],
+  ...resources,
+  '/device-tests/': devicePage,
   '/about/': ['About Us','About Us | MaxPayne2.net Browser Project',
     'Meet Ahsan, the developer behind MaxPayne2.net. See how the browser player loads Max Payne 2, stores your saves and handles devices with limited graphics.',
     `<h1>About Us</h1><p>MaxPayne2.net is an independent browser project maintained by <a href="${portfolio}">Ahsan</a>. It brings the 2003 PC campaign to a browser tab. Open the game here, save your progress and return to the same browser profile to continue your chapter.</p>
@@ -109,6 +115,7 @@ Cross-Origin-Embedder-Policy: require-corp</pre>
 ${gallery}
 ${embedPanel}
 <h2>Why the loading screen matters</h2><p>On the first visit, the site checks graphics and browser support before starting a large game download. On a capable computer, WebAssembly runs the engine locally. On a device with too little memory, the site keeps the poster on screen and leaves the controls guide and troubleshooting pages available.</p>
+<h2>Source and testing</h2><p>The <a href="${project}">Max Payne 2 Web Port repository on GitHub</a> includes the port source, contributor credits and a standalone embed example. The <a href="/device-tests/">startup test log</a> explains where the browser can pause before loading.</p>
 <h2>Who looks after the site?</h2><p>Ahsan maintains the website, browser interface and player guides. Remedy Entertainment developed the original game and Rockstar Games published it. This site is independent of both companies.</p>
 <p>If a chapter won’t load, <a href="/contact/">send Ahsan the chapter name and the last loading message</a>. For a missing save, start with the <a href="/guide/#saves">save checklist</a>.</p>`],
   '/contact/': ['Contact','Contact Ahsan | Max Payne 2 Browser Support',
@@ -118,14 +125,14 @@ ${embedPanel}
 <p>Crop out other tabs and personal details from screenshots. Please keep passwords, account details and game files out of email.</p><p>For rights enquiries, follow the <a href="/dmca/">copyright notice instructions</a>.</p>`],
   '/privacy-policy/': ['Privacy','Privacy Policy | MaxPayne2.net',
     'Learn where browser saves live, what Cloudflare and game file requests involve, and how to manage site data or ask Ahsan about your information.',
-    `<h1>Privacy policy</h1><p>Updated 26 December 2026 · Ahsan operates MaxPayne2.net. You can play without creating an account or entering payment details.</p>
-<h2>Before the game starts</h2><p>The homepage checks which graphics features your browser provides, whether it can run WebAssembly threads and, when available, the memory and processor counts it reports. These checks run in the browser to decide whether to start the game or pause the download.</p>
+    `<h1>Privacy policy</h1><p>Updated 29 December 2026 · Ahsan operates MaxPayne2.net. You can play without creating an account or entering payment details.</p>
+<h2>Before the game starts</h2><p>The homepage checks which graphics features your browser provides, whether it can run WebAssembly threads and, when available, the memory and processor counts it reports. These checks run in the browser to decide whether to start, offer a manual check or pause the download. The <a href="/device-tests/">device test log</a> uses simulated profiles and does not record individual visits. If you share a device report through email, the details you include reach Ahsan.</p>
 <h2>What stays in this browser</h2><p>MaxPayne2.net uses browser storage for save slots, game settings and cached engine files. Local storage remembers your touch preference and the date the follow prompt last appeared. Session storage can remember an interrupted launch or a dismissed warning in the current tab. Returning to the same site in another browser or profile won’t bring your old saves with you.</p>
 <p>If you want to remove these files, open your browser’s site settings and clear data for maxpayne2.net. <strong>This can permanently delete saved games.</strong> Ahsan cannot restore local saves from your email address.</p>
-<h2>When you connect</h2><p>Cloudflare handles traffic and can process IP addresses, browser headers, timestamps and request paths for delivery and security. The Worker logs operational details such as file paths, response status and byte ranges. When you start the game, the Worker fetches files from an external host. That host can receive file paths and byte ranges as part of delivery. The homepage also requests Google Fonts, which receives network information including your IP address.</p>
+<h2>When you connect</h2><p>Cloudflare handles traffic and can process IP addresses, browser headers, timestamps and request paths for delivery and security. The Worker logs operational details such as file paths, response status and byte ranges. When you start the game, the Worker fetches files from an external host. That host can receive file paths and byte ranges as part of delivery. When the player starts it can request fonts from Google Fonts, which receives network information including your IP address.</p>
 <p>The game can send diagnostic and progress requests to /log and /progress. The current Worker acknowledges those requests without saving their bodies. Infrastructure logs may still record the requests. Provider retention depends on service settings. </p>
 <h2>Advertising and external services</h2><p>The homepage loads Google AdSense even if you don’t start the game. Google may use cookies, device information and your IP address for advertising, measurement and fraud prevention. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data on partner sites</a> and <a href="https://myadcenter.google.com/">manage your ad preferences</a>.</p>
-<p>The gallery images and social icons load from this site. Following a GitHub or Instagram link takes you to that service, where its own privacy policy applies.</p>
+<p>The Monetag verification tag contains a site identifier. The two Monetag ad scripts have been removed from the homepage and standalone player. Opening an embedded player connects your browser to MaxPayne2.net. The site displaying that frame may have its own cookies, ads and analytics. The gallery images and social icons load from this site. Following a GitHub or Instagram link takes you to that service, where its own privacy policy applies.</p>
 <h2>Messages and choices</h2><p>If you email me, I receive your address and whatever details you include. I use them to respond and investigate the issue. To request access, correction or deletion of correspondence, contact ${mail}. External sites linked here have their own policies.</p>`],
   '/terms-of-service/': ['Terms','Terms of Service | MaxPayne2.net',
     'Read the terms for using MaxPayne2.net, including personal access, game rights, responsible use, browser compatibility and local save limitations.',

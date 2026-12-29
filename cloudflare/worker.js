@@ -605,9 +605,12 @@ function startPlayer() {
   const notice = document.getElementById('player-warning');
   const close = document.getElementById('player-dismiss');
   const dismissKey = 'mp2.dismissed';
-  const constrained = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-    (!navigator.deviceMemory && (/CrOS/i.test(navigator.userAgent) || window.MP_DEVICE !== 'desktop'));
+  const memory = Number(navigator.deviceMemory);
+  const threads = Number(navigator.hardwareConcurrency);
+  const constrained = (memory > 0 && memory <= 4) || (threads > 0 && threads <= 2);
+  const uncertain = !memory && (window.MP_DEVICE !== 'desktop' ||
+    /CrOS/i.test(window.navigator.appVersion || '') || window.navigator.userAgentData?.platform === 'Chrome OS');
+  const attempt = document.getElementById('player-attempt');
   let dismissed = false;
   try { dismissed = sessionStorage.getItem(dismissKey) === '1'; } catch {}
   const poster = template.content && template.content.querySelector('#boot');
@@ -740,16 +743,25 @@ function startPlayer() {
     resize();
     window.addEventListener('resize', resize, {passive:true});
     document.addEventListener('visibilitychange', sync);
+    let watcher;
     if (window.IntersectionObserver) {
-      new IntersectionObserver(([entry]) => {
+      watcher = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         sync();
-      }).observe(stage);
+      });
+      watcher.observe(stage);
     }
     sync();
+    return () => {
+      visible = false;
+      watcher?.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', sync);
+    };
   }
 
-  function pause(reason) {
+  function pause(reason, canTry = false) {
     const cover = document.getElementById('boot') || showPoster();
     cover.dispatchEvent(new Event('mp2-stop-loading'));
     stage.classList.remove('checking');
@@ -777,9 +789,21 @@ function startPlayer() {
       guide.open = true;
     }
     cover.querySelector('#b-eta').append(help);
-    notice.hidden = dismissed;
+    attempt.hidden = !canTry;
+    notice.hidden = dismissed && !canTry;
     releaseRotation();
-    posterRain(cover);
+    const stopRain = posterRain(cover);
+    if (canTry) {
+      attempt.addEventListener('click', () => {
+        attempt.hidden = true;
+        notice.hidden = true;
+        dismissed = false;
+        stopRain?.();
+        cover.remove();
+        stage.classList.remove('paused');
+        requestStart(false);
+      }, {once:true});
+    }
   }
 
   function dismiss() {
@@ -917,6 +941,10 @@ function startPlayer() {
       pause('Data Saver is on. Game downloads are paused.');
       return;
     }
+    if (automatic && uncertain) {
+      pause('This browser doesn’t report memory. Check graphics and start the download if supported?', true);
+      return;
+    }
     const capable = await graphics();
     if (mobile && portrait.matches) {
       cover.remove();
@@ -948,7 +976,7 @@ const PLAYER_CARD = `<div id="player-card">
   <a href="#mp2-about">Read the guide ↓</a> <a href="/guide/#fix">Loading help</a>
 </div>
 <div id="player-warning" hidden>
-  <div role="alert"><strong>Game loading paused</strong><span id="player-reason"></span></div>
+  <div role="alert"><strong>Game loading paused</strong><span id="player-reason"></span><button type="button" id="player-attempt" hidden>Check &amp; play</button></div>
   <button type="button" id="player-dismiss" aria-label="Dismiss warning">×</button>
 </div><a id="player-exit" href="/?lite=1" hidden>Continue without the game</a>`;
 
@@ -991,7 +1019,9 @@ html:is([data-device="phone"],[data-device="tablet"]) #game-stage.paused #player
 #player-warning [role=alert]{flex:1;padding:14px 0 15px 16px}
 #player-reason{display:block;margin-top:4px;color:#d1d3d8}
 #player-dismiss{flex:none;width:46px;height:46px;font:26px/1 system-ui;color:white;cursor:pointer;border:0;background:transparent;border-radius:6px}
-#player-dismiss:focus-visible{outline:2px solid #ff746e}
+#player-attempt[hidden]{display:none!important}
+#player-attempt{margin-top:9px;min-height:44px;border:1px solid #ff7367;background:#a61420;color:#fff;border-radius:5px;font:700 15px system-ui;padding:8px 14px;cursor:pointer}
+#player-attempt:focus-visible,#player-dismiss:focus-visible{outline:2px solid #ff746e}
 @media(max-height:450px){#player-warning{top:26%}}
 
 #game-stage.reading{height:auto!important;min-height:0;background:#0d0e10;color:#fff}
