@@ -39,10 +39,11 @@ const pages = {
     '𝙋𝙡𝙖𝙮 𝙈𝙖𝙭 𝙋𝙖𝙮𝙣𝙚 𝟮 (𝙋𝘾 𝟮𝟬𝟬𝟯) 𝙤𝙣𝙡𝙞𝙣𝙚 𝙞𝙣 𝙮𝙤𝙪𝙧 𝙗𝙧𝙤𝙬𝙨𝙚𝙧. Play with proper controls on mobile and PC. Experience Bullet Time at MaxPayne2.net.',
     `<div class="split"><div><small>THE FALL OF MAX PAYNE &nbsp; / &nbsp; 2003</small>
 <h1>Play Max Payne 2 Online for Free in Your Browser</h1>
-<p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> The single-player campaign needs no PC installer or mobile app. When the main menu appears, select <strong>New Game</strong> to wake up in the hospital, or <strong>Load Game</strong> to pick up where you left off.</p>
+<p><strong><em>Play Max Payne 2 (PC 2003) online in your browser.</em></strong> Play the single-player campaign of <cite>Max Payne 2: The Fall of Max Payne</cite> with a keyboard and mouse or touch controls on a supported phone. Your browser loads the game files here, so there’s no separate app to install.</p>
+<p>Choose <strong>New Game</strong> to start in the hospital. Coming back after a break? Open <strong>Load Game</strong> in the same browser profile or <a href="/missions/#chapter-finder">find your chapter by location</a>.</p>
 <p class="credit">${byline.replace(embedLink,'')}</p></div>${gallery}</div>
 ${homeEmbed}
-<nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/guide/#fix">Loading help</a></nav>
+<nav class="jump" aria-label="Player shortcuts"><a href="#game-stage">Back to game ↑</a><a href="/guide/#controls">Controls</a><a href="/guide/#saves">Find a save</a><a href="/loading-fix/#zero">Stuck at 0%?</a><a href="/loading-fix/#black">Black screen</a></nav>
 <div class="columns"><section><small>01 / GET STARTED</small><h2>Keyboard or touch?</h2>
 <p>On a computer, click inside the game to aim with your mouse. Press Esc to release it. On Android, open this page directly in Chrome and turn the phone sideways. On iPhone, use Safari. Move with your left thumb and aim with your right.</p>
 <p><a href="/guide/">Read the PC, phone and gamepad guide →</a></p></section>
@@ -51,11 +52,11 @@ ${homeEmbed}
 <section><small>03 / UNDER THE HOOD</small><h2>What is WebAssembly?</h2>
 <p>WebAssembly (Wasm) is a format browsers can run as code. In this browser port, your device runs the game logic and draws each frame. The network brings in game files. That’s why a faster connection can shorten loading while a busy graphics processor can still make aiming feel slow.</p><p><a href="/how-it-works/">Follow the launch checks</a> · <a href="/device-tests/">Device test results</a></p></section>
 <section><small>04 / BEFORE YOU LEAVE</small><h2>Keep your save</h2>
-<p>Save from the game menu, then check that the slot appears under Load Game. Come back using the same browser profile and address. A save from a different domain, even on the same laptop, won’t show up here.</p></section></div>
+<p>Save from the game menu, then check that the slot appears under Load Game. Come back using the same browser profile and address. If the slot looks empty, check whether you last played in an embedded window. Open that page again before you clear any data. <a href="/guide/#saves">Check where your save lives</a>.</p></section></div>
 <section class="campaign" aria-labelledby="campaign-title">
 <div><small>05 / THE CAMPAIGN</small><h2 id="campaign-title">Switching between Max and Mona</h2></div>
 <div><p>You start in the hospital as Max. Later, the story puts you behind Mona Sax’s rifle. From high above a construction site, you can see threats that Max can’t see from the ground.</p>
-<p>In Mona’s chapters, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p><p><a href="/missions/">Find your chapter in the mission guide →</a></p></div>
+<p>In <a href="/missions/#part-2-6">The Genius of the Hole</a>, try looking away from the scope between shots. Find Max again, follow his route and check the next platform before you zoom back in. On a phone, use <strong>Scope</strong> and drag with your right thumb to line up the shot.</p><p><a href="/missions/">Browse all 21 chapters and three prologues →</a></p></div>
 </section>
 <section class="answers"><small>PLAYER QUESTIONS</small><h2>Before you play</h2>
 <details><summary>Can I play with friends?</summary><p>No. Multiplayer is in development. Only the single-player campaign is available right now. You can’t join a lobby or invite friends yet.</p></details>
@@ -92,6 +93,8 @@ ${homeEmbed}
 <h2 id="saves">A save is missing. What should I check?</h2>
 <ol><li>Check the address bar. If you played inside an embedded player, return to the page where you started. Browsers can keep embedded saves separate from saves made directly on MaxPayne2.net.</li><li>Use the same device, browser and profile. A private tab may lose its data when you close it.</li><li>Open Load Game and look for the slot. Browser sync doesn’t copy this game’s local files. There’s no account backup here to restore deleted saves.</li></ol>
 <p><a href="/missions/">Match the location in your save to a chapter</a>.</p>
+<h3>How to check a save before a long session</h3>
+<p>Once you can save, use an empty slot. Move a few steps to a different spot, then load that slot. If you return to the first spot, you’ve tested loading within this session. To check that the save survives a restart, reopen the same page in the same profile and check <strong>Load Game</strong> again. Keep your last working slot until you’ve checked the new one.</p>
 <h2 id="fix">When the game won’t start</h2>
 <p><strong>Paused at 0%.</strong> A moving rain effect belongs to the poster. Only the red bar shows download progress. Close the warning with × or Escape to keep browsing. If Data Saver is on, turn it off only if you want your browser to fetch game files.</p>
 <p><strong>Graphics unavailable.</strong> Check whether your browser allows hardware acceleration, then restart it if you change that setting. A managed Chromebook may restrict graphics features. You can still read the same guide and FAQ without running the engine.</p>
@@ -153,6 +156,49 @@ ${embedPanel}
   '/sitemap/': ['Site map','Site Map | MaxPayne2.net',
     'Find the Max Payne 2 browser game, controls, troubleshooting, project credits, support email, privacy policy, terms and copyright notices.', '']
 };
+// The full list and its permanent chapter links work without JavaScript.
+const finder = `<section id="chapter-finder"><h2>Which chapter was I playing?</h2>
+<p>The clues below contain minor spoilers. Look for a landmark in your save. The <a href="#part-1-0">opening hospital</a> and the <a href="#part-3-1">return to the hospital</a> are two different visits. At the construction site, check whether you remember looking down through Mona’s scope in <a href="#part-2-6">The Genius of the Hole</a>.</p>
+<div id="chapter-tools" hidden>
+<label for="chapter-query">Search by chapter, location or clue</label>
+<input id="chapter-query" type="search" placeholder="Try hospital, warehouse or manor" style="display:block;box-sizing:border-box;width:100%;max-width:34rem;margin:10px 0;padding:12px;color:#fff;background:#17191e;border:1px solid #888;border-radius:6px;font:inherit;font-size:16px;user-select:text">
+<div id="chapter-count" role="status"></div></div></section>`;
+const chapterSearch = `<script>
+(() => {
+  const field = document.getElementById('chapter-query');
+  const groups = Array.from(document.querySelectorAll('.chapter-list'));
+  if (!field || !groups.length) return;
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const entries = groups.map(group => Array.from(group.querySelectorAll('div[id]'), el =>
+    [el,normalize(Array.from(el.children, c => c.textContent).join(' '))]));
+  function filter() {
+    const words = normalize(field.value).split(' ');
+    let count = 0;
+    groups.forEach((group,i) => {
+      let visible = 0;
+      for (const [row, text] of entries[i]) {
+        row.hidden = !words.every(word => text.includes(word));
+        if (!row.hidden) visible++;
+      }
+      group.hidden = visible === 0;
+      count += visible;
+    });
+    document.getElementById('chapter-count').textContent = count ?
+      count + (count === 1 ? ' entry' : ' entries') : 'No matches. Try a shorter clue or clear the search.';
+  }
+  field.addEventListener('input',filter);
+  field.addEventListener('keydown',event => event.stopPropagation());
+  function reveal() {
+    if (!location.hash.startsWith('#part-')) return;
+    field.value = '';
+    filter();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  addEventListener('hashchange',reveal);
+  document.getElementById('chapter-tools').hidden = false;
+  filter();
+})();
+</script>`;
 const paths = Object.keys(pages);
 const links = paths.map(p => `<a href="${p}">${pages[p][0]}</a>`).join(' ');
 pages['/sitemap/'][3] = '<small>MAXPAYNE2.NET</small><h1>Site map</h1><p>Jump to <a href="/guide/#controls">controls</a>, <a href="/#download-help">loading help</a> or <a href="/#embed">embed code</a>.</p>' + paths.slice(0,-1).map(p=>`<p><a href="${p}">${pages[p][0]}</a><br>${pages[p][2]}</p>`).join('') + '<a href="/sitemap.xml">XML sitemap</a>';
@@ -199,5 +245,9 @@ export function editorialResponse(url) {
   const canonical = key==='/terms-and-conditions'?'/terms-of-service/':key==='/guide.html'?'/guide/':key==='/sitemap.html'?'/sitemap/':key+'/';
   if(!key || !pages[canonical]) return null;
   if(path!==canonical) return Response.redirect(new URL(canonical+url.search,url),301);
-  return new Response(documentPage(metadata(path),pages[path][3]),{headers:{'Content-Type':'text/html; charset=utf-8'}});
+  let body = pages[path][3];
+  if (path === '/missions/') {
+    body = body.replace(/<p><strong>Trying to identify a save[\s\S]*?<\/p>/, finder) + chapterSearch;
+  }
+  return new Response(documentPage(metadata(path),body),{headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
